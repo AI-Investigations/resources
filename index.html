@@ -554,7 +554,9 @@ const S=[
 const now=new Date(),Y=now.getFullYear(),M=now.getMonth(),D=now.getDate();
 /* one-day lag: a door opens the day after its date, once that day's incidents are in */
 const yest=new Date(Y,M,D-1),yY=yest.getFullYear(),yM=yest.getMonth(),yD=yest.getDate();
-const upto=(yY>2026||(yY===2026&&yM>11))?31:(yY===2026&&yM===11)?yD:0;
+const dateUpto=(yY>2026||(yY===2026&&yM>11))?31:(yY===2026&&yM===11)?yD:0;
+/* a door opens once its date has passed AND its incident has been reviewed and added */
+let upto=0;while(upto<dateUpto&&DAYS[upto+1])upto++;
 const isToday=d=>upto>0&&upto<31&&d===upto;
 const opensOn=d=>d===31?"1 January":`${d+1} December`;
 
@@ -655,7 +657,7 @@ function scene(){
   <text x="90" y="236" font-family="${F}" font-weight="500" font-size="24" letter-spacing="3" fill="#f0abfc">DECEMBER 2026</text>
   <text x="90" y="292" font-family="${F}" font-size="21" fill="#94a3b8">One real AI incident behind each door,</text>
   <text x="90" y="322" font-family="${F}" font-size="21" fill="#94a3b8">opened the morning after it was reported.</text>
-  <circle cx="97" cy="364" r="5" fill="#4ade80" filter="url(#g3)" class="tw"/><text x="112" y="370" font-family="${F}" font-size="17" letter-spacing="1.5" fill="#cbd5e1">${upto} OF 31 DOORS OPEN${upto<31?`  ·  NEXT ON ${opensOn(upto+1).toUpperCase()}`:""}</text>`;
+  <circle cx="97" cy="364" r="5" fill="#4ade80" filter="url(#g3)" class="tw"/><text x="112" y="370" font-family="${F}" font-size="17" letter-spacing="1.5" fill="#cbd5e1">${upto} OF 31 DOORS OPEN${upto<31?(upto<dateUpto?"  ·  NEXT DOOR BEING CHECKED":`  ·  NEXT ON ${opensOn(upto+1).toUpperCase()}`):""}</text>`;
   /* server chassis with drive bays */
   const bays=S.filter(s=>s[7]==="bay"),bx0=bays[0][3]-30,bx1=bays[bays.length-1][3]+bays[0][5]+30;
   g+=`<rect x="${bx0}" y="${VH-6}" width="${bx1-bx0}" height="20" fill="#22d3ee" opacity=".18" filter="url(#b10)"/>
@@ -825,7 +827,7 @@ document.getElementById("sheet").addEventListener("click",e=>{
 });
 sceneEl.addEventListener("click",e=>{const b=e.target.closest(".door");if(!b)return;const d=+b.dataset.d;
   if(d>upto){b.classList.remove("nudge");void b.offsetWidth;b.classList.add("nudge");
-    say(d===upto+1?`Door ${d} opens on ${opensOn(d)}, once the whole day’s incidents are in`:`Door ${d} opens on ${opensOn(d)}`);return}
+    say(d<=dateUpto?`Door ${d} is being checked and opens later today`:d===dateUpto+1?`Door ${d} opens on ${opensOn(d)}, once the whole day’s incidents are in and checked`:`Door ${d} opens on ${opensOn(d)}`);return}
   if(!opened.includes(d)){opened.push(d);try{localStorage.setItem("aisac-open",JSON.stringify(opened))}catch(e){}}
   b.classList.remove("ajar");b.classList.add("open");jingle();lastFocus=b;
   setTimeout(()=>show(d),matchMedia("(prefers-reduced-motion: reduce)").matches?0:650)});
