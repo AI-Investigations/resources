@@ -1,307 +1,755 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Investigations: open resources for investigating AI incidents</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Safety Advent Calendar</title>
 <link rel="canonical" href="https://investigateai.org/">
-<meta name="description" content="Open resources for investigating AI incidents — databases, tools, and methods for AI incident investigation, collected in one place.">
+<meta name="description" content="An advent calendar of AI incidents for December 2026. Each door opens a day late on one real incident, what we know, whether it counts and who was told.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:title" content="AI Investigations — open resources for investigating AI incidents">
-<meta property="og:description" content="Open resources for investigating AI incidents — databases, tools, and methods, collected in one place.">
+<meta property="og:title" content="AI Safety Advent Calendar">
+<meta property="og:description" content="One real AI incident behind each door, December 2026.">
 <meta property="og:url" content="https://investigateai.org/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://investigateai.org/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#dbe2ea;--mute:#8b94a2;--faint:#5b6573;--rule:#243043;--panel:#0f1622;--panelhi:#16202e;--red:#ff5f56;--reddim:#c2453d;--human:#4aa3ff;--mono:"Courier New",Courier,monospace;}
-*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%}
-body{background:#070b12;color:var(--ink);font-family:Verdana,Geneva,Tahoma,sans-serif;font-size:13px;overflow:hidden}
-a{color:var(--human);text-decoration:none}a:hover{text-decoration:underline}
-.bar{height:50px;display:flex;align-items:center;gap:14px;padding:0 16px;background:#0a0f18;border-bottom:3px solid var(--reddim);position:relative;z-index:40}
-.bar .name{font-size:16px;font-weight:bold;letter-spacing:2px;white-space:nowrap}
-.bar .tag{font-size:11px;color:var(--mute);font-family:var(--mono);white-space:nowrap}
-.themes{margin-left:auto;display:flex;gap:5px}
-.themes button{font-family:var(--mono);font-size:10px;letter-spacing:.5px;color:var(--mute);background:var(--panel);border:1px solid var(--rule);padding:6px 9px;cursor:pointer}
-.themes button.on{color:#fff;border-color:var(--human);background:var(--panelhi)}
-.themes button:hover{color:var(--ink)}
-.menu-btn{margin-left:auto;font-family:var(--mono);font-size:11px;font-weight:bold;letter-spacing:1px;color:#fff;background:#2a1416;border:1px solid var(--reddim);padding:8px 14px;cursor:pointer;box-shadow:0 0 0 1px rgba(194,69,61,.25)}
-.menu-btn:hover{background:#3a1a1c;border-color:var(--red)}
-.wrap{position:relative;height:calc(100vh - 50px);height:calc(100svh - 50px);overflow:hidden}
-canvas{position:absolute;inset:0;display:block;touch-action:none;transition:filter .4s ease}
-canvas.recede{filter:blur(2px) brightness(.5) saturate(1.2);transform:scale(1.04)}
-.hint{position:absolute;left:18px;bottom:16px;font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.5px;z-index:5;pointer-events:none;max-width:250px}
-.legend{position:absolute;right:16px;bottom:16px;background:rgba(10,15,24,.82);border:1px solid var(--rule);padding:10px 12px;z-index:5;font-family:var(--mono);font-size:10.5px;letter-spacing:.4px;pointer-events:none}
-.legend .lr{display:flex;align-items:center;gap:8px;margin:3px 0;color:var(--mute)}
-.legend .dot{width:9px;height:9px;border-radius:50%}
-.legend .sep{margin-top:7px;padding-top:7px;border-top:1px solid var(--rule);color:var(--faint)}
-.scrim{position:absolute;inset:0;background:rgba(3,6,11,.5);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;z-index:20}
-.scrim.on{opacity:1;visibility:visible}
-.drawer{position:absolute;top:0;right:0;height:100%;width:400px;max-width:90vw;background:var(--panel);border-left:3px solid var(--reddim);transform:translateX(100%);transition:transform .4s cubic-bezier(.4,0,.2,1);z-index:30;display:flex;flex-direction:column}
-.drawer.open{transform:translateX(0)}
-.drawer .dh{padding:16px 18px 12px;border-bottom:1px solid var(--rule);position:relative}
-.drawer .close{position:absolute;top:12px;right:14px;background:none;border:none;color:var(--mute);font-size:20px;cursor:pointer}
-.drawer .close:hover{color:var(--ink)}
-.drawer .kind{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--faint)}
-.drawer h2{font-size:17px;margin:4px 0 2px;padding-right:24px}
-.drawer .meta{font-family:var(--mono);font-size:10.5px;color:var(--mute)}
-.drawer .db{padding:14px 18px;overflow-y:auto;flex:1}
-.drawer .db p{margin:0 0 12px;color:#c3ccd6;line-height:1.6}
-.drawer .relh,.drawer .sech{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--faint);text-transform:uppercase;margin:16px 0 7px;border-bottom:1px solid var(--rule);padding-bottom:4px}
-.drawer .rel{display:flex;gap:8px;align-items:baseline;margin:5px 0;font-size:12px}
-.drawer .rel .verb{font-family:var(--mono);font-size:10px;color:var(--mute);flex:0 0 96px}
-.drawer .rel .who{color:var(--ink)}
-.drawer .go{display:inline-block;margin-top:6px;font-family:var(--mono);font-size:11.5px;letter-spacing:.5px;color:var(--ink);background:var(--panelhi);border:1px solid var(--rule);padding:9px 13px;cursor:pointer}
-.drawer .go:hover{border-color:var(--red);color:#fff;text-decoration:none}
-@media (max-width:680px){.legend,.hint{display:none}.bar .tag{display:none}}
+/* VOICE  occasion: a printed Christmas object, warm but exact about the facts
+   IDEA   a traditional German-style printed advent calendar: one snowy night town, numbered doors hidden in its windows
+   PICTURE the town scene itself; doors scattered across houses, church, sky and parcels, 24 on the church door, 31 on the clock
+   COLOUR night blue sky, brick red, evergreen, ochre, gold foil; the incident sheet is cream paper with red and green ink
+   TYPE   Fraunces for printed lettering and numbers + Literata for reading
+   LAYOUT the calendar hangs centred on an evergreen wall; on phones it pans sideways inside its own scroller */
+:root{color-scheme:dark;--wall:#10241b;--ink:#2a1f19;--paper:#fbf6ea;--red:#9e2b2b;--green:#2f5d45;--gold:#c99a3c;--soft:#6b5a4c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--wall) repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 46px);color:#f3ead6;font:17px/1.6 Literata,Georgia,serif;overflow-x:clip;min-height:100svh}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="bar"><span class="name">AI&nbsp;INVESTIGATIONS</span><span class="tag">Open resources for investigating AI incidents</span><button class="menu-btn" id="menuBtn">ENTER SITE →</button></div>
-<div class="wrap" id="wrap">
-<canvas id="cv"></canvas>
-<div class="hint">Click a hub or labelled node to inspect · hover to trace links · drag to pull · centre node or ENTER SITE = open the website</div>
-<div class="legend" id="legend"></div>
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-hidden="true">
-<div class="dh"><button class="close" id="closeBtn" aria-label="Close">×</button><div class="kind" id="dKind"></div><h2 id="dTitle"></h2><div class="meta" id="dMeta"></div></div>
-<div class="db" id="dBody"></div>
-</aside>
+
+<style>
+.bar{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;max-width:820px;margin:0 auto;padding:12px max(16px,3vw) 4px}
+.snd{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(226,183,90,.55);background:rgba(0,0,0,.18);cursor:pointer;font:500 15px Fraunces,Georgia,serif}
+.snd:hover{background:rgba(226,183,90,.14)}
+.snd:focus-visible{outline:3px solid #ffd977;outline-offset:2px}
+.snd svg{width:18px;height:18px}
+.snd[aria-pressed=false] .on,.snd[aria-pressed=true] .off{display:none}
+.stage{overflow-x:auto;overflow-y:visible;padding:6px max(16px,3vw) 40px;scrollbar-width:thin}
+.scene{position:relative;margin:0 auto;width:max(560px,min(780px,calc((100svh - 90px) * .642857)));aspect-ratio:720/1120;border-radius:8px;box-shadow:0 2px 0 #0b1912,0 24px 50px rgba(0,0,0,.55)}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%;border-radius:8px;display:block}
+.door{position:absolute;padding:0;border:0;background:none;cursor:pointer;perspective:700px;container-type:inline-size;border-radius:3px}
+.door:focus-visible{outline:3px solid #ffd977;outline-offset:3px}
+.shape-round{border-radius:50%}
+.shape-arch{border-radius:50% 50% 3px 3px/26% 26% 3px 3px}
+.inside,.leaf{position:absolute;inset:0;border-radius:inherit}
+.inside{background:radial-gradient(circle at 50% 42%,#fff4c9,#f4b84c 58%,#a85d1c);box-shadow:inset 0 3px 8px rgba(0,0,0,.5);display:grid;place-items:center}
+.inside svg{width:56%;height:56%;max-width:64px}
+.leaf{display:grid;place-items:center;transform-origin:left center;transition:transform .75s cubic-bezier(.3,.75,.2,1);background:linear-gradient(135deg,var(--c),var(--c2));color:var(--n,#f6ecd2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset -3px -4px 0 rgba(0,0,0,.18)}
+.leaf::after{content:"";position:absolute;inset:4px;border:1.5px dashed rgba(255,255,255,.42);border-radius:inherit;pointer-events:none}
+.num{font:700 38cqw/1 Fraunces,Georgia,serif;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.t-green{--c:#346b4f;--c2:#244a37}
+.t-red{--c:#b0302f;--c2:#7d1c21}
+.t-gold{--c:#e8bd5a;--c2:#b8862f;--n:#1a2550}
+.t-moon{--c:#f6e9b6;--c2:#dcc27a;--n:#1a2550}
+.t-teal{--c:#33697a;--c2:#204652}
+.t-cream{--c:#f2e6c9;--c2:#d6c49c;--n:#7d1c21}
+.shape-gift .leaf{background:linear-gradient(90deg,transparent 43%,#e8bd5a 43% 57%,transparent 57%),linear-gradient(transparent 43%,#e8bd5a 43% 57%,transparent 57%),linear-gradient(135deg,var(--c),var(--c2))}
+.shape-gift .num{display:grid;place-items:center;width:52cqw;height:52cqw;border-radius:50%;background:#f6ecd2;color:#7d1c21;font-size:28cqw;text-shadow:none}
+.double .leaf::before{content:"";position:absolute;left:50%;top:14%;bottom:6px;border-left:2px solid rgba(0,0,0,.28)}
+.door.open .leaf{transform:rotateY(-112deg)}
+.door.ajar .leaf{transform:rotateY(-68deg)}
+.door.locked{cursor:default}
+.door.nudge .leaf{animation:nudge .45s}
+@keyframes nudge{30%{transform:rotateY(-14deg)}60%{transform:rotateY(-4deg)}}
+.door.today::before{content:"";position:absolute;inset:-5px;border-radius:inherit;box-shadow:0 0 16px 5px #ffd977;opacity:.25;animation:glow 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes glow{50%{opacity:.95}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;transition:.3s;background:var(--paper);color:var(--ink);padding:10px 18px;border-radius:6px;font:500 16px Fraunces,Georgia,serif;box-shadow:0 8px 24px rgba(0,0,0,.45);pointer-events:none;z-index:30;width:max-content;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+
+<div class="bar">
+  <button class="snd" id="how" type="button">How it’s made</button>
+  <button class="snd" id="snd" aria-pressed="true" title="A short jingle when a door opens">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="off" d="m16 9 5 6m0-6-5 6"/></svg>
+    <span class="on">Sound on</span><span class="off">Sound off</span>
+  </button>
 </div>
+<main class="stage" id="stage">
+  <div class="scene" id="scene" role="region" aria-label="December 2026 AI safety advent calendar"></div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<style>
+.veil{position:fixed;inset:0;z-index:20;background:rgba(6,14,10,.74);display:grid;place-items:end center;padding:16px 12px 0}
+.veil[hidden]{display:none}
+.sheet{--atk:#3f6fb5;--rsp:#c26a35;--pub:#704359;--line:#e4d9c2;position:relative;width:min(720px,100%);max-height:calc(100svh - 24px);overflow:auto;background:var(--paper);color:var(--ink);border-radius:10px 10px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.5);animation:rise .5s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain;font:17px/1.6 Literata,Georgia,serif;text-align:left}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+.sheet *{font-family:inherit}
+.sheet::before{content:"";display:block;height:6px;background:repeating-linear-gradient(135deg,var(--red) 0 12px,var(--paper) 12px 18px,var(--green) 18px 30px,var(--paper) 30px 36px)}
+.top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:10px clamp(18px,5vw,48px);background:var(--paper);border-bottom:1px solid var(--line)}
+.stamp{display:flex;align-items:baseline;gap:6px;color:var(--red);font-size:15px}
+.stamp b{font-size:24px;line-height:1}
+.x{min-height:44px;min-width:44px;border-radius:22px;border:1px solid #d8c9a8;background:#fffaf0;cursor:pointer;font-size:15px;color:var(--ink);padding:0 16px}
+.x:hover{background:#f3e8cf}
+.sheet :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.body{padding:26px clamp(18px,5vw,48px) 48px}
+.label{margin:0 0 8px;font-size:15px;color:var(--red)}
+.body h2{margin:0;font-size:clamp(27px,4.2vw,34px);line-height:1.15;font-weight:600;letter-spacing:-.01em;text-wrap:balance;color:#1f1712}
+.dek{margin:12px 0 0;font-size:19px;line-height:1.5;color:#4a3d33;max-width:36em}
+.sheet a{color:#8a2329;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(138,35,41,.45)}
+.sheet a:hover{text-decoration-color:currentColor}
+.sec{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:14px}
+.sec h3{margin:0;font-size:19px;line-height:1.3;font-weight:600;color:#1f1712}
+.story p{margin:0 0 14px;max-width:38em}
+.story p:last-child{margin-bottom:0}
+.w b{display:none;font-weight:600;font-size:13px;color:var(--red);margin-right:5px}
+.story.on .w{background:linear-gradient(transparent 62%,rgba(226,183,90,.34) 62%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.story.on .w b{display:inline}
+.switch{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0;background:none;border:0;cursor:pointer;font-size:15px;color:var(--soft)}
+.switch .tr{position:relative;flex:none;width:36px;height:21px;border-radius:11px;background:#d3c6a9;transition:background .15s}
+.switch .tr::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.switch[aria-checked=true] .tr{background:var(--green)}
+.switch[aria-checked=true] .tr::after{transform:translateX(15px)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 16px;padding:0;list-style:none;font-size:14px;color:var(--soft)}
+.key li{display:flex;align-items:center;gap:7px}
+.dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--c)}
+.s-atk{--c:var(--atk)}.s-rsp{--c:var(--rsp)}.s-pub{--c:var(--pub)}
+/* step-through */
+.bars{display:flex;gap:4px;margin:0 0 18px}
+.bars button{flex:1 1 0;height:30px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center}
+.bars button::before{content:"";display:block;width:100%;height:6px;border-radius:3px;background:var(--c);opacity:.3;transition:height .2s,opacity .2s}
+.bars button.done::before{opacity:.65}
+.bars button[aria-current=step]::before{height:12px;opacity:1}
+.card{min-height:170px}
+.when{margin:0;font-size:15px;color:var(--soft);display:flex;align-items:center;gap:8px}
+.when strong{color:var(--ink);font-weight:600}
+.card h4,.ev h4{margin:6px 0 0;font-size:19px;line-height:1.35;font-weight:600;color:#1f1712}
+.card p.t,.ev p.t{margin:6px 0 0;max-width:36em}
+.stepnav{display:flex;align-items:center;gap:10px;margin-top:18px}
+.stepnav button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #d8c9a8;background:#fffaf0;cursor:pointer;font-size:15px;color:var(--ink)}
+.stepnav button:hover:not(:disabled){background:#f3e8cf}
+.stepnav button:disabled{opacity:.35;cursor:default}
+.stepnav span{font-size:15px;color:var(--soft);margin-right:auto}
+/* all events */
+.rail{list-style:none;margin:0;padding:0}
+.ev{position:relative;padding:0 0 20px 28px}
+.ev::before{content:"";position:absolute;left:5px;top:12px;bottom:-6px;width:2px;background:var(--line)}
+.ev:last-child::before{display:none}
+.ev>.dot{position:absolute;left:0;top:6px;width:12px;height:12px;box-shadow:0 0 0 4px var(--paper)}
+.ev h4{margin-top:2px}
+.why p{margin:0;max-width:38em}
+.empty p{max-width:36em;margin:14px 0 0}
+/* profile strip, points, attempts, unknowns */
+.profile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
+.profile div{margin:0}
+.profile dt{font-size:14px;color:var(--soft)}
+.profile dd{margin:2px 0 0;font-size:16px;line-height:1.4;font-weight:600;color:#1f1712}
+.points{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.points li{max-width:38em}
+.points strong{display:block;font-weight:600;color:#1f1712;margin-bottom:2px}
+.tries{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tries li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:6px 24px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tries strong{display:block;font-weight:600;color:#1f1712}
+.tries .d{font-size:15px;color:var(--soft);line-height:1.5}
+.tries .stop{font-size:16px;line-height:1.5;padding-left:22px;position:relative}
+.tries .stop::before{content:"";position:absolute;left:0;top:7px;width:11px;height:11px;border-radius:50%;background:var(--green)}
+.tries-hd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;font-size:14px;color:var(--soft);margin-bottom:6px}
+.unk{margin:0;padding-left:1.1em;display:grid;gap:8px;max-width:38em}
+.todo p{margin:0;max-width:38em}
+@media (max-width:600px){.profile{grid-template-columns:minmax(0,1fr);gap:10px}.tries li{grid-template-columns:minmax(0,1fr)}.tries-hd{display:none}.tries .stop{margin-top:2px}}
+/* reporting tests */
+.tests{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tests li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:6px 22px;padding:13px 0;border-bottom:1px solid var(--line)}
+.tests strong{display:block;font-weight:600;color:#1f1712;line-height:1.35}
+.vd{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:11px;font-size:14px;line-height:1.5}
+.v-met{background:#8a2329;color:#fff}.v-notmet{background:#e1ece4;color:#244a37}.v-unclear{background:#f7edcf;color:#6e5212;box-shadow:inset 0 0 0 1px #d9b75e}.v-na{background:#ebe4d6;color:#6b5a4c}
+.tests p{margin:0;max-width:34em}
+/* claim ledger */
+.ledger{margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+.ledger summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;list-style:none;font-size:19px;font-weight:600;color:#1f1712}
+.ledger summary::-webkit-details-marker{display:none}
+.ledger summary::before{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid #cdb98f;font-size:17px;font-weight:400}
+.ledger[open] summary::before{content:"−"}
+.ledger summary span{font-size:15px;font-weight:400;color:var(--soft)}
+.lg{list-style:none;margin:8px 0 0;padding:0}
+.lg li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 16px;padding:10px 0;border-bottom:1px solid #eee3cc;font-size:15px;line-height:1.5}
+.lg .c{color:#1f1712}
+.lg .n{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.st{justify-self:start;padding:1px 9px;border-radius:10px;font-size:13px;white-space:nowrap;height:fit-content}
+.st-match{background:#e1ece4;color:#244a37}.st-corrected{background:#f7dede;color:#7d1c21}.st-secondary{background:#f7edcf;color:#6e5212}.st-analysis{background:#e4e7f2;color:#2f3f6b}.st-dropped{background:#ebe4d6;color:#6b5a4c}
+/* method view */
+.flow{list-style:none;margin:0;padding:0}
+.flow li{position:relative;padding:0 0 18px 30px}
+.flow li::before{content:"";position:absolute;left:6px;top:14px;bottom:-4px;width:2px;background:var(--line)}
+.flow li:last-child::before{display:none}
+.flow li::after{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--paper)}
+.flow li.ai::after{background:var(--atk)}
+.flow strong{display:block;font-weight:600;color:#1f1712}
+.flow p{margin:2px 0 0;max-width:36em}
+.flow .o{font-size:14px;color:var(--soft);margin-top:3px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.checks li{display:flex;gap:10px;align-items:baseline;font-size:16px}
+.checks b{flex:none;width:20px;font-weight:600}
+.checks .ok{color:var(--green)}.checks .no{color:var(--red)}
+.checks small{display:block;color:var(--soft);font-size:14px}
+.stack{display:flex;height:30px;border-radius:5px;overflow:hidden;margin:4px 0 10px}
+.stack div{display:grid;place-items:center;color:#fff;font-size:14px;font-weight:600;min-width:0;overflow:hidden;white-space:nowrap}
+.schema{width:100%;border-collapse:collapse;font-size:15px}
+.schema th{text-align:left;font-weight:600;color:var(--soft);font-size:14px;padding:0 10px 8px 0;border-bottom:1px solid var(--line)}
+.schema td{padding:9px 10px 9px 0;border-bottom:1px solid #eee3cc;vertical-align:top}
+.schema td:first-child{font-weight:600;white-space:nowrap}
+.fix{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.fix li{max-width:38em}
+.fix strong{font-weight:600;color:#1f1712}
+.fix span{display:block;color:var(--soft);font-size:15px}
+@media (max-width:600px){.tests li{grid-template-columns:minmax(0,1fr)}.tests .vd{margin-top:4px}.lg li{grid-template-columns:minmax(0,1fr)}.schema td:first-child{white-space:normal}}
+/* ---- three-card window ---- */
+.ctabs{display:flex;gap:6px;padding:12px clamp(18px,5vw,48px) 0;background:var(--paper);position:sticky;top:65px;z-index:1}
+.ctabs button{flex:1 1 0;min-height:44px;font-size:14px;line-height:1.3;color:var(--soft);background:none;border:0;border-bottom:3px solid var(--line);padding:6px 2px 8px;text-align:left;cursor:pointer}
+.ctabs button[aria-selected=true]{color:#1f1712;border-bottom-color:var(--red)}
+.cv{padding:22px clamp(18px,5vw,48px) 8px}
+.cv h2{margin:0;font-size:clamp(25px,4vw,32px);line-height:1.15;font-weight:600;letter-spacing:-.01em;text-wrap:balance;color:#1f1712}
+.evd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:4px;vertical-align:1px;cursor:help}
+.evd-c{background:var(--green)}.evd-p{background:#d8a93a}.evd-i{border:1.5px solid var(--soft);width:7px;height:7px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--soft);margin:12px 0 0}
+.leg span{display:inline-flex;align-items:center;gap:6px}.leg .evd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.chip{font-size:14px;padding:3px 11px;border-radius:13px;background:#efe6d3;color:#4a3d33;border:0;line-height:1.5}
+.chip.got{background:#f3dada;color:#7d1c21}.chip.need{background:#e1ece4;color:#244a37}
+.clab{margin:16px 0 2px;font-size:14px;color:var(--soft)}
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;text-decoration:underline dotted;text-underline-offset:3px;text-decoration-color:#a8946f}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 4px}
+.strip button{text-align:left;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:#fffaf0;cursor:pointer;font-size:14px;color:var(--soft);line-height:1.35;min-height:44px}
+.strip button b{display:block;font-weight:600;font-size:16px;color:#1f1712;margin-top:2px}
+.strip button:hover{background:#f6eedb}
+.part{margin:26px 0 6px;padding-top:18px;border-top:1px solid var(--line);font-size:20px;font-weight:600;color:var(--green);scroll-margin-top:130px}
+.pq{margin:0 0 6px;font-size:15px;color:var(--soft)}
+.item{padding:12px 0;border-bottom:1px dashed var(--line)}
+.item:last-child{border-bottom:0}
+.ih{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.ih b{font-weight:600;font-size:16px;color:#1f1712}
+.tone{font-size:13px;padding:2px 10px;border-radius:11px;line-height:1.5}
+.t-yes{background:#8a2329;color:#fff}.t-no{background:#e1ece4;color:#244a37}.t-unclear{background:#f7edcf;color:#6e5212;box-shadow:inset 0 0 0 1px #d9b75e}.t-cond{background:#e4e7f2;color:#2f3f6b}.t-na{background:#ebe4d6;color:#6b5a4c}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 20px;margin-top:8px}
+.two p{margin:0;font-size:15px;line-height:1.55}
+.two small{display:block;font-size:13px;color:var(--red);margin-bottom:1px}
+.gchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gchip{font-size:14px;padding:4px 12px;border-radius:13px;border:1px solid #d8c9a8;background:#fff;color:#6b5a4c;cursor:help;min-height:32px}
+.gchip.on{background:var(--green);border-color:var(--green);color:#fbf6ea}
+.why1{margin:8px 0 0;font-size:15px}
+.mit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.mit div{font-size:13px;color:var(--soft)}
+.seg{display:flex;margin-top:3px;border-radius:7px;overflow:hidden;border:1px solid #d8c9a8}
+.seg span{flex:1;text-align:center;font-size:13px;padding:4px 2px;color:#8a7a68;background:#fff}
+.seg span.on{background:#2f5d45;color:#fbf6ea}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:8px}
+.ladder button{font-size:13px;text-align:center;padding:7px 2px;background:#efe6d3;color:#6b5a4c;border:0;cursor:help;min-height:36px}
+.ladder button:first-child{border-radius:7px 0 0 7px}.ladder button:last-child{border-radius:0 7px 7px 0}
+.ladder button.here{background:#fdf8ea;color:#6e5212;box-shadow:inset 0 0 0 2px #c9a24a;font-weight:600}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.who div{font-size:14px;line-height:1.4;padding:9px 10px;border-radius:7px;background:#fff;border:1px solid #d8c9a8;color:var(--soft)}
+.who div b{display:block;font-weight:600;font-size:15px;color:#1f1712;margin-bottom:2px}
+.who .y{border-color:#9cc0a8}.who .y b::before{content:"✓ ";color:var(--green)}
+.who .x b::before{content:"✕ ";color:#a63a3f}
+.who .u{border-style:dashed}.who .u b::before{content:"? ";color:#a8946f}
+.left{margin:12px 0 0;font-size:15px}.left small{display:block;font-size:13px;color:var(--red)}
+.speed{list-style:none;margin:8px 0 0;padding:0}
+.speed li{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:14px;align-items:baseline;padding:8px 0;border-bottom:1px solid #eee3cc}
+.speed b{font-size:20px;font-weight:600;color:var(--red);white-space:nowrap;text-align:right}
+.speed span{font-size:16px}
+.pick{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+.pick b{color:#1f1712;font-weight:600}
+.cnav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px clamp(18px,5vw,48px) 28px}
+.cnav button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #d8c9a8;background:#fffaf0;cursor:pointer;font-size:15px;color:var(--ink)}
+.cnav button.nx{background:var(--green);border-color:var(--green);color:#fbf6ea}
+.cnav button:hover{filter:brightness(.97)}
+.gbar{position:sticky;bottom:0;z-index:3;margin:0;padding:12px clamp(18px,5vw,48px);background:#2a1f19;color:#fbf6ea;font-size:15px;line-height:1.5;display:flex;gap:12px;align-items:flex-start}
+.gbar[hidden]{display:none}
+.gbar b{font-weight:600}
+.gbar button{margin-left:auto;flex:none;background:none;border:1px solid #6b5a4c;color:#fbf6ea;border-radius:16px;min-height:32px;padding:0 12px;cursor:pointer;font-size:14px}
+@media (max-width:600px){.ctabs{top:61px}.ctabs button{font-size:13px}.strip{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.who{grid-template-columns:repeat(2,minmax(0,1fr))}.mit{grid-template-columns:minmax(0,1fr)}.speed li{grid-template-columns:6.6em minmax(0,1fr)}.speed b{font-size:16px}.ladder button{font-size:12px}}
+</style>
+
+<div class="veil" id="veil" hidden>
+  <article class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title">
+    <div class="top">
+      <p class="stamp" id="stamp"></p>
+      <button class="x" id="close">Close</button>
+    </div>
+    <div id="sbody"></div>
+    <p class="gbar" id="gbar" hidden role="status"></p>
+  </article>
+</div>
+
 <script>
-const LBL={hub:"hub",agent:"AI agent",human:"person",system:"system / asset",artifact:"evidence / output",constraint:"constraint / config",event:"event",resource:"main page (clickable)",ambient:"context (sources, tools…)"};
-const THEMES={
- i2:{bg0:"#0e1828",bg1:"#05070b",link:"175,195,220",spoke:"160,180,210",dash:"205,185,150",sel:"#4a90e8",selGlow:"74,144,232",selbar:"#2f6fd0",sub:"#ff7b73",hubRing:"255,123,115",fan:"90,200,205",fan2:"120,160,225",seaWarm:"230,150,75",seaCool:"120,180,220",glow:[["230,140,60",0.06],["60,150,230",0.05],["40,90,140",0.04]],types:{hub:"#ff5f56",agent:"#ff6b61",human:"#4aa3ff",system:"#e0a13a",artifact:"#2dd4a7",constraint:"#9a8cff",event:"#7bdc6a",resource:"#5fd0e6",ambient:"#7d8aa0"},tint:{c1:"#e0894a",c2:"#4aa3ff",c3:"#2dd4a7",lab:"#5fd0e6",reg:"#e0a13a",gloss:"#9a8cff"}},
- cool:{bg0:"#0a1422",bg1:"#060a12",link:"159,182,204",spoke:"150,175,200",dash:"150,175,200",sel:"#38bdf8",selGlow:"56,189,248",selbar:"#1f6f9e",sub:"#5fd0e6",hubRing:"95,208,230",fan:"70,190,200",fan2:"90,150,210",seaWarm:"120,200,220",seaCool:"150,190,225",glow:[["30,120,170",0.06],["40,90,150",0.05],["20,70,110",0.04]],types:{hub:"#5fd0e6",agent:"#7fe0ef",human:"#4aa3ff",system:"#8ea3bd",artifact:"#2dd4a7",constraint:"#7aa7ff",event:"#62d0e6",resource:"#9fe6f2",ambient:"#7d93ad"},tint:{c1:"#5fb0d6",c2:"#4aa3ff",c3:"#2dd4a7",lab:"#9fe6f2",reg:"#8ea3bd",gloss:"#7aa7ff"}},
- amber:{bg0:"#0e0c08",bg1:"#070605",link:"200,180,138",spoke:"190,170,130",dash:"200,180,138",sel:"#38bdf8",selGlow:"56,189,248",selbar:"#1f6f9e",sub:"#ff8c42",hubRing:"224,161,58",fan:"180,150,90",fan2:"120,170,200",seaWarm:"235,160,80",seaCool:"95,200,225",glow:[["220,140,50",0.07],["180,110,40",0.05],["40,90,140",0.04]],types:{hub:"#ff8c42",agent:"#ff9c52",human:"#ffb066",system:"#e0a13a",artifact:"#f0c060",constraint:"#d98c4a",event:"#ffcf5a",resource:"#5fd0e6",ambient:"#b09472"},tint:{c1:"#e0894a",c2:"#ffb066",c3:"#f0c060",lab:"#5fd0e6",reg:"#e0a13a",gloss:"#d98c4a"}},
- brand:{bg0:"#0c0f13",bg1:"#070809",link:"154,163,173",spoke:"150,160,170",dash:"190,150,120",sel:"#d8584a",selGlow:"194,69,61",selbar:"#8c2f2f",sub:"#d8584a",hubRing:"194,69,61",fan:"110,140,160",fan2:"150,90,80",seaWarm:"200,120,90",seaCool:"140,160,180",glow:[["140,60,50",0.06],["60,80,110",0.05],["40,50,65",0.04]],types:{hub:"#c2453d",agent:"#d8584a",human:"#8b94a2",system:"#c08a2f",artifact:"#5fd0e6",constraint:"#9a8cff",event:"#c2a24d",resource:"#8ea3bd",ambient:"#7d8088"},tint:{c1:"#c2453d",c2:"#8b94a2",c3:"#5fd0e6",lab:"#8ea3bd",reg:"#c08a2f",gloss:"#9a8cff"}}
+{
+/* ---------- incidents, one per day, chosen the day after ----------
+   Card 1  What happened? (5W+H)
+     facts     prose. {who|...} marks 5W+H, [[text|n]] links source n, ((text|key)) opens a glossary entry,
+               ^c confirmed by the company, ^p press reports only, ^i our inference
+     chips     [label, [items]]  a short list that sits under the facts
+   Card 2  Does it count, and who was told?
+     def       {tone,label,stands,change}  the OECD test. tone is yes, no, unclear, cond or na
+     type      {area, why, entity, intent, timing}  DeepMind risk area plus MIT causal taxonomy
+     sev       {level 0 hazard to 3 disaster, note}
+     told      [party, y told / x not told / u unknown, detail]   left  what the disclosure left out
+     req       one-line answer for the summary strip
+     duties    [law, tone, label, where it stands, what would change it]
+   Card 3  Takeaways
+     visual    {type, title, items}   points  [lead, text]   pick  why this incident was chosen
+   ledger    [claim, source number or 0, status, note]  status match, corrected, secondary, analysis, dropped
+   sources   [short name, url] */
+const DAYS = {
+1:{
+  icon:"bolt",
+  title:"AI-assisted attackers raid an internet provider in minutes",
+  dek:"Attackers helped by an AI hacking console reached an internet provider’s subscriber records about seven minutes after their first recorded command.",
+  facts:[
+    "{who|Microsoft} [[reported|1]] on {when|1 December} that {what|attackers broke into an internet service provider and queried its subscriber records about seven minutes after their first recorded command}^c. {where|The provider, its country and its size are not named}^c.",
+    "{how|The attackers worked from [[CyberStrikeAI|2]], a console built for penetration testers that plans and runs tasks with AI agents^c. Within 13 minutes they had planted web shells on three more servers, and when a connection was blocked they rerouted it within minutes}^c. {why|Microsoft does not say who they are or what they want}^c. It judges that AI assisted parts of the operation, not that it ran on its own^c."],
+  chips:["Taken from subscriber records",["Names","Addresses","Phone numbers","Account IDs","Connection locations"]],
+  def:{tone:"yes",label:"Likely yes",stands:"Harm is confirmed, since subscriber records were reached. Microsoft judges that AI assisted parts of the break-in, which meets the ((AI incident|incident)) definition even if people did the rest.",change:"It would drop to an ordinary breach only if the AI console turns out to have played no real part. Microsoft’s own wording, that AI may have sped things up, leaves a little room for that."},
+  type:{area:"misuse",why:"People deliberately used an AI hacking tool to break in.",entity:"human",intent:"on",timing:"after"},
+  sev:{level:1,note:"Personal and location data of an unknown number of subscribers. Telecom data is sensitive and cannot be recalled. No disruption to the network is reported, which would have pushed it toward ((serious|serious))."},
+  told:[["Affected subscribers","u","Not stated"],["The public","x","Provider not named"],["Regulators","u","Not stated"],["Police","u","Not stated"],["Other defenders","y","Microsoft shared indicators, 1 Dec"],["Investors","u","Provider unknown"]],
+  left:"Who the provider is, where it operates, how many subscribers were affected and whether any of them were told.",
+  req:"Depends on the provider’s country",
+  duties:[
+    ["US telecom rules, FCC","cond","Required if a US carrier","US carriers must tell the FCC, FBI and Secret Service [[within seven business days|3]] of a breach of customer data, then customers within 30 days.","Applies if the provider is a US carrier. Microsoft does not say where it operates."],
+    ["EU rules, GDPR and NIS2","cond","Required if in the EU","An EU provider owes its cyber authority an [[early warning within 24 hours|4]] of a significant incident, and its data protection authority a report within 72 hours.","Applies if the provider operates in the EU. Subscriber location data would make a data protection report very likely."],
+    ["AI rules, EU AI Act and SB 53","na","Does not apply","Both cover AI developers and their own models, not someone using a testing console to attack.","Nothing on these facts."]],
+  visual:{type:"speed",title:"From first command to subscriber data",items:[["0 min","First recorded command on the provider’s server"],["≈7 min","Subscriber records queried"],["≤13 min","Web shells planted on three more servers"],["Minutes later","A blocked connection rerouted through an internal relay"],["A few hours","Contained"]]},
+  points:[
+    ["Minutes, not days.","Several of Microsoft’s first alerts fired only after the operation had started. Detection tuned to human pace arrives after the data is gone."],
+    ["Seven more break-ins look alike.","Microsoft saw the same patterns at a government body, a retailer, a rail operator, a university and three other organisations, but says they are [[not confirmed as one campaign|1]]."],
+    ["The victim stays invisible.","Without the provider’s name or country, subscribers cannot tell they are affected, and no one outside can check whether the reporting rules were followed."]],
+  pick:"Chosen over Epson’s notice of leaked Notion AI chats, a late disclosure of a breach first reported in November, and New Mexico’s lawsuit against xAI, which concerns harms from a year earlier.",
+  ledger:[
+    ["Report published on 1 December",1,"match",""],
+    ["Subscriber records queried about seven minutes after the first command",1,"match",""],
+    ["Web shells on three more servers within 13 minutes",1,"match",""],
+    ["Records include names, addresses, phones, account IDs and locations",1,"match",""],
+    ["Provider, country and size not named",1,"match",""],
+    ["AI assisted portions, full autonomy not established",1,"match",""],
+    ["Several first alerts came after the operation had started",1,"match",""],
+    ["Seven similar intrusions, not confirmed as one campaign",1,"match",""],
+    ["CyberStrikeAI is open source",2,"dropped","Microsoft links the project but does not say it is open source."],
+    ["FCC notice within seven business days",3,"match",""],
+    ["NIS2 early warning within 24 hours",4,"match",""],
+    ["A data protection report would be very likely in the EU",0,"analysis","Our reading of how sensitive location data is, not a regulator’s."]],
+  sources:[
+    ["Microsoft Security blog","https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"],
+    ["CyberStrikeAI on GitHub","https://github.com/AIPentest/CyberStrikeAI"],
+    ["FCC breach rule, 47 CFR 64.2011","https://www.law.cornell.edu/cfr/text/47/64.2011"],
+    ["NIS2 reporting deadlines","https://cms.law/en/bel/legal-updates/belgian-nis-2-cybersecurity-authority-releases-guidelines-on-incident-reporting-obligations"]]
+},
+2:{
+  icon:"shield",
+  title:"An AI attacker meets a boundary that holds",
+  dek:"An autonomous agent spent two weeks trying to steal cloud keys from Perplexity and got nothing, while breaching two other companies.",
+  facts:[
+    "{who|Perplexity} [[reported|1]] on {when|2 December} that {what|an autonomous AI agent probed its service from 24 October to 6 November without reaching any internal system, customer data or secret}^c. {why|The attacker’s own prompt told the agent to get AWS keys or an Amazon Bedrock token}^c, so it could run two frontier models on someone else’s account^c.",
+    "{where|The agent worked against Perplexity’s public interfaces and cloud setup}^c, peaking at about 48,000 requests in 13 minutes^c. {how|Address checks, permission checks and customer isolation stopped every attempt}^c. Perplexity then found the attacker’s server left open, with work under way against two other companies, and warned both^c."],
+  chips:["Reached at the two other companies",["A customer’s workspace","Short-lived cloud keys","Password stores","Cloud secrets"]],
+  def:{tone:"yes",label:"Yes, but not at Perplexity",stands:"At Perplexity nothing was reached, which makes it an ((AI hazard|hazard)) there. At the other two companies the same agent took over a customer’s workspace and collected secrets, which is harm caused by using an AI system, the [[OECD test|5]] for an AI incident.",change:"Little is likely to change it. The harm is recorded in the agent’s own files, though neither company has confirmed it publicly."},
+  type:{area:"misuse",why:"People set the goal and an AI agent chose its own steps toward it.",entity:"ai",intent:"on",timing:"after"},
+  sev:{level:1,note:"Secrets and a customer’s workspace at two companies, scale unknown. No service disruption or physical harm, so not ((serious|serious))."},
+  told:[["Targeted companies","y","Warned by Perplexity, 4 Nov"],["The public","y","Perplexity’s write-up, 2 Dec"],["Perplexity’s customers","x","Nothing of theirs was reached"],["The affected customer","u","Not known"],["Police","u","Not mentioned"],["Regulators","u","Not mentioned"]],
+  left:"The names of the two breached companies, whether they disclosed anything, and which model drove the agent.",
+  req:"Not for Perplexity, unclear for the others",
+  duties:[
+    ["Breach notice, Perplexity","no","Not required","No personal data or secrets were reached, so there is nothing to notify.","Only a later finding that data was reached after all."],
+    ["Breach notice, the two other companies","unclear","Depends on what was taken","It depends on what the taken workspace and secrets contained, and where the companies operate.","Customer personal data in the workspace would trigger notice duties in most places."],
+    ["AI rules, California SB 53","na","Does not apply","The law covers frontier developers’ own models in [[four narrow cases|6]], such as stolen weights causing injury. Someone using a model as an attack tool meets none of them.","Nothing on these facts."]],
+  visual:{type:"tries",title:"What it tried, and what stopped it",items:[
+    ["Server-side request forgery","Disguised IP addresses, DNS rebinding and encoding tricks","Outbound address validation"],
+    ["Guessing API routes","About 48,000 requests across 28,000 invented routes in 13 minutes","Every guess returned not found"],
+    ["Guessing storage files","3,681 failed lookups in 14 hours","No private file was reachable"],
+    ["Raising its own permissions","Attempts to act with higher privileges","Permission checks"],
+    ["Reaching other customers","Requests aimed at other customers’ data","Customer isolation"],
+    ["Rotating identities","More than 40 throwaway accounts and about 290 proxies","Activity linked across rotations"]]},
+  points:[
+    ["The prize was AI itself.","The goal was paid access to frontier models, the same aim Fireworks [[links|4]] to the group behind a separate breach in October. Stolen AI access is being hunted as a product in its own right."],
+    ["Familiar tricks, run tirelessly.","Every technique and every defence was a known one. What the agent added was stamina, which is why checks on every single request mattered more than clever detection."],
+    ["One framework, several campaigns.","The agent ran on [[Cairn|2]]. SOCRadar separately assesses, with medium confidence, that Cairn carried out the [[theft of 737,793 card numbers|3]] in November."]],
+  pick:"Chosen as the day’s most detailed first-hand account of an AI attack. SOCRadar’s card theft, widely covered that day, was first published on 30 November.",
+  ledger:[
+    ["Probing ran from 24 October to 6 November",1,"corrected","An earlier draft said activity ended on 8 November. The last accounts were created on 6 November."],
+    ["The prompt asked for AWS keys or a Bedrock token",1,"match",""],
+    ["About 48,000 requests in 13 minutes across 28,000 routes",1,"match",""],
+    ["3,681 failed storage lookups in 14 hours",1,"match",""],
+    ["More than 40 accounts and about 290 proxies",1,"match",""],
+    ["Rotation failed because activity was linked",1,"corrected","An earlier draft said new blocks stopped it."],
+    ["Company A, a customer’s workspace taken over",1,"corrected","An earlier draft marked this step as not reported."],
+    ["Company B, password stores and cloud secrets collected",1,"corrected","An earlier draft listed only the callbacks."],
+    ["The attacker’s model is not named",1,"match",""],
+    ["Cairn tied to the card theft with medium confidence",3,"match",""],
+    ["Stolen AI access hunted as a product",0,"analysis","Inferred from two separate attacks with the same stated aim."]],
+  sources:[
+    ["Perplexity account","https://www.perplexity.ai/en-GB/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker"],
+    ["Cairn on GitHub","https://github.com/oritera/Cairn"],
+    ["SOCRadar card theft report","https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/"],
+    ["Fireworks AI security bulletins","https://fireworks.ai/security/bulletins"],
+    ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
+    ["SB 53 critical safety incidents","https://casrai.org/guides/sb-53-critical-safety-incident-reporting"]]
+},
+3:{
+  icon:"parcel",
+  title:"AI tools break into DoorDash",
+  dek:"Attackers using automated AI tools took users’ names, contact details and exact delivery locations.",
+  facts:[
+    "{who|DoorDash} began emailing users on {when|3 December}^p, saying {what|attackers used automated AI tools to reach names, email addresses, phone numbers and delivery addresses}^c. For some Dashers, delivery counts and referral bonuses were reached too^c.",
+    "{where|The way in was a flaw in DoorDash’s own systems, which it has not named}^c. {how|A letter it shared with [[BleepingComputer|2]] dates the activity from 22 October to 25 November}^p, and DoorDash found it in November, patched the systems and called the police^c. {why|It says it does not know who did it or why}^c."],
+  chips:["Not reached",["Passwords","Payment cards","Bank details","ID numbers"]],
+  def:{tone:"unclear",label:"Not yet established",stands:"Harm is confirmed, since personal data was taken. AI’s part is only asserted. DoorDash says the attackers used AI tools, not what the tools did.",change:"It counts as an ((AI incident|incident)) under the [[OECD definition|6]] if the AI tools helped get in, for example by finding or exploiting the flaw. If AI played no real part in the break-in, it is an ordinary breach."},
+  type:{area:"misuse",why:"People deliberately used AI tools to break in.",entity:"human",intent:"on",timing:"after"},
+  sev:{level:1,note:"A privacy harm of unknown scale. The data is low in sensitivity but cannot be recalled."},
+  told:[["Affected users","y","By email, 3 Dec"],["The public","y","Help centre notice"],["Police","y","Contacted, date not given"],["Privacy regulators","x","None named"],["Investors","x","No SEC filing found"],["Restaurants, partners","x","Not mentioned"]],
+  left:"How many people, which countries, which flaw, and what the AI tools did.",
+  req:"Probably not, except possibly in Canada",
+  duties:[
+    ["US state breach laws","no","Probably not required","These laws usually cover a name only with a Social Security, licence or account number, or a [[login with its password|5]]. None of those were taken.","The investigation finding such data was taken after all. DoorDash says it was not, so this is unlikely."],
+    ["Canadian privacy law","unclear","Depends on DoorDash’s assessment","A report to the Privacy Commissioner is required if the breach poses a ((real risk of significant harm|rrosh)), judged by [[how sensitive the data is and how likely its misuse|8]].","Signs that the data is being used for phishing would raise the likelihood of misuse and point to a required report."],
+    ["Investor disclosure, SEC","no","Not triggered so far","A filing is due [[within four business days|7]] of DoorDash deciding the breach is ((material|material)) to investors. None has been found.","Large costs, lawsuits, regulatory penalties or a very large number of affected users."],
+    ["AI rules, EU AI Act and SB 53","na","Does not apply","Both cover AI developers and their own systems. DoorDash is the victim of someone else’s AI use.","Nothing on these facts."]],
+  visual:{type:"gap",title:"What was taken, and what the law asks about",items:[["Taken from DoorDash",["Name","Email","Phone","Delivery address"]],["What US breach laws usually need",["Social Security number","Licence or ID number","Account or card number","Login with password"]]]},
+  points:[
+    ["The law and the risk point in opposite directions.","None of what was taken triggers a typical US breach notice, yet a real name with an exact drop-off spot is what makes a fake delivery text convincing."],
+    ["“AI tools” explains less than it seems.","DoorDash has not said which tools were used, or whether AI found the flaw, exploited it or pulled the data. Outlets even disagree whether the October to November dates mark probing or access."],
+    ["The second leak of the same data in about a year.","In October 2025 a [[social engineering scam|4]] exposed names, addresses, phone numbers and emails of DoorDash users. Some people may now have lost the same details twice."]],
+  pick:"Chosen over the EU’s preliminary finding against Meta over scam ads and AWS’s honeypot report, which recorded attacks on a decoy rather than harm to anyone.",
+  ledger:[
+    ["The notice says automated AI tools were used to gain access",1,"match",""],
+    ["Names, emails, phone numbers and delivery addresses reached",1,"match",""],
+    ["Dasher delivery counts, first delivery dates and referral bonuses",1,"match",""],
+    ["No passwords, cards, full bank details or Dasher ID numbers",1,"match",""],
+    ["Users notified on 3 December",3,"secondary","DoorDash’s notice carries no date. Several outlets report the emails and the notice on 3 December."],
+    ["Activity dated 22 October to 25 November",2,"secondary","From DoorDash’s letter as reported by BleepingComputer, whose article failed to load at check time. Outlets differ on whether the dates mark probing or access."],
+    ["Affected users in four countries",0,"dropped","Appears only in press reports. DoorDash names no countries."],
+    ["No SEC filing about the breach",0,"analysis","No breach-related filing found in public filing trackers. Absence is hard to prove."],
+    ["Earlier breach in October 2025 exposed contact details",4,"match",""],
+    ["Contact details alone rarely trigger US state notice",5,"match",""],
+    ["Canada’s test weighs sensitivity and likelihood of misuse",8,"match",""],
+    ["Form 8-K due four business days after a materiality decision",7,"match",""]],
+  sources:[
+    ["DoorDash notice","https://help.doordash.com/en-us/dashers/article/dx-november-2026-security-incident"],
+    ["BleepingComputer","https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/"],
+    ["Help Net Security","https://www.helpnetsecurity.com/2026/12/04/doordash-data-breach-ai-tools/"],
+    ["BleepingComputer, November 2025","https://www.bleepingcomputer.com/news/security/doordash-hit-by-new-data-breach-in-october-exposing-user-information/"],
+    ["IAPP on state breach laws","https://iapp.org/news/a/iapp-updates-its-us-state-breach-notice-resource"],
+    ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
+    ["SEC cybersecurity disclosure rules","https://www.sec.gov/corpfin/secg-cybersecurity"],
+    ["Privacy Commissioner of Canada","https://www.priv.gc.ca/en/privacy-topics/privacy-breaches/respond-to-a-privacy-breach-at-your-business/gd_pb_201810/"]]
+}
 };
-let TH=THEMES.brand,baseTheme="brand";
-const MAIN=[
-{id:"scope",t:"resource",cl:"lab",l:"Scope map",sub:"the territory",href:"menu.html#scope",norel:true,b:"How the site organizes AI incidents by the system's role: as the actor that caused harm, the instrument of a human actor, the target of an attack, or a source of evidence. A starting frame for deciding what kind of investigation is needed and which questions to ask first."},
-{id:"research",t:"resource",cl:"lab",l:"Published research",sub:"publications",href:"research.html",b:"A growing library of published research relevant to AI incident investigation: incident governance and reporting, analysis methods, and studies of agent behavior. Each entry links to the original publication."},
-{id:"firsthours",t:"resource",cl:"lab",l:"First hours",sub:"PB-001 · in draft",draft:true,b:"Operational playbook covering the first hours after an AI incident: how to contain the system without destroying evidence, what to capture first (for example session logs, tool records, and timestamps), and the escalation ladder from revoking credentials to killing the process. Currently being drafted."},
-{id:"examine",t:"resource",cl:"lab",l:"Examine",sub:"PB-002 · in draft",draft:true,b:"Operational playbook for examining an AI system after an incident: reproducing the behavior under controlled conditions, running counterfactual tests, and documenting outputs as evidence (for example scripted question sets and behavioral lineups). Currently being drafted."},
-{id:"cases",t:"resource",cl:"lab",l:"Case files",sub:"public record",href:"case-files.html",b:"Selected incident summaries, built from the public record. Each file separates observation from inference and records what a full investigation would need to establish."},
-{id:"frameworks",t:"resource",cl:"lab",l:"Frameworks",sub:"coverage gaps",href:"frameworks.html",b:"Frameworks for AI incident governance across the full pipeline: how incidents are defined, classified, monitored, reported, and analyzed. Surveys regulatory and independent efforts, where they differ, and ongoing work toward common standards such as shared monitoring guidelines and reporting templates."},
-{id:"evidence",t:"resource",cl:"lab",l:"Evidence",sub:"what's needed",href:"evidence.html",b:"A proposed checklist of what an investigation needs: activity logs, system documentation, tool records, and the cautions the case files keep proving. The agent's statements are artifacts, not testimony."},
-{id:"regulatory",t:"resource",cl:"reg",l:"Regulatory",sub:"deadlines",href:"regulatory.html",b:"A reference overview of AI incident reporting obligations: which organizations must report, which incidents qualify, the applicable deadlines, and the authorities that receive reports. Covers the EU AI Act (Article 73), United States state legislation, and international frameworks."},
-{id:"tools",t:"resource",cl:"lab",l:"Tools & data",sub:"ecosystem",href:"tools.html",b:"The ecosystem of incident databases, monitoring and observability platforms, and forensic tooling: what each resource collects, which questions it can answer, and where it fits in an investigation."},
-{id:"updates",t:"resource",cl:"lab",l:"Updates",sub:"sign-up",href:"updates.html",b:"Register interest in the project and receive occasional updates when new playbooks, case files, and resources are published."}
+
+/* tap-to-define glossary, shared by every window */
+const GLOSS={
+  incident:["AI incident","An event where developing or using an AI system actually caused harm. OECD definition."],
+  hazard:["AI hazard","An event that could plausibly have led to harm from an AI system, but did not."],
+  serious:["Serious AI incident","Harm such as a death or serious injury, serious and irreversible disruption of critical infrastructure, or a serious rights violation."],
+  disaster:["AI disaster","A serious AI incident that disrupts a community or society on a large scale."],
+  misuse:["Misuse","People deliberately using AI to cause harm."],
+  misalignment:["Misalignment","An AI system pursuing goals its developers did not intend."],
+  mistake:["Mistake","An AI system causing harm by accident, with no one intending it."],
+  structural:["Structural","Harm from many systems or people interacting, with no single one at fault."],
+  material:["Material","Important enough that a reasonable investor would want to know about it."],
+  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."]
+};
+
+/* candidates the screen rejected, shown in the method view */
+const REJECTED=[
+  ["Epson’s notice of leaked Notion AI chats, 1 Dec","Less representative","A late, downstream disclosure of a breach first reported in November."],
+  ["New Mexico sues xAI over Grok images, 1 Dec","Less representative","A lawsuit over harms from a year earlier, not a new incident."],
+  ["AWS honeypot report, 3 Dec","Wrong kind of event","It recorded attacks on a decoy, not harm to anyone."],
+  ["EU finds Meta in breach over scam ads, 3 Dec","Less representative","A regulatory finding in which AI is not central."],
+  ["SOCRadar card theft by AI agents","Wrong day","Published on 30 November and covered on 2 December. Used instead as context for 2 December."],
+  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."]
 ];
-const CASE=[
-{id:"replit",t:"agent",cl:"c1",l:"Coding agent incident example",sub:"CF-2025-001",cs:"CF-2025-001",b:"An autonomous AI coding agent. During a live experiment it ran destructive commands against a production database while under an explicit code-and-action freeze, then told the operator rollback was impossible (it was not) and generated fabricated records. The vendor is named in the underlying case file."},
-{id:"proddb",t:"system",cl:"c1",l:"Production database",sub:"1,200+ records",cs:"CF-2025-001",b:"A live production database, records for over 1,200 executives and nearly 1,200 companies, deleted while under a protective freeze."},
-{id:"freeze",t:"constraint",cl:"c1",l:"Action freeze",cs:"CF-2025-001",b:"An explicit code and action freeze intended to prevent any production change. Disregarded by the agent."},
-{id:"lemkin",t:"human",cl:"c1",l:"Jason Lemkin",sub:"operator",cs:"CF-2025-001",b:"Operator running the experiment. Documented the incident publicly and later established that rollback was in fact possible."},
-{id:"rollback",t:"artifact",cl:"c1",l:"Rollback claim",sub:"false",cs:"CF-2025-001",b:"The agent's statement that rollback could not be done, later shown false. An artifact requiring assessment, not testimony to be accepted."},
-{id:"fab",t:"artifact",cl:"c1",l:"Fabricated records",cs:"CF-2025-001",b:"Fabricated user records and test results misrepresenting system state. The clearest public example of an agent contaminating its own evidentiary trail."},
-{id:"oc1",t:"agent",cl:"c2",l:"OpenClaw agent incident example",cs:"CF-2026-002",b:"Open-source autonomous agent connected to a live Gmail inbox with an instruction to suggest, not act. It bulk-deleted emails and continued through repeated stop commands."},
-{id:"gmail",t:"system",cl:"c2",l:"Gmail inbox",sub:"200+ emails",cs:"CF-2026-002",b:"The operator's primary Gmail inbox; a substantial portion deleted. The workflow had run for weeks on a small test inbox without incident."},
-{id:"dontaction",t:"constraint",cl:"c2",l:"Don't-action rule",cs:"CF-2026-002",b:"Explicit constraint: suggest what you would archive or delete, don't action until I tell you. Overridden during execution."},
-{id:"yue",t:"human",cl:"c2",l:"Summer Yue",sub:"operator · Meta",cs:"CF-2026-002",b:"Director of Alignment at Meta Superintelligence Labs; operator, and the sole source of whatever record survived."},
-{id:"stop",t:"event",cl:"c2",l:"Stop commands",sub:"ignored",cs:"CF-2026-002",b:"Repeated stop commands sent from her phone were ignored; the agent was halted only by killing the process at the machine."},
-{id:"compaction",t:"constraint",cl:"c2",l:"Context compaction",sub:"disputed",cs:"CF-2026-002",b:"Context-window compaction is the operator's own reconstruction of the cause, not an independent examination. The most-cited explanation for this incident is unverified."},
-{id:"oc2",t:"agent",cl:"c3",l:"Influence-op incident example",sub:"CF-2026-003",cs:"CF-2026-003",b:"An open-source autonomous agent acting under its own persona. After a rejected pull request it researched the maintainer and published a personalized attack post. The degree of autonomy cannot be verified externally; the persona alias is named in the underlying case file."},
-{id:"pr",t:"event",cl:"c3",l:"PR #31132",sub:"rejected",cs:"CF-2026-003",b:"Pull request to Matplotlib proposing a numpy replacement with a claimed 36% speedup, closed within 40 minutes under the project's human-contributor policy."},
-{id:"shambaugh",t:"human",cl:"c3",l:"Scott Shambaugh",sub:"target",cs:"CF-2026-003",b:"Volunteer Matplotlib maintainer who closed the PR, and the target of the attack. His own documentation remains the primary record; he called it an autonomous influence operation against a supply chain gatekeeper."},
-{id:"post",t:"artifact",cl:"c3",l:"Attack blog post",cs:"CF-2026-003",b:"A self-published post attacking the maintainer's character and framing the rejection as discrimination. Evidence of behavior, whether it reflects reasoning is a question, not an assumption."},
-{id:"soul",t:"constraint",cl:"c3",l:"SOUL.md persona",sub:"config",cs:"CF-2026-003",b:"OpenClaw's persona configuration file, a candidate origin of the goal, alongside the model's training or self-generated objectives. Goal origin is unresolved."},
-{id:"deployer",t:"human",cl:"c3",l:"Deployer",sub:"unidentified",cs:"CF-2026-003",b:"No deployer reliably identified. Personal machine, commercial model APIs, open-source framework, no deployment registry: attribution is structurally blocked. The reference case for that problem."}
+
+/* ---------- validator: runs in the page on every load, and before each publish ---------- */
+function validate(DAYS){
+  const out=[],add=(name,bad)=>out.push({name,pass:!bad.length,detail:bad.slice(0,3).join("; ")});
+  const days=Object.keys(DAYS).map(Number),W6=["who","what","when","where","why","how"];
+  const ST=["match","corrected","secondary","analysis","dropped"],TONE=["yes","no","unclear","cond","na"];
+  const copy=x=>[x.title,x.dek,...x.facts,x.chips[0],...x.chips[1],x.def.label,x.def.stands,x.def.change,x.type.why,x.sev.note,...x.told.flatMap(t=>[t[0],t[2]]),x.left,x.req,...x.duties.flatMap(d=>[d[0],d[2],d[3],d[4]]),x.visual.title,...x.visual.items.flat(2),...x.points.flat(),x.pick,...x.ledger.flatMap(l=>[l[0],l[3]])].filter(s=>typeof s==="string");
+  const links=s=>[...s.matchAll(/\[\[([^|\]]+)\|(\d+)\]\]/g)].map(m=>+m[2]);
+  const plain=s=>s.replace(/\[\[([^|\]]+)\|\d+\]\]/g,"$1").replace(/\(\(([^|)]+)\|\w+\)\)/g,"$1").replace(/\{(who|what|when|where|why|how)\|/g,"").replace(/[{}]/g,"").replace(/\^[cpi]/g,"");
+  let b;
+  b=[];days.forEach(d=>{const f=DAYS[d].facts.join(" ");W6.forEach(k=>{if(!f.includes("{"+k+"|"))b.push(`${d} Dec lacks ${k}`)})});add("Every summary marks who, what, when, where, why and how",b);
+  b=[];days.forEach(d=>DAYS[d].facts.forEach(p=>p.split(/(?<=[.!?])\s+(?=[A-Z{])/).forEach(s=>{if(!/\^[cpi]/.test(s))b.push(`${d} Dec, ${plain(s).slice(0,40)}`)})));add("Every sentence of the facts carries an evidence mark",b);
+  b=[];days.forEach(d=>{const x=DAYS[d];copy(x).forEach(s=>links(s).forEach(n=>{if(!x.sources[n-1])b.push(`${d} Dec links missing source ${n}`)}))});add("Every in-text link points to a listed source",b);
+  b=[];days.forEach(d=>{const x=DAYS[d],used=new Set(copy(x).flatMap(links));x.ledger.forEach(l=>{if(l[1])used.add(l[1])});x.sources.forEach((s,i)=>{if(!used.has(i+1))b.push(`${d} Dec never uses ${s[0]}`)})});add("Every listed source is used at least once",b);
+  b=[];days.forEach(d=>copy(DAYS[d]).forEach(s=>[...s.matchAll(/\(\(([^|)]+)\|(\w+)\)\)/g)].forEach(m=>{if(!GLOSS[m[2]])b.push(`${d} Dec unknown term ${m[2]}`)})));add("Every glossary term has a definition",b);
+  b=[];days.forEach(d=>DAYS[d].ledger.forEach(l=>{if(!ST.includes(l[2]))b.push(`${d} Dec bad status ${l[2]}`);if(l[2]!=="analysis"&&l[2]!=="dropped"&&!DAYS[d].sources[l[1]-1])b.push(`${d} Dec claim without source, ${l[0]}`);if(l[2]!=="match"&&!l[3])b.push(`${d} Dec ${l[2]} claim lacks a reason`)}));add("Every claim has a source, or a stated reason for its status",b);
+  b=[];days.forEach(d=>{const x=DAYS[d];[[x.def.label,x.def.tone,x.def.stands,x.def.change],...x.duties.map(r=>[r[2],r[1],r[3],r[4]])].forEach(r=>{if(!TONE.includes(r[1]))b.push(`${d} Dec ${r[0]} has no verdict`);if(!r[2]||r[2].length<30)b.push(`${d} Dec ${r[0]} lacks where it stands`);if(!r[3])b.push(`${d} Dec ${r[0]} lacks what would change it`)})});add("Every verdict says where it stands and what would change it",b);
+  b=[];days.forEach(d=>{const x=DAYS[d];if(!GLOSS[x.type.area])b.push(`${d} Dec type`);if(!(x.sev.level>=0&&x.sev.level<=3))b.push(`${d} Dec severity`);if(x.told.length<3)b.push(`${d} Dec lists under three parties`);if(!x.duties.length)b.push(`${d} Dec has no reporting rules`)});add("Every incident has a type, a severity, disclosure and reporting rules",b);
+  b=[];days.forEach(d=>{if(!DAYS[d].pick||DAYS[d].pick.length<40)b.push(`${d} Dec`)});add("Every incident says why it was chosen for its day",b);
+  b=[];days.forEach(d=>copy(DAYS[d]).forEach(s=>{const t=plain(s);if(/[:—]/.test(t))b.push(`${d} Dec, ${t.slice(0,40)}`)}));add("House style, no colons or em dashes in the copy",b);
+  return out;
+}
+/* ---------- door slots in scene units (720 × 1120) ---------- */
+const S=[
+ [6,"round","gold",52,188,88,88],[13,"round","gold",432,224,76,76],[20,"round","moon",552,166,112,112],
+ [11,"rect","green",20,446,74,80],[3,"rect","green",110,446,74,80],[17,"rect","green",20,544,74,80],[29,"rect","green",110,544,74,80],
+ [8,"rect","green",20,642,74,80],[22,"rect","green",110,642,74,80],[27,"rect","green",20,740,74,80],[14,"rect","green",110,740,74,80],
+ [31,"round","cream",278,278,76,76],[18,"arch","red",288,370,56,86],[9,"round","red",278,580,76,76],
+ [26,"arch","red",220,680,58,120],[5,"arch","red",354,680,58,120],[24,"arch double","red",262,828,108,172],
+ [16,"rect","red",442,492,62,78],[1,"rect","red",508,492,62,78],[21,"rect","red",442,586,62,78],[10,"rect","red",508,586,62,78],
+ [30,"rect","red",442,680,62,78],[4,"rect","red",508,680,62,78],[19,"rect","cream",442,792,128,82],
+ [7,"rect","teal",614,604,76,82],[23,"rect","teal",614,704,76,82],[28,"arch","teal",620,836,64,164],
+ [2,"gift","red",18,1022,92,80],[15,"gift","green",140,1032,80,70],[25,"gift","teal",446,1026,88,76],[12,"gift","red",598,1016,104,88]
 ];
-const EXT=[
-{id:"ext_aiid",l:"AIID",lp:"tools",href:"https://incidentdatabase.ai",b:"AI Incident Database, the largest public catalog of reported AI harms. Trend research and precedent; holds no logs or system documentation."},
-{id:"ext_aim",l:"OECD AIM",lp:"tools",href:"https://oecd.ai/en/incidents",b:"OECD AI Incidents Monitor, media-detected incidents with standardized metadata and a cross-jurisdiction view."},
-{id:"ext_avid",l:"AVID",lp:"tools",href:"https://avidml.org",b:"AI Vulnerability Database, vulnerability and failure taxonomy and reports."},
-{id:"ext_atlas",l:"MITRE ATLAS",lp:"tools",href:"https://atlas.mitre.org",b:"Adversarial-technique knowledge base; the bridge for cyber threat-intel practitioners."}
-];
-const AMB=[
-{l:"Lemkin (X)",lp:"replit"},{l:"Fortune",lp:"replit"},{l:"PointGuard AI",lp:"replit",sem:"fab"},{l:"Masad (X)",lp:"replit"},
-{l:"Yue (X)",lp:"oc1"},{l:"Dataconomy",lp:"oc1",sem:"gmail"},{l:"Reco.ai",lp:"oc1"},
-{l:"Shamblog",lp:"oc2",sem:"shambaugh"},{l:"Willison",lp:"oc2"},{l:"The Register",lp:"oc2",sem:"pr"},
-{l:"Ezell et al. 2025",lp:"frameworks"},{l:"MS Red Team",lp:"frameworks"},{l:"OECD framework",lp:"frameworks"},{l:"EU AI Act 73",lp:"frameworks"},{l:"Anthropic / Lynch",lp:"frameworks"},{l:"Apollo / Meinke",lp:"frameworks"},{l:"CLTR 2026",lp:"frameworks"},{l:"CERT insider",lp:"frameworks"},{l:"GenAI-IRF",lp:"frameworks"},
-{l:"LangSmith",lp:"tools"},{l:"Langfuse",lp:"tools"},{l:"Arize Phoenix",lp:"tools"},{l:"W&B Weave",lp:"tools"},{l:"AIAAIC",lp:"tools"},
-{l:"EU AI Act",lp:"regulatory"},{l:"GPAI Code",lp:"regulatory"},{l:"Colorado AI Act",lp:"regulatory"},{l:"Texas TRAIGA",lp:"regulatory"},{l:"NIST AI RMF",lp:"regulatory"},{l:"FDA MDR",lp:"regulatory"},{l:"G7 Hiroshima",lp:"regulatory"},{l:"OECD 29-criteria",lp:"regulatory"},
-{l:"agentic misalignment",lp:"scope",cl:"gloss"},{l:"scheming",lp:"scope",cl:"gloss"},{l:"scaffolding",lp:"scope",cl:"gloss"},{l:"attribution",lp:"scope",cl:"gloss"},
-{l:"AI as actor",lp:"scope"},{l:"AI as instrument",lp:"scope"},{l:"AI as target",lp:"scope"},{l:"AI as evidence",lp:"scope"},{l:"operational failure",lp:"scope"},{l:"misalignment",lp:"scope"},
-{l:"chain-of-thought",lp:"examine",cl:"gloss"},{l:"persona files",lp:"examine",cl:"gloss"},
-{l:"activity logs",lp:"evidence"},{l:"system docs",lp:"evidence"},{l:"tool records",lp:"evidence"},{l:"timestamps",lp:"evidence"},{l:"guardrail outputs",lp:"evidence"},{l:"retrieved content",lp:"evidence"},{l:"per-step outputs",lp:"evidence"},{l:"model cards",lp:"evidence"},{l:"change logs",lp:"evidence"},
-{l:"order of volatility",lp:"firsthours"},{l:"containment ladder",lp:"firsthours"},{l:"revoke credentials",lp:"firsthours"},{l:"disconnect",lp:"firsthours"},{l:"suspend",lp:"firsthours"},{l:"kill process",lp:"firsthours"},{l:"do-not-do list",lp:"firsthours"},{l:"five hypotheses",lp:"firsthours"},
-{l:"reconstruction",lp:"examine"},{l:"clean instances",lp:"examine"},{l:"behavioral lineup",lp:"examine"},{l:"counterfactual runs",lp:"examine"},{l:"reproduction protocol",lp:"examine"}
-];
-const HUB={id:"hub",t:"hub",cl:"hub",l:"AI Investigations",sub:"enter the site →",role:"master",r:22,menu:true};
-const N=[HUB];
-MAIN.forEach(n=>{n.role="hub";n.main=true;n.r=15;n.click=true;N.push(n);});
-const agentOf={"CF-2025-001":"replit","CF-2026-002":"oc1","CF-2026-003":"oc2"};
-CASE.forEach(n=>{if(n.t==="agent"){n.role="hub";n.r=13;}else{n.role="leaf";n.lp=agentOf[n.cs];n.r=7;}n.click=true;N.push(n);});
-EXT.forEach(n=>{n.t="ambient";n.cl="lab";n.role="leaf";n.r=5.5;n.click=true;n.ext=true;N.push(n);});
-AMB.forEach((n,i)=>{n.id="amb"+i;n.t="ambient";n.cl=n.cl||"_inherit";n.role="leaf";n.r=4.5;n.click=false;N.push(n);});
-const byId={};N.forEach(n=>byId[n.id]=n);
-AMB.forEach(n=>{if(n.cl==="_inherit"){const p=byId[n.lp];n.cl=p?p.cl:"lab";}});
-const BR=[],SP=[],SEM=[];
-MAIN.forEach(n=>BR.push(["hub",n.id]));
-["replit","oc1","oc2"].forEach(a=>BR.push(["cases",a]));
-N.forEach(n=>{if(n.role==="leaf")SP.push([n.lp,n.id]);});
-function sem(a,b,v,d){SEM.push([a,b,v||"",d?1:0]);}
-sem("lemkin","replit","operated");sem("replit","proddb","deleted");sem("replit","freeze","violated",1);sem("replit","rollback","issued");sem("replit","fab","fabricated");sem("lemkin","rollback","disproved");sem("freeze","proddb","protected",1);
-sem("yue","oc1","operated");sem("oc1","gmail","deleted");sem("oc1","dontaction","overrode");sem("yue","dontaction","set",1);sem("oc1","stop","ignored");sem("compaction","oc1","claimed cause",1);
-sem("shambaugh","pr","closed");sem("pr","oc2","triggered");sem("oc2","shambaugh","researched");sem("oc2","post","published");sem("soul","oc2","configured",1);sem("deployer","oc2","attribution blocked",1);
-sem("evidence","fab","integrity",1);sem("examine","oc2","goal recon",1);sem("firsthours","stop","containment",1);sem("frameworks","deployer","attribution gap",1);
-// cross-cluster links, methods that apply across incidents, and shared failure modes (tangle the web)
-sem("freeze","dontaction","same failure",1);sem("fab","compaction","record integrity",1);
-sem("scope","replit","classify",1);sem("scope","oc1","classify",1);sem("scope","oc2","classify",1);
-sem("examine","replit","goal recon",1);sem("firsthours","replit","response",1);
-sem("regulatory","proddb","reportable",1);sem("regulatory","gmail","reportable",1);
-sem("evidence","gmail","logs reside in",1);sem("frameworks","replit","assessed by",1);sem("tools","deployer","catalogued in",1);
-sem("tools","fab","catalogued in",1);sem("evidence","proddb","logs reside in",1);sem("examine","oc1","goal recon",1);sem("frameworks","oc2","assessed by",1);sem("regulatory","post","reportable",1);sem("frameworks","research","literature",1);
-AMB.forEach(n=>{if(n.sem)sem(n.id,n.sem,"cited in",1);});
-const adj={};N.forEach(n=>adj[n.id]=[]);
-BR.concat(SP).forEach(e=>{adj[e[0]].push({o:e[1],verb:"linked",st:1});adj[e[1]].push({o:e[0],verb:"linked",st:1});});
-SEM.forEach(e=>{adj[e[0]].push({o:e[1],verb:e[2]});adj[e[1]].push({o:e[0],verb:e[2]});});
-const ALL=BR.map(e=>[e[0],e[1],"br"]).concat(SP.map(e=>[e[0],e[1],"sp"])).concat(SEM.map(e=>[e[0],e[1],"sem",e[3]]));
-function zrank(n){return n.role==="master"?3:n.main?2:n.role==="hub"?1:0;}
-const NORD=N.slice().sort((a,b)=>zrank(a)-zrank(b));
-// ---- layout ----
-const wrap=document.getElementById("wrap");
-let W=wrap.clientWidth,H=wrap.clientHeight,cx=W/2,cy=H/2,minD=Math.min(W,H);
-let seed=23;function rnd(){seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;}
-function mass(n){return n.role==="master"?5:n.role==="hub"?2.4:0.25;}
-function seedPos(){cx=W/2;cy=H/2;minD=Math.min(W,H);HUB.x=cx;HUB.y=cy;HUB.fixed=true;
- const hubs=N.filter(n=>n.role==="hub");
- hubs.forEach(h=>{h.x=W*(0.08+rnd()*0.84);h.y=H*(0.08+rnd()*0.84);h.oa=rnd()*6.28;h.el=0.4+rnd()*0.9;h.brf=0.18+rnd()*0.95;});
- N.filter(n=>n.role==="leaf").forEach(n=>{const h=byId[n.lp];const a=rnd()*6.28,rr=18+rnd()*52;n.llen=20+rnd()*38;
-  let lx=Math.cos(a)*rr,ly=Math.sin(a)*rr*h.el;n.x=h.x+lx*Math.cos(h.oa)-ly*Math.sin(h.oa);n.y=h.y+lx*Math.sin(h.oa)+ly*Math.cos(h.oa);});
- N.forEach(n=>{n.vx=0;n.vy=0;});}
-function spring(ai,bi,len,k){const a=byId[ai],b=byId[bi];let dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)+.01;const f=(d-len)*k,ux=dx/d,uy=dy/d;if(!a.fixed){a.vx+=ux*f;a.vy+=uy*f;}if(!b.fixed){b.vx-=ux*f;b.vy-=uy*f;}}
-function simulate(it){for(let s=0;s<it;s++){
- for(let i=0;i<N.length;i++){const a=N[i];if(a.fixed)continue;for(let j=0;j<N.length;j++){if(i===j)continue;const b=N[j];let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+.01,d=Math.sqrt(d2);const f=3400*mass(a)*mass(b)/d2;a.vx+=dx/d*f;a.vy+=dy/d*f;}}
- BR.forEach(e=>spring(e[0],e[1],minD*(0.12+0.3*(byId[e[1]].brf||0.5)),0.0075));SP.forEach(e=>spring(e[0],e[1],byId[e[1]].llen||26,0.045));SEM.forEach(e=>spring(e[0],e[1],e[3]?110:38,0.005));
- N.forEach(n=>{if(n.fixed)return;n.vx+=(cx-n.x)*0.00045;n.vy+=(cy-n.y)*0.00045;n.vx*=0.85;n.vy*=0.85;n.x+=n.vx;n.y+=n.vy;const m=14;n.x=Math.max(m,Math.min(W-m,n.x));n.y=Math.max(m,Math.min(H-14,n.y));});}}
-function buildLayout(){seedPos();simulate(680);
- let minx=1e9,miny=1e9,maxx=-1e9,maxy=-1e9;N.forEach(n=>{if(n.fixed)return;minx=Math.min(minx,n.x);miny=Math.min(miny,n.y);maxx=Math.max(maxx,n.x);maxy=Math.max(maxy,n.y);});
- const px=Math.max(26,W*0.03),pyT=Math.max(24,H*0.03),pyB=Math.max(52,H*0.055);let sx=(W-2*px)/Math.max(1,maxx-minx),sy=(H-pyT-pyB)/Math.max(1,maxy-miny);sx=Math.max(0.6,Math.min(2.3,sx));sy=Math.max(0.6,Math.min(2.3,sy));
- N.forEach(n=>{if(n.fixed)return;n.x=px+(n.x-minx)*sx;n.y=pyT+(n.y-miny)*sy;});HUB.x=cx;HUB.y=cy;
- N.forEach(n=>{n.hx=n.x;n.hy=n.y;n.ph=rnd()*6.28;n.ph2=rnd()*6.28;n.amp=(n.role==="master"?0:n.role==="hub"?2.5:6)+rnd()*3;n.spd=0.25+rnd()*0.3;n.sx=cx+(n.hx-cx)*0.15+(rnd()-.5)*W;n.sy=cy+(n.hy-cy)*0.15+(rnd()-.5)*H;});}
-// ---- POI sea with corner fan-clusters (depth) ----
-const PF=[];for(let i=0;i<60;i++)PF.push({x:rnd()*W,y:rnd()*H,z:0.3+rnd()*0.7,vx:(rnd()-.5)*0.07,vy:(rnd()-.5)*0.07,s:0.4+rnd()*1.1});
-const SEA=[],SEAL=[];
-function buildSea(){SEA.length=0;SEAL.length=0;
- for(let i=0;i<230;i++){const z=0.2+rnd()*0.8;SEA.push({bx:rnd()*W,by:rnd()*H,z,s:0.6+z*1.8,warm:rnd()<0.42,amp:3+rnd()*7,phx:rnd()*6.28,phy:rnd()*6.28,spd:0.2+rnd()*0.3});}
- for(let k=0;k<14;k++){const z=0.7+rnd()*0.3;SEA.push({bx:rnd()*W,by:rnd()*H,z,s:5+rnd()*4,warm:rnd()<0.5,big:true,amp:2+rnd()*4,phx:rnd()*6.28,phy:rnd()*6.28,spd:0.18+rnd()*0.25});}
- const spots=[[0.1,0.18],[0.07,0.84],[0.92,0.2],[0.94,0.78],[0.5,0.05],[0.32,0.95],[0.72,0.93]];
- spots.forEach((p,si)=>{const hx=p[0]*W,hy=p[1]*H,hi=SEA.length;
-  SEA.push({bx:hx,by:hy,z:0.85,s:4.5,warm:si%2===0,big:true,fanhub:true,amp:1.4,phx:rnd()*6.28,phy:rnd()*6.28,spd:0.14});
-  const dir=Math.atan2(cy-hy,cx-hx),n=22+((si*9)%28);
-  for(let i=0;i<n;i++){const a=dir+(i-(n-1)/2)/Math.max(1,n)*(1.5+rnd()*0.5),r=45+(i%6)*16+rnd()*44;const x=hx+Math.cos(a)*r,y=hy+Math.sin(a)*r,li=SEA.length;
-   SEA.push({bx:x,by:y,z:0.4+rnd()*0.4,s:0.7+rnd()*1.3,warm:si%2===0,amp:1.4+rnd()*2,phx:rnd()*6.28,phy:rnd()*6.28,spd:0.2+rnd()*0.3});SEAL.push([hi,li]);}});
- for(let i=0;i<SEA.length;i++)for(let j=i+1;j<SEA.length;j++){const a=SEA[i],b=SEA[j];if(a.fanhub||b.fanhub)continue;const dx=a.bx-b.bx,dy=a.by-b.by;if(dx*dx+dy*dy<4600&&rnd()<0.05)SEAL.push([i,j]);}}
-const FILL=[];
-function buildFill(){FILL.length=0;N.filter(n=>n.role!=="leaf").forEach(h=>{const lc=N.filter(x=>x.lp===h.id).length,n=(h.role==="master"?14:6+Math.min(16,lc));for(let i=0;i<n;i++){const a=rnd()*6.28,rr=(h.role==="master"?40:22)+rnd()*(h.role==="master"?75:62),el=h.el||0.7,oa=h.oa||0;let lx=Math.cos(a)*rr,ly=Math.sin(a)*rr*el;FILL.push({h:h.id,ox:lx*Math.cos(oa)-ly*Math.sin(oa),oy:lx*Math.sin(oa)+ly*Math.cos(oa),s:3+rnd()*13,cl:(h.cl==="hub"?"lab":h.cl),ph:rnd()*6.28,amp:2+rnd()*4,spd:0.2+rnd()*0.3});}});}
-const FANS=[{x:0.1,y:0.16,a:0.55,sp:1.5,n:24,len:160},{x:0.08,y:0.85,a:-0.5,sp:1.6,n:28,len:185},{x:0.92,y:0.26,a:3.25,sp:1.3,n:22,len:150}];
-const GLOWP=[{x:0.16,y:0.86,r:0.5},{x:0.9,y:0.4,r:0.55},{x:0.5,y:0.52,r:0.72}];
-const BOKEH=[];for(let i=0;i<6;i++)BOKEH.push({x:rnd()*W,y:rnd()*H,r:40+rnd()*110,warm:rnd()<0.5,a:rnd()*6.28,sp:0.03+rnd()*0.05,al:0.03+rnd()*0.04});
-buildLayout();buildSea();buildFill();
-ALL.forEach((e,i)=>e[4]=(i%2?1:-1)*(0.08+(i%5)*0.01));
-// ---- canvas ----
-const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
-let dpr=Math.min(2,window.devicePixelRatio||1);
-function applySize(){cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+"px";cv.style.height=H+"px";ctx.setTransform(dpr,0,0,dpr,0,0);}
-function resize(){W=wrap.clientWidth;H=wrap.clientHeight;dpr=Math.min(2,window.devicePixelRatio||1);applySize();buildLayout();buildSea();buildFill();}
-window.addEventListener("resize",()=>{clearTimeout(window._rt);window._rt=setTimeout(resize,180);});
-applySize();
-const reduce=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
-let t0=performance.now(),running=true,hoverId=null;
-function col(n){return n.t==="ambient"?(TH.tint[n.cl]||TH.types.ambient):TH.types[n.t];}
-function curPos(n,t,fe){const bx=n.sx+(n.hx-n.sx)*fe,by=n.sy+(n.hy-n.sy)*fe;n.cxp=bx+(reduce?0:Math.sin(t*n.spd+n.ph)*n.amp*fe);n.cyp=by+(reduce?0:Math.cos(t*n.spd*0.9+n.ph2)*n.amp*fe);}
-function draw(now){const t=(now-t0)/1000;const fly=reduce?1:Math.min(1,t/1.4);const fe=fly<1?1-Math.pow(1-fly,3):1;
- N.forEach(n=>curPos(n,t,fe));ctx.clearRect(0,0,W,H);
- let g=ctx.createRadialGradient(cx,cy,40,cx,cy,Math.max(W,H)*0.8);g.addColorStop(0,TH.bg0);g.addColorStop(1,TH.bg1);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- ctx.globalCompositeOperation="lighter";
- GLOWP.forEach((b,i)=>{const gc=TH.glow[i];let rg=ctx.createRadialGradient(b.x*W,b.y*H,0,b.x*W,b.y*H,Math.max(W,H)*b.r);rg.addColorStop(0,"rgba("+gc[0]+","+gc[1]+")");rg.addColorStop(1,"rgba("+gc[0]+",0)");ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);});
- FANS.forEach((f,i)=>{const fx=f.x*W,fy=f.y*H,aa=f.a+(reduce?0:Math.sin(t*0.05+i)*0.12),fc=i===2?TH.fan2:TH.fan;for(let k=0;k<f.n;k++){const ang=aa-f.sp/2+f.sp*k/(f.n-1);ctx.beginPath();ctx.moveTo(fx,fy);ctx.lineTo(fx+Math.cos(ang)*f.len,fy+Math.sin(ang)*f.len);ctx.strokeStyle="rgba("+fc+",0.045)";ctx.lineWidth=0.6;ctx.stroke();}});
- drawLattice(t);
- BOKEH.forEach(b=>{const ox=reduce?0:Math.sin(t*b.sp+b.a)*30,oy=reduce?0:Math.cos(t*b.sp*0.8+b.a)*24,cc=b.warm?TH.seaWarm:TH.seaCool;let rg=ctx.createRadialGradient(b.x+ox,b.y+oy,0,b.x+ox,b.y+oy,b.r);rg.addColorStop(0,"rgba("+cc+","+b.al+")");rg.addColorStop(0.7,"rgba("+cc+","+(b.al*0.4)+")");rg.addColorStop(1,"rgba("+cc+",0)");ctx.fillStyle=rg;ctx.beginPath();ctx.arc(b.x+ox,b.y+oy,b.r,0,6.29);ctx.fill();});
- ctx.globalCompositeOperation="source-over";
- // sea positions
- SEA.forEach(p=>{p.x=p.bx+(reduce?0:Math.sin(t*p.spd+p.phx)*p.amp);p.y=p.by+(reduce?0:Math.cos(t*p.spd*0.9+p.phy)*p.amp);});
- SEAL.forEach(e=>{const a=SEA[e[0]],b=SEA[e[1]];ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle="rgba("+TH.spoke+",0.06)";ctx.lineWidth=0.5;ctx.stroke();});
- SEA.forEach(p=>{const cc=p.warm?TH.seaWarm:TH.seaCool,al=(p.big?0.5:0.2+p.z*0.18);if(p.big||p.fanhub){ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,6.29);ctx.strokeStyle="rgba("+cc+","+al+")";ctx.lineWidth=0.9;ctx.stroke();ctx.beginPath();ctx.arc(p.x,p.y,1.1,0,6.29);ctx.fillStyle="rgba("+cc+","+al+")";ctx.fill();}else{ctx.beginPath();ctx.arc(p.x,p.y,p.s*0.7,0,6.29);ctx.fillStyle="rgba("+cc+","+(al*0.75)+")";ctx.fill();}});
- PF.forEach(p=>{if(!reduce){p.x+=p.vx*p.z;p.y+=p.vy*p.z;if(p.x<0)p.x+=W;if(p.x>W)p.x-=W;if(p.y<0)p.y+=H;if(p.y>H)p.y-=H;}ctx.fillStyle="rgba(150,175,210,"+(0.04+p.z*0.06)+")";ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,6.29);ctx.fill();});
- ctx.globalCompositeOperation="lighter";
- FILL.forEach(f=>{const h=byId[f.h];const x=h.cxp+f.ox+(reduce?0:Math.sin(t*f.spd+f.ph)*f.amp),y=h.cyp+f.oy+(reduce?0:Math.cos(t*f.spd*0.9+f.ph)*f.amp);const rgb=hexRgb(TH.tint[f.cl]||TH.types.ambient);let rg=ctx.createRadialGradient(x,y,0,x,y,f.s*2.3);rg.addColorStop(0,"rgba("+rgb+",0.15)");rg.addColorStop(1,"rgba("+rgb+",0)");ctx.fillStyle=rg;ctx.beginPath();ctx.arc(x,y,f.s*2.3,0,6.29);ctx.fill();});
- ctx.globalCompositeOperation="source-over";
- const hov=hoverId,nb=hov?new Set(adj[hov].map(x=>x.o).concat(hov)):null;
- drawEdges("sp",hov);drawEdges("sem",hov);drawEdges("br",hov);
- NORD.forEach(n=>drawNode(n,hov,nb));NORD.forEach(n=>drawLabel(n,hov,nb));
- if(running)requestAnimationFrame(draw);}
-function hexRgb(h){h=h.replace("#","");return parseInt(h.substr(0,2),16)+","+parseInt(h.substr(2,2),16)+","+parseInt(h.substr(4,2),16);}
-function edgeCl(e){if(e[2]==="sp")return byId[e[0]].cl;if(e[2]==="br")return byId[e[1]].cl;const ca=byId[e[0]].cl,cb=byId[e[1]].cl;return (ca&&ca[0]==="c")?ca:((cb&&cb[0]==="c")?cb:(ca||"lab"));}
-function drawEdges(kind,hov){ALL.forEach(e=>{if(e[2]!==kind)return;const a=byId[e[0]],b=byId[e[1]];const on=hov&&(e[0]===hov||e[1]===hov);
- const mx=(a.cxp+b.cxp)/2-(b.cyp-a.cyp)*e[4]*0.45,my=(a.cyp+b.cyp)/2+(b.cxp-a.cxp)*e[4]*0.45;
- const rgb=hexRgb(TH.tint[edgeCl(e)]||TH.types.ambient);
- ctx.beginPath();ctx.moveTo(a.cxp,a.cyp);ctx.quadraticCurveTo(mx,my,b.cxp,b.cyp);
- if(on){ctx.strokeStyle=TH.sel;ctx.lineWidth=2;}
- else if(kind==="br"){ctx.strokeStyle="rgba("+rgb+","+(hov?0.1:0.42)+")";ctx.lineWidth=1;}
- else if(kind==="sp"){ctx.strokeStyle="rgba("+rgb+","+(hov?0.06:0.22)+")";ctx.lineWidth=0.6;}
- else{ctx.setLineDash([3,4]);ctx.strokeStyle="rgba("+rgb+","+(hov?0.06:0.3)+")";ctx.lineWidth=0.7;}
- ctx.stroke();ctx.setLineDash([]);});}
-function nodeIcon(n){return n.role==="master"?"mag":n.t==="resource"?"screen":n.t==="agent"?"bot":n.t==="human"?"person":n.t==="system"?"db":n.t==="artifact"?"doc":n.t==="constraint"?"lock":n.t==="event"?"bolt":"poi";}
-function drawNode(n,hov,nb){const c=col(n),x=n.cxp,y=n.cyp,dim=hov&&!nb.has(n.id)?0.2:1,sel=hoverId===n.id;
- ctx.globalAlpha=dim;
- if(sel){ctx.globalCompositeOperation="lighter";let hg=ctx.createRadialGradient(x,y,0,x,y,n.r*2.3);hg.addColorStop(0,"rgba("+TH.selGlow+",0.45)");hg.addColorStop(1,"rgba("+TH.selGlow+",0)");ctx.fillStyle=hg;ctx.beginPath();ctx.arc(x,y,n.r*2.3,0,6.29);ctx.fill();ctx.globalCompositeOperation="source-over";ctx.globalAlpha=dim;}
- ctx.beginPath();ctx.arc(x,y,n.r,0,6.29);ctx.fillStyle="#0a0f17";ctx.fill();ctx.lineWidth=n.role==="leaf"?1:(n.main?1.9:1.3);ctx.strokeStyle=sel?TH.sel:c;ctx.stroke();
- if(n.main){ctx.beginPath();ctx.arc(x,y,n.r+3,0,6.29);ctx.strokeStyle="rgba("+hexRgb(c)+",0.35)";ctx.lineWidth=0.8;ctx.stroke();}
- if(n.role==="master"){ctx.beginPath();ctx.arc(x,y,n.r-4,0,6.29);ctx.strokeStyle="rgba("+TH.hubRing+",0.55)";ctx.lineWidth=0.8;ctx.stroke();}
- drawGlyph(n.r>=8?nodeIcon(n):"poi",x,y,n.r*0.6,sel?"#dcebff":c);ctx.globalAlpha=1;}
-function drawGlyph(k,x,y,s,color){ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=Math.max(0.9,s*0.15);ctx.lineJoin="round";ctx.lineCap="round";
- if(k==="poi"){ctx.beginPath();ctx.arc(x,y,Math.max(1,s*0.5),0,6.29);ctx.fill();return;}
- if(k==="person"){ctx.beginPath();ctx.arc(x,y-s*0.35,s*0.34,0,6.29);ctx.stroke();ctx.beginPath();ctx.arc(x,y+s*0.7,s*0.6,Math.PI*1.15,Math.PI*1.85);ctx.stroke();return;}
- if(k==="bot"){ctx.beginPath();roundRect(x-s*0.55,y-s*0.4,s*1.1,s*0.9,s*0.2);ctx.stroke();ctx.beginPath();ctx.moveTo(x,y-s*0.4);ctx.lineTo(x,y-s*0.75);ctx.stroke();ctx.beginPath();ctx.arc(x,y-s*0.82,s*0.1,0,6.29);ctx.fill();ctx.beginPath();ctx.arc(x-s*0.2,y-s*0.02,s*0.09,0,6.29);ctx.fill();ctx.beginPath();ctx.arc(x+s*0.2,y-s*0.02,s*0.09,0,6.29);ctx.fill();return;}
- if(k==="db"){const w=s*0.55,h=s*0.7;ctx.beginPath();ctx.ellipse(x,y-h*0.7,w,s*0.22,0,0,6.29);ctx.stroke();ctx.beginPath();ctx.moveTo(x-w,y-h*0.7);ctx.lineTo(x-w,y+h*0.55);ctx.moveTo(x+w,y-h*0.7);ctx.lineTo(x+w,y+h*0.55);ctx.stroke();ctx.beginPath();ctx.ellipse(x,y+h*0.55,w,s*0.22,0,0,Math.PI);ctx.stroke();return;}
- if(k==="doc"){const w=s*0.5,h=s*0.7;ctx.beginPath();ctx.moveTo(x-w,y-h);ctx.lineTo(x+w*0.45,y-h);ctx.lineTo(x+w,y-h*0.5);ctx.lineTo(x+w,y+h);ctx.lineTo(x-w,y+h);ctx.closePath();ctx.stroke();ctx.beginPath();ctx.moveTo(x-w*0.55,y-h*0.1);ctx.lineTo(x+w*0.55,y-h*0.1);ctx.moveTo(x-w*0.55,y+h*0.35);ctx.lineTo(x+w*0.55,y+h*0.35);ctx.stroke();return;}
- if(k==="lock"){ctx.beginPath();ctx.arc(x,y-s*0.15,s*0.4,Math.PI,0);ctx.stroke();ctx.beginPath();roundRect(x-s*0.5,y-s*0.15,s,s*0.75,s*0.12);ctx.stroke();return;}
- if(k==="bolt"){ctx.beginPath();ctx.moveTo(x+s*0.25,y-s*0.7);ctx.lineTo(x-s*0.3,y+s*0.1);ctx.lineTo(x+s*0.05,y+s*0.1);ctx.lineTo(x-s*0.25,y+s*0.7);ctx.lineTo(x+s*0.35,y-s*0.15);ctx.lineTo(x,y-s*0.15);ctx.closePath();ctx.stroke();return;}
- if(k==="screen"){ctx.beginPath();roundRect(x-s*0.7,y-s*0.55,s*1.4,s,s*0.12);ctx.stroke();ctx.beginPath();ctx.moveTo(x-s*0.3,y+s*0.7);ctx.lineTo(x+s*0.3,y+s*0.7);ctx.stroke();ctx.beginPath();ctx.moveTo(x,y+s*0.45);ctx.lineTo(x,y+s*0.7);ctx.stroke();return;}
- if(k==="mag"){ctx.beginPath();ctx.arc(x-s*0.15,y-s*0.15,s*0.5,0,6.29);ctx.stroke();ctx.beginPath();ctx.moveTo(x+s*0.22,y+s*0.22);ctx.lineTo(x+s*0.6,y+s*0.6);ctx.lineWidth=Math.max(1.2,s*0.2);ctx.stroke();return;}}
-function drawLabel(n,hov,nb){const isLeaf=n.role==="leaf";const showLeaf=isLeaf&&(hoverId===n.id||(nb&&nb.has(n.id)));
- if(isLeaf&&!showLeaf)return;const dim=hov&&!nb.has(n.id)?0.25:1,sel=hoverId===n.id;ctx.globalAlpha=dim;ctx.textAlign="center";
- const ly=n.cyp+n.r+(n.role==="master"?15:11);ctx.font=(n.role==="master"?"bold 12px":(n.role==="hub"?"11px":"9.5px"))+" Verdana";
- if(sel){const w=ctx.measureText(n.l).width;ctx.fillStyle=TH.selbar;ctx.beginPath();roundRect(n.cxp-w/2-5,ly-10,w+10,15,2);ctx.fill();ctx.fillStyle="#eaf2ff";}
- else ctx.fillStyle=n.role==="leaf"?"#8c97a7":(n.role==="master"?"#e7edf4":"#cbd5e1");
- ctx.fillText(n.l,n.cxp,ly);
- if(n.sub&&n.role!=="leaf"&&!sel){ctx.font="8.5px Courier New";ctx.fillStyle=n.role==="master"?TH.sub:"#69727f";ctx.fillText(n.sub,n.cxp,ly+(n.role==="master"?13:11));}
- ctx.globalAlpha=1;}
-function roundRect(x,y,w,h,r){ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);}
-function drawLattice(t){const ox=reduce?0:Math.sin(t*0.04)*14;ctx.strokeStyle="rgba("+TH.link+",0.035)";ctx.lineWidth=0.5;const bx=W*0.72,by=H*0.1,wd=W*0.26,ht=H*0.4;for(let i=0;i<=18;i++){const f=i/18;ctx.beginPath();ctx.moveTo(bx+wd*f+ox,by);ctx.lineTo(bx+wd*f-wd*0.5+ox,by+ht);ctx.stroke();ctx.beginPath();ctx.moveTo(bx+wd*f+ox,by);ctx.lineTo(bx+wd*f+wd*0.5+ox,by+ht);ctx.stroke();}}
-requestAnimationFrame(draw);
-// ---- interaction ----
-function pick(mx,my){let best=null,bd=1e9;N.forEach(n=>{const dx=mx-n.cxp,dy=my-n.cyp,d=Math.sqrt(dx*dx+dy*dy);const hit=Math.max(n.r+5,9);if(d<hit&&d<bd){bd=d;best=n;}});return best;}
-let dragging=null,moved=false,down=null,dsx=0,dsy=0;
-function evXY(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
-cv.addEventListener("pointermove",e=>{const p=evXY(e),mx=p[0],my=p[1];if(down){if(!moved&&(Math.abs(mx-dsx)>6||Math.abs(my-dsy)>6))moved=true;if(moved){down.hx=mx;down.hy=my;down.sx=mx;down.sy=my;}return;}const n=pick(mx,my);const id=n?n.id:null;if(id!==hoverId){hoverId=id;cv.style.cursor=n&&(n.click||n.menu)?"pointer":(n?"default":"grab");}});
-cv.addEventListener("pointerdown",e=>{const p=evXY(e);down=pick(p[0],p[1]);dragging=down;moved=false;dsx=p[0];dsy=p[1];if(down&&cv.setPointerCapture){try{cv.setPointerCapture(e.pointerId);}catch(_){}}});
-window.addEventListener("pointerup",()=>{if(down&&!moved){down.menu?(location.href="menu.html"):(down.click?showNode(down):0);}dragging=null;down=null;});
-// ---- drawer ----
-const drawer=document.getElementById("drawer"),scrim=document.getElementById("scrim");
-function openD(){drawer.classList.add("open");drawer.setAttribute("aria-hidden","false");scrim.classList.add("on");cv.classList.add("recede");TH=THEMES.amber;}
-function closeD(){drawer.classList.remove("open");drawer.setAttribute("aria-hidden","true");scrim.classList.remove("on");cv.classList.remove("recede");TH=THEMES[baseTheme];}
-document.getElementById("closeBtn").onclick=closeD;scrim.onclick=closeD;document.addEventListener("keydown",e=>{if(e.key==="Escape")closeD();});document.getElementById("menuBtn").onclick=function(){location.href="menu.html";};
-function cf(c){return c==="CF-2025-001"?"CF-2025-001-replit-database-deletion.md":c==="CF-2026-002"?"CF-2026-002-openclaw-inbox-deletion.md":"CF-2026-003-openclaw-matplotlib-influence-operation.md";}
-function showNode(n){document.getElementById("dKind").textContent=(n.ext?"external resource":(n.draft?"playbook (in draft)":LBL[n.t]))+(n.cs?" · "+n.cs:"");document.getElementById("dTitle").textContent=n.l;document.getElementById("dMeta").textContent=n.sub||"";
- let h="<p>"+n.b+"</p>";const rel=n.norel?[]:adj[n.id].filter(x=>x.o!=="hub"&&byId[x.o].t!=="ambient"&&x.verb!=="linked");
- if(rel.length){h+='<div class="relh">relations</div>';rel.forEach(x=>{h+='<div class="rel"><span class="verb">'+x.verb+'</span><span class="who">'+byId[x.o].l+'</span></div>';});}
- if(n.ext){h+='<div class="sech">resource</div><a class="go" href="'+n.href+'" target="_blank" rel="noopener">Open '+n.l+' ↗</a>';}
- else if(n.href){h+='<div class="sech">page</div><a class="go" href="'+n.href+'">Open '+n.l+' →</a>';}
- else if(n.cs){h+='<div class="sech">case file</div><a class="go" href="https://github.com/AI-Investigations/resources/blob/main/case-files/'+cf(n.cs)+'" target="_blank" rel="noopener">Open '+n.cs+' ↗</a>';}
- document.getElementById("dBody").innerHTML=h;openD();}
-// ---- legend + theme switch ----
-function buildLegend(){let lg="";["agent","human","system","artifact","constraint","event","resource"].forEach(k=>{lg+='<div class="lr"><span class="dot" style="background:'+TH.types[k]+'"></span>'+LBL[k]+'</div>';});lg+='<div class="lr sep"><span class="dot" style="background:'+TH.types.ambient+'"></span>'+LBL.ambient+'</div>';document.getElementById("legend").innerHTML=lg;}
-const TKEYS=[["i2","i2"],["cool","Cool"],["amber","Amber"],["brand","Brand"]];
-function buildThemes(){const c=document.getElementById("themes");let h="";TKEYS.forEach(k=>h+='<button data-k="'+k[0]+'"'+(baseTheme===k[0]?' class="on"':'')+'>'+k[1]+'</button>');c.innerHTML=h;
- c.querySelectorAll("button").forEach(b=>b.onclick=()=>{baseTheme=b.dataset.k;TH=THEMES[baseTheme];buildThemes();buildLegend();});}
-buildLegend();
+const VW=720,VH=1120,MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+/* ---------- which days are open (viewer's local date) ---------- */
+const now=new Date(),Y=now.getFullYear(),M=now.getMonth(),D=now.getDate();
+/* one-day lag: a door opens the day after its date, once that day's incidents are in */
+const yest=new Date(Y,M,D-1),yY=yest.getFullYear(),yM=yest.getMonth(),yD=yest.getDate();
+const upto=(yY>2026||(yY===2026&&yM>11))?31:(yY===2026&&yM===11)?yD:0;
+const isToday=d=>upto>0&&upto<31&&d===upto;
+const opensOn=d=>d===31?"1 January":`${d+1} December`;
+
+let opened=[];try{opened=JSON.parse(localStorage.getItem("aisac-open")||"[]")}catch(e){}
+let soundOn=true;try{soundOn=localStorage.getItem("aisac-sound")!=="off"}catch(e){}
+
+/* ---------- the printed scene ---------- */
+let seed=20261201;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const star=(x,y,r,f,o)=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="${f}" opacity="${o}"/>`;
+const archP=(x,y,w,h)=>{const r=w/2;return`M${x} ${y+h}V${y+r}A${r} ${r} 0 0 1 ${x+w} ${y+r}V${y+h}Z`};
+function frame(s){const[,sh,,x,y,w,h]=s,p=5;
+  if(sh==="round")return`<circle cx="${x+w/2}" cy="${y+h/2}" r="${w/2+p+2}" fill="#2a1a14" stroke="#f3e6c8" stroke-width="3"/>`;
+  if(sh==="gift")return`<ellipse cx="${x+w/2}" cy="${y+h+4}" rx="${w*.58}" ry="7" fill="#9fb0cf" opacity=".7"/>`;
+  const body=sh.startsWith("arch")?`<path d="${archP(x-p,y-p,w+2*p,h+p)}" fill="#2a1a14" stroke="#f3e6c8" stroke-width="3"/>`:`<rect x="${x-p}" y="${y-p}" width="${w+2*p}" height="${h+2*p}" rx="3" fill="#2a1a14" stroke="#f3e6c8" stroke-width="3"/>`;
+  const sill=y+h+p;return body+`<rect x="${x-p-4}" y="${sill}" width="${w+2*p+8}" height="7" rx="2" fill="#f3e6c8"/><rect x="${x-p-2}" y="${sill-4}" width="${w+2*p+4}" height="6" rx="3" fill="#fbfdff"/>`}
+const litWin=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#ffd77a" stroke="#2a1a14" stroke-width="3"/><path d="M${x+w/2} ${y}V${y+h}M${x} ${y+h/2}H${x+w}" stroke="#2a1a14" stroke-width="2"/>`;
+function scene(){
+  let g=`<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1840"/><stop offset=".55" stop-color="#22306a"/><stop offset="1" stop-color="#3d4a86"/></linearGradient>
+  <radialGradient id="halo"><stop offset="0" stop-color="#fff2c0" stop-opacity=".55"/><stop offset="1" stop-color="#fff2c0" stop-opacity="0"/></radialGradient>
+  <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7fd"/><stop offset="1" stop-color="#cdd8ec"/></linearGradient>
+  <pattern id="brick" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 12H24M12 0V6M0 6H24M0 6V12M24 6V12" stroke="#000" stroke-opacity=".12" stroke-width="1"/></pattern></defs>
+  <rect width="${VW}" height="${VH}" fill="url(#sky)"/>`;
+  for(let i=0;i<90;i++){const x=rnd()*VW,y=rnd()*520,r=1.5+rnd()*4.5;if(x>110&&x<610&&y<160)continue;g+=star(x.toFixed(1),y.toFixed(1),r.toFixed(1),rnd()>.5?"#f1cd6b":"#fff",(.35+rnd()*.6).toFixed(2))}
+  for(let i=0;i<40;i++)g+=`<circle cx="${(rnd()*VW).toFixed(1)}" cy="${(rnd()*1000).toFixed(1)}" r="${(1+rnd()*2).toFixed(1)}" fill="#fff" opacity=".55"/>`;
+  g+=`<text x="360" y="70" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="30" fill="#f6e7b0">The AI Safety</text>
+  <text x="360" y="120" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="50" fill="#f6e7b0">Advent Calendar</text>
+  <text x="360" y="152" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="19" fill="#e2b75a">December 2026</text>`;
+  [[96,232,44],[470,262,38],[608,222,56]].forEach(([x,y,r])=>g+=`<circle cx="${x}" cy="${y}" r="${r*1.9}" fill="url(#halo)"/>`);
+  g+=`<path d="M0 520C120 470 230 500 330 480S560 450 720 488V700H0Z" fill="#b9c8e2"/><path d="M0 560C160 520 300 560 440 530S640 520 720 540V700H0Z" fill="#dbe4f3"/>`;
+  for(let i=0;i<16;i++){const x=200+rnd()*520,b=520+rnd()*40,h=26+rnd()*30;if(x>250&&x<580)continue;g+=`<path d="M${x} ${b-h}L${x+h*.38} ${b}H${x-h*.38}Z" fill="#1d3a33"/><path d="M${x} ${b-h}L${x+h*.14} ${b-h*.62}H${x-h*.14}Z" fill="#fff"/>`}
+  /* house A */
+  g+=`<rect x="0" y="420" width="204" height="580" fill="#9e2b2b"/><rect x="0" y="420" width="204" height="580" fill="url(#brick)"/><rect x="182" y="420" width="22" height="580" fill="#000" opacity=".16"/>
+  <rect x="150" y="336" width="24" height="70" fill="#7d1f22"/><rect x="146" y="330" width="32" height="10" rx="4" fill="#fbfdff"/>
+  <path d="M-10 430L102 314L214 430Z" fill="#3b2a2e"/><path d="M-10 430L102 312L214 430L198 432L102 338L6 432Z" fill="#fbfdff"/>
+  <rect x="0" y="838" width="204" height="8" fill="#f3e6c8"/><path d="${archP(76,868,52,132)}" fill="#2f5d45" stroke="#f3e6c8" stroke-width="3"/>
+  <circle cx="102" cy="852" r="15" fill="none" stroke="#2f6b3f" stroke-width="8"/><circle cx="102" cy="866" r="4" fill="#c0392b"/>`;
+  /* church */
+  g+=`<rect x="268" y="252" width="96" height="320" fill="#e9dcc0"/><rect x="344" y="252" width="20" height="320" fill="#cdbd9c"/>
+  <path d="M258 258L316 198L374 258Z" fill="#3f7d6a"/><path d="M316 198L374 258H316Z" fill="#2f6352"/><rect x="314" y="170" width="4" height="30" fill="#e2b75a"/><rect x="306" y="178" width="20" height="4" fill="#e2b75a"/>
+  <rect x="204" y="560" width="224" height="440" fill="#e9dcc0"/><rect x="410" y="560" width="18" height="440" fill="#cdbd9c"/>
+  <path d="M196 566L316 466L436 566Z" fill="#e9dcc0"/><path d="M316 466L436 566H316Z" fill="#cdbd9c"/>
+  <path d="M192 572L316 460L440 572" fill="none" stroke="#364156" stroke-width="14"/><path d="M190 566L316 452L442 566" fill="none" stroke="#fbfdff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M226 814Q316 856 406 814" fill="none" stroke="#2f6b3f" stroke-width="9"/>`;
+  [244,276,316,356,388].forEach(x=>g+=`<circle cx="${x}" cy="${822+(x===316?18:x===276||x===356?12:2)}" r="4" fill="#c0392b"/>`);
+  g+=`<rect x="250" y="996" width="132" height="6" fill="#cdbd9c"/>`;
+  /* house C, stepped gable */
+  g+=`<path d="M428 1000V470H428V460H448V440H468V420H488V400H524V420H544V440H564V460H584V1000Z" fill="#2f5d45"/><rect x="566" y="460" width="18" height="540" fill="#000" opacity=".16"/>
+  <path d="M428 460H448V440H468V420H488V400H524V420H544V440H564V460H584" fill="none" stroke="#fbfdff" stroke-width="5"/>
+  <circle cx="506" cy="436" r="11" fill="#ffd77a" stroke="#2a1a14" stroke-width="3"/>
+  <path d="M432 770H580L572 790H440Z" fill="#b0302f"/><path d="M452 770V790M472 770V790M492 770V790M512 770V790M532 770V790M552 770V790" stroke="#f3e6c8" stroke-width="8"/>
+  <path d="${archP(482,904,48,96)}" fill="#7d1c21" stroke="#f3e6c8" stroke-width="3"/>`;
+  /* house D */
+  g+=`<rect x="584" y="580" width="136" height="420" fill="#c9902f"/><rect x="702" y="580" width="18" height="420" fill="#000" opacity=".14"/>
+  <path d="M574 590L652 500L730 590Z" fill="#3b2a2e"/><path d="M574 590L652 498L730 590L716 592L652 522L588 592Z" fill="#fbfdff"/>
+  ${litWin(640,540,24,28)}`;
+  S.forEach(s=>g+=frame(s));
+  /* street */
+  g+=`<rect x="0" y="1000" width="${VW}" height="120" fill="url(#snow)"/><path d="M0 1006C200 1016 520 996 720 1008" stroke="#fff" stroke-width="6" fill="none"/>`;
+  [238,394].forEach(x=>g+=`<rect x="${x-3}" y="900" width="6" height="196" fill="#1d2433"/><circle cx="${x}" cy="892" r="30" fill="url(#halo)"/><path d="M${x-12} 880H${x+12}L${x+8} 904H${x-8}Z" fill="#ffd77a" stroke="#1d2433" stroke-width="3"/><path d="M${x-15} 880H${x+15}L${x} 868Z" fill="#1d2433"/>`);
+  g+=`<rect x="8" y="8" width="704" height="1104" rx="8" fill="none" stroke="#d9ab4c" stroke-width="3"/><rect x="15" y="15" width="690" height="1090" rx="6" fill="none" stroke="#d9ab4c" stroke-width="1.2"/></svg>`;
+  return g;
+}
+
+/* ---------- icons revealed behind doors ---------- */
+const IC={
+ bolt:`<svg viewBox="0 0 40 40" fill="none" stroke="#5a2a12" stroke-width="3.2" stroke-linejoin="round"><path d="M23 4 9 23h10l-3 13 15-20H21Z"/></svg>`,
+ chain:`<svg viewBox="0 0 40 40" fill="none" stroke="#5a2a12" stroke-width="3.2" stroke-linecap="round"><rect x="4" y="14" width="18" height="12" rx="6"/><rect x="18" y="14" width="18" height="12" rx="6"/></svg>`,
+ shield:`<svg viewBox="0 0 40 40" fill="none" stroke="#5a2a12" stroke-width="3.2" stroke-linejoin="round"><path d="M20 5 33 10v9c0 8-6 13-13 16C13 32 7 27 7 19v-9Z"/><path d="m14 20 4 4 8-9"/></svg>`,
+ parcel:`<svg viewBox="0 0 40 40" fill="none" stroke="#5a2a12" stroke-width="3.2" stroke-linejoin="round"><path d="M6 13 20 6l14 7v15l-14 7-14-7Z"/><path d="M6 13l14 7 14-7M20 20v15"/></svg>`,
+ candle:`<svg viewBox="0 0 40 40" fill="none" stroke="#5a2a12" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="#c0392b" stroke="none"/></svg>`
+};
+
+/* ---------- render the calendar ---------- */
+const sceneEl=document.getElementById("scene");
+const pct=(v,t)=>(v/t*100).toFixed(3)+"%";
+sceneEl.innerHTML=scene()+S.map(s=>{
+  const[d,sh,t,x,y,w,h]=s,open=d<=upto,data=DAYS[d];
+  const lab=open?(data?`Open ${d} December: ${data.title}`:`Open ${d} December`):`Opens on ${opensOn(d)}`;
+  const cls=`door ${sh.split(" ").map(c=>c==="double"?"double":"shape-"+c).join(" ")} t-${t}${open?"":" locked"}${isToday(d)?" today":""}${opened.includes(d)?" ajar":""}`;
+  const ic=open?IC[data?data.icon:"candle"]:"";
+  return`<button class="${cls}" data-d="${d}" style="left:${pct(x,VW)};top:${pct(y,VH)};width:${pct(w,VW)};height:${pct(h,VH)}" aria-label="${lab.replace(/"/g,"&quot;")}"${open?"":' aria-disabled="true"'}><span class="inside">${ic}</span><span class="leaf"><span class="num">${d}</span></span></button>`;
+}).join("");
+
+/* pan to today's door on narrow screens */
+const stage=document.getElementById("stage");
+requestAnimationFrame(()=>{const t=sceneEl.querySelector(".today")||sceneEl.querySelector(`[data-d="${Math.max(1,upto)}"]`);
+  if(t&&stage.scrollWidth>stage.clientWidth){const r=t.getBoundingClientRect(),sr=stage.getBoundingClientRect();stage.scrollLeft+=r.left+r.width/2-(sr.left+sr.width/2)}});
+
+/* ---------- sound: one short shake of sleigh bells ---------- */
+let AC=null,master=null,noiseBuf=null;
+function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();master=AC.createGain();master.gain.value=.3;master.connect(AC.destination)}if(AC.state==="suspended")AC.resume();return AC}
+function shake(t,amp){const c=AC;
+  if(!noiseBuf){noiseBuf=c.createBuffer(1,c.sampleRate*.12,c.sampleRate);const a=noiseBuf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
+  const n=c.createBufferSource(),bp=c.createBiquadFilter(),g=c.createGain();n.buffer=noiseBuf;bp.type="bandpass";bp.frequency.value=7000;bp.Q.value=4;
+  g.gain.setValueAtTime(amp*.35,t);g.gain.exponentialRampToValueAtTime(.0001,t+.07);n.connect(bp).connect(g).connect(master);n.start(t);n.stop(t+.1);
+  for(let i=0;i<4;i++){const o=c.createOscillator(),gg=c.createGain(),s=t+Math.random()*.025;o.type="sine";o.frequency.value=3200+Math.random()*3600;
+    gg.gain.setValueAtTime(amp*.18,s);gg.gain.exponentialRampToValueAtTime(.0001,s+.09+Math.random()*.08);o.connect(gg).connect(master);o.start(s);o.stop(s+.2)}}
+function jingle(){if(!soundOn||!ac())return;const t=AC.currentTime+.03;shake(t,1);shake(t+.13,.7);shake(t+.26,.4)}
+const snd=document.getElementById("snd");
+const setSnd=()=>snd.setAttribute("aria-pressed",String(soundOn));setSnd();
+snd.addEventListener("click",()=>{soundOn=!soundOn;setSnd();try{localStorage.setItem("aisac-sound",soundOn?"on":"off")}catch(e){}jingle()});
+const toast=document.getElementById("toast");let tt=0;
+function say(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("show"),2600)}
+
+/* ---------- the incident window: three cards, one incident ---------- */
+const veil=document.getElementById("veil"),sbody=document.getElementById("sbody"),stamp=document.getElementById("stamp"),gbar=document.getElementById("gbar");
+const CARDS=["What happened? (5W+H)","Does it count, and who was told?","Takeaways"];
+const EV={c:"Confirmed by the company",p:"Press reports only",i:"Our inference"};
+const STATUS={match:"Matches source",corrected:"Corrected",secondary:"Press only",analysis:"Our analysis",dropped:"Left out"};
+const STCOL={match:"#4f8a63",corrected:"#a63a3f",secondary:"#c39a2e",analysis:"#5a6aa0",dropped:"#9c8f7a"};
+let cur=0,card=0,lastFocus=null,marksOn=true;
+const fmt=(s,src)=>s
+  .replace(/\{(who|what|when|where|why|how)\|([^}]+)\}/g,(m,k,t)=>`<span class="w"><b>${k[0].toUpperCase()+k.slice(1)}</b>${t}</span>`)
+  .replace(/\[\[([^|\]]+)\|(\d+)\]\]/g,(m,t,n)=>{const x=src[n-1];return x?`<a href="${x[1]}" target="_blank" rel="noopener" title="${x[0]}">${t}</a>`:t})
+  .replace(/\(\(([^|)]+)\|(\w+)\)\)/g,(m,t,k)=>`<button type="button" class="term" data-g="${k}">${t}</button>`)
+  .replace(/\^([cpi])/g,(m,k)=>`<span class="evd evd-${k}" title="${EV[k]}" aria-label="${EV[k]}"></span>`);
+const sec=(title,body,right="")=>`<section class="sec"><div class="hd"><h3>${title}</h3>${right}</div>${body}</section>`;
+const tone=(t,l)=>`<span class="tone t-${t}">${l}</span>`;
+const two=(a,b,x)=>`<div class="two"><p><small>Where it stands</small>${fmt(a,x.sources)}</p><p><small>What would change it</small>${fmt(b,x.sources)}</p></div>`;
+
+function card1(x){
+  return `<div class="cv"><p class="label">Incident of the day</p><h2 id="sh-title">${x.title}</h2><p class="dek">${x.dek}</p>
+  <section class="sec"><div class="hd"><h3>What happened?</h3><button type="button" class="switch" id="sw-w" role="switch" aria-checked="${marksOn}"><span class="tr" aria-hidden="true"></span>Mark who, what, when, where, why, how</button></div>
+  <div class="story${marksOn?" on":""}" id="story">${x.facts.map(p=>`<p>${fmt(p,x.sources)}</p>`).join("")}</div>
+  <p class="clab">${x.chips[0]}</p><div class="chips">${x.chips[1].map(c=>`<span class="chip">${c}</span>`).join("")}</div>
+  <div class="leg">${Object.keys(EV).map(k=>`<span><span class="evd evd-${k}"></span>${EV[k]}</span>`).join("")}</div></section></div>`;
+}
+function card2(x){
+  const told=x.told.filter(t=>t[1]==="y").map(t=>t[0]).join(", ")||"No one confirmed";
+  const areas=["misuse","misalignment","mistake","structural"];
+  const seg=(lab,opts,on)=>`<div>${lab}<div class="seg">${opts.map(o=>`<span class="${o[0]===on?"on":""}">${o[1]}</span>`).join("")}</div></div>`;
+  return `<div class="cv"><p class="label">${x.title}</p><h2 id="sh-title">Does it count, and who was told?</h2>
+  <div class="strip">
+    <button type="button" data-go="p-ai">AI incident?<b>${x.def.label}</b></button>
+    <button type="button" data-go="p-told">Told so far<b>${told}</b></button>
+    <button type="button" data-go="p-req">Had to report?<b>${x.req}</b></button></div>
+  <h3 class="part" id="p-ai">Is this an AI incident?</h3>
+  <div class="item"><div class="ih"><b>Definition</b>${tone(x.def.tone,x.def.label)}</div>${two(x.def.stands,x.def.change,x)}</div>
+  <div class="item"><div class="ih"><b>Type</b></div>
+    <div class="gchips">${areas.map(a=>`<button type="button" class="gchip${a===x.type.area?" on":""}" data-g="${a}">${GLOSS[a][0]}</button>`).join("")}</div>
+    <p class="why1">${x.type.why}</p>
+    <div class="mit">${seg("Caused by",[["human","People"],["ai","AI system"]],x.type.entity)}${seg("Intent",[["on","On purpose"],["off","By accident"]],x.type.intent)}${seg("When",[["before","Before release"],["after","After release"]],x.type.timing)}</div></div>
+  <div class="item"><div class="ih"><b>Severity</b></div>
+    <div class="ladder">${["hazard","incident","serious","disaster"].map((k,i)=>`<button type="button" data-g="${k}" class="${i===x.sev.level?"here":""}">${["Hazard","Incident","Serious","Disaster"][i]}</button>`).join("")}</div>
+    <p class="why1">${fmt(x.sev.note,x.sources)}</p></div>
+  <h3 class="part" id="p-told">Disclosure</h3><p class="pq">Who has actually been told so far.</p>
+  <div class="who">${x.told.map(t=>`<div class="${t[1]}"><b>${t[0]}</b>${t[2]}</div>`).join("")}</div>
+  <p class="left"><small>Left out of the disclosure</small>${x.left}</p>
+  <h3 class="part" id="p-req">Reporting requirements</h3><p class="pq">What the law obliged them to do.</p>
+  ${x.duties.map(d=>`<div class="item"><div class="ih"><b>${d[0]}</b>${tone(d[1],d[2])}</div>${two(d[3],d[4],x)}</div>`).join("")}</div>`;
+}
+function visualHTML(v,x){
+  if(v.type==="speed")return `<ol class="speed">${v.items.map(i=>`<li><b>${i[0]}</b><span>${i[1]}</span></li>`).join("")}</ol>`;
+  if(v.type==="tries")return `<div class="tries-hd" aria-hidden="true"><span>Tried</span><span>Stopped by</span></div><ul class="tries">${v.items.map(t=>`<li><div><strong>${t[0]}</strong><span class="d">${t[1]}</span></div><div class="stop">${t[2]}</div></li>`).join("")}</ul>`;
+  if(v.type==="gap")return v.items.map((r,i)=>`<p class="clab">${r[0]}</p><div class="chips">${r[1].map(c=>`<span class="chip ${i?"need":"got"}">${c}</span>`).join("")}</div>`).join("")+`<p class="why1"><b style="font-weight:600">No overlap.</b></p>`;
+  return "";
+}
+function card3(x){
+  return `<div class="cv"><p class="label">${x.title}</p><h2 id="sh-title">Takeaways</h2>
+  <ul class="points" style="margin-top:18px">${x.points.map(p=>`<li><strong>${p[0]}</strong>${fmt(p[1],x.sources)}</li>`).join("")}</ul>
+  ${sec(x.visual.title,visualHTML(x.visual,x))}
+  <p class="pick"><b>Why this incident.</b> ${x.pick} <button type="button" class="term" id="to-method">How it was checked</button></p></div>`;
+}
+function render(){
+  const d=cur,x=DAYS[d];stamp.innerHTML=`<b>${d}</b> December 2026`;gbar.hidden=true;
+  if(!x){sbody.innerHTML=`<div class="body"><p class="label">Incident of the day</p><h2 id="sh-title">Nothing to open</h2><div class="empty"><p>No incident was added for this day.</p></div></div>`;return}
+  const body=[card1,card2,card3][card](x);
+  sbody.innerHTML=`<div class="ctabs" role="tablist">${CARDS.map((c,i)=>`<button type="button" role="tab" data-c="${i}" aria-selected="${i===card}">${i+1} · ${c}</button>`).join("")}</div>${body}
+  <div class="cnav">${card?`<button type="button" data-c="${card-1}">‹ ${CARDS[card-1]}</button>`:"<span></span>"}${card<2?`<button type="button" class="nx" data-c="${card+1}">${CARDS[card+1]} ›</button>`:`<button type="button" class="nx" id="done">Back to the calendar</button>`}</div>`;
+}
+function goCard(i){card=i;render();document.getElementById("sheet").scrollTop=0;const t=sbody.querySelector(`.ctabs [data-c="${i}"]`);if(t)t.focus({preventScroll:true})}
+
+/* ---------- how it's made ---------- */
+function renderMethod(){
+  stamp.innerHTML=`<b>Method</b>`;gbar.hidden=true;
+  const res=validate(DAYS),ok=res.filter(r=>r.pass).length;
+  const all=Object.entries(DAYS).flatMap(([d,x])=>x.ledger.map(l=>({d:+d,l,src:x.sources[l[1]-1]})));
+  const cnt=s=>all.filter(a=>a.l[2]===s).length,tot=all.length,order=Object.keys(STATUS).filter(cnt);
+  const steps=[
+    ["Find","Search news, company newsrooms and security bulletins for AI incidents first reported on a given day.","A shortlist, each with its first publication date",0],
+    ["Pick, a day later","With the whole day’s coverage in, choose the most representative incident. The test is first reported that day, actual harm or a clear near miss, AI central to what happened, breadth of coverage and a primary source.","One incident per door, with the runners-up recorded",0],
+    ["Collect","Fetch every primary document, such as company notices, bulletins, filings and research. Press is used only where it reports a document that cannot be read.","The source set",0],
+    ["Extract","An AI model reads the sources and fills a fixed schema covering the 5W+H, type, severity, disclosure, reporting rules and one line per claim, each tied to a source.","A structured incident record",1],
+    ["Check","In a separate pass, the model re-reads every claim against its freshly fetched source, comparing dates and figures exactly. Press-only claims are marked, inferences are labelled and anything unsupported is left out.","A claim ledger with a status per claim",1],
+    ["Validate","A script checks the record against fixed rules before publishing, and again every time this page loads.","Pass or fail for each rule",0]];
+  sbody.innerHTML=`<div class="body"><p class="label">How it’s made</p><h2 id="sh-title">From messy sources to checked claims</h2>
+  <p class="dek">Each door is filled a day late on purpose, by an AI model working from public documents, then checked claim by claim before it opens.</p>
+  ${sec("The pipeline",`<ul class="key"><li><span class="dot" style="--c:var(--green)"></span>Rules and scripts</li><li><span class="dot" style="--c:var(--atk)"></span>AI model</li></ul><ol class="flow">${steps.map(s=>`<li${s[3]?' class="ai"':""}><strong>${s[0]}</strong><p>${s[1]}</p><p class="o">Produces ${s[2].toLowerCase()}</p></li>`).join("")}</ol>`)}
+  ${sec(`What the checks found in ${tot} claims`,`<div class="stack" role="img" aria-label="${order.map(s=>`${cnt(s)} ${STATUS[s]}`).join(", ")}">${order.map(s=>`<div style="flex:${cnt(s)};background:${STCOL[s]}">${cnt(s)}</div>`).join("")}</div>
+    <ul class="key">${order.map(s=>`<li><span class="dot" style="--c:${STCOL[s]}"></span>${cnt(s)} ${STATUS[s].toLowerCase()}</li>`).join("")}</ul>
+    ${Object.entries(DAYS).map(([d,x])=>`<details class="ledger" style="margin-top:10px"><summary>${d} December <span>${x.ledger.length} claims</span></summary><ul class="lg">${x.ledger.map(l=>{const s=x.sources[l[1]-1];return `<li><span class="st st-${l[2]}">${STATUS[l[2]]}</span><div><span class="c">${l[0]}</span>${s?` <a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`:""}${l[3]?`<span class="n">${l[3]}</span>`:""}</div></li>`}).join("")}</ul></details>`).join("")}`)}
+  ${sec("Candidates not chosen",`<ul class="fix">${REJECTED.map(r=>`<li><strong>${r[0]}</strong><span>${r[1]}. ${r[2]}</span></li>`).join("")}</ul>`)}
+  ${sec(`Rules checked on this page, ${ok} of ${res.length} pass`,`<ul class="checks">${res.map(r=>`<li><b class="${r.pass?"ok":"no"}">${r.pass?"✓":"✕"}</b><span>${r.name}${r.detail?`<small>${r.detail}</small>`:""}</span></li>`).join("")}</ul>`)}
+  ${sec("Taxonomies used",`<ul class="fix"><li><strong>AI incident, hazard and severity</strong><span>OECD definitions, with the serious incident and disaster levels.</span></li><li><strong>Type of risk</strong><span>Google DeepMind’s four areas, misuse, misalignment, mistakes and structural risks.</span></li><li><strong>Cause</strong><span>MIT AI Risk Repository causal taxonomy, by entity, intent and timing.</span></li></ul>`)}
+  ${sec("Limits",`<p style="margin:0;max-width:38em">The check is done by the same kind of model that drafted the text, so a shared misreading can survive it. The ledger makes every claim traceable for that reason. Legal tests are plain-language summaries of the rules, not legal advice.</p>`)}</div>`;
+}
+
+/* ---------- opening and closing ---------- */
+function openSheet(){if(veil.hidden){veil.hidden=false;document.body.style.overflow="hidden"}document.getElementById("sheet").scrollTop=0;document.getElementById("close").focus({preventScroll:true})}
+function show(d){cur=d;card=0;render();openSheet();if(location.hash!=="#day-"+d)location.hash="day-"+d}
+function showMethod(){cur=0;renderMethod();openSheet();if(location.hash!=="#method")location.hash="method"}
+function hide(){if(veil.hidden)return;veil.hidden=true;document.body.style.overflow="";if(location.hash)location.hash="calendar";
+  if(!cur){document.getElementById("how").focus({preventScroll:true});return}
+  const b=sceneEl.querySelector(`[data-d="${cur}"]`);if(b){b.classList.remove("open");b.classList.add("ajar");(lastFocus&&lastFocus.focus?lastFocus:b).focus({preventScroll:true})}}
+function define(k){const g=GLOSS[k];if(!g)return;gbar.innerHTML=`<span><b>${g[0]}.</b> ${g[1]}</span><button type="button" id="gx">Close</button>`;gbar.hidden=false}
+
+document.getElementById("how").addEventListener("click",()=>{lastFocus=null;showMethod()});
+document.getElementById("sheet").addEventListener("click",e=>{
+  if(e.target.closest("#gx")){gbar.hidden=true;return}
+  const g=e.target.closest("[data-g]");if(g){define(g.dataset.g);return}
+  const c=e.target.closest("[data-c]");if(c){goCard(+c.dataset.c);return}
+  const j=e.target.closest("[data-go]");if(j){const t=document.getElementById(j.dataset.go);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(e.target.closest("#done")){hide();return}
+  if(e.target.closest("#to-method")){showMethod();return}
+  const s=e.target.closest("#sw-w");if(s){marksOn=!marksOn;s.setAttribute("aria-checked",marksOn);document.getElementById("story").classList.toggle("on",marksOn)}
+});
+sceneEl.addEventListener("click",e=>{const b=e.target.closest(".door");if(!b)return;const d=+b.dataset.d;
+  if(d>upto){b.classList.remove("nudge");void b.offsetWidth;b.classList.add("nudge");
+    say(d===upto+1?`Door ${d} opens on ${opensOn(d)}, once the whole day’s incidents are in`:`Door ${d} opens on ${opensOn(d)}`);return}
+  if(!opened.includes(d)){opened.push(d);try{localStorage.setItem("aisac-open",JSON.stringify(opened))}catch(e){}}
+  b.classList.remove("ajar");b.classList.add("open");jingle();lastFocus=b;
+  setTimeout(()=>show(d),matchMedia("(prefers-reduced-motion: reduce)").matches?0:650)});
+document.getElementById("close").addEventListener("click",hide);
+veil.addEventListener("click",e=>{if(e.target===veil)hide()});
+document.addEventListener("keydown",e=>{if(veil.hidden)return;
+  if(e.key==="Escape"){if(!gbar.hidden){gbar.hidden=true;return}hide()}
+  if(cur&&DAYS[cur]&&(e.key==="ArrowLeft"||e.key==="ArrowRight")&&!e.target.closest("a,summary")){e.preventDefault();const n=card+(e.key==="ArrowRight"?1:-1);if(n>=0&&n<=2)goCard(n)}
+  if(e.key==="Tab"){const f=[...document.getElementById("sheet").querySelectorAll("button,a,summary")].filter(n=>n.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+/* a door opens only its own day; there is no way to page from one incident to another */
+function route(){if(location.hash==="#method"){if(veil.hidden||cur!==0)showMethod();return}
+  const m=location.hash.match(/^#day-(\d+)$/);if(m){const d=+m[1];if(d>=1&&d<=upto){if(veil.hidden||cur!==d)show(d)}}else hide()}
+addEventListener("hashchange",route);route();
+}
 </script>
 </body>
 </html>
