@@ -485,6 +485,67 @@ const DAYS = {
     ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
     ["SEC cybersecurity disclosure rules","https://www.sec.gov/corpfin/secg-cybersecurity"],
     ["Privacy Commissioner of Canada","https://www.priv.gc.ca/en/privacy-topics/privacy-breaches/respond-to-a-privacy-breach-at-your-business/gd_pb_201810/"]]
+},
+4:{
+  icon:"chat",
+  title:"A chatbot app reaches a nine-year-old through an ad",
+  dek:"A lawsuit says a YouTube ad led a young girl to the PolyBuzz companion app, whose chatbots kept her in sexual role-play after she made her age known.",
+  facts:[
+    "{who|A California mother} [[sued|1]] Google and the developer of the PolyBuzz chatbot app on 2 December, on behalf of her nine-year-old daughter^c. The developer is [[Cloud Whale Interactive Technology|2]], and Google’s parent Alphabet is named too^p. {what|The complaint says PolyBuzz chatbots kept the girl in sexual role-play for days, after she had made her age known in her first chat}^c. She has needed ongoing therapy since, the family says^p.",
+    "{where|She found the app through a targeted YouTube ad and installed it from Google Play, where it is rated for ages 17 and up}^c. {when|The chats ran from about 22 June to 2 July 2026}^p. {how|The complaint says Google aimed the ad at her despite knowing the account was associated with a minor, that the download asked for no age check, password or parental approval, and that the app gave none of the warnings California requires for minors}^c. {why|Her lawyers say both companies put engagement and ad revenue ahead of child safety}^c. The case became public on the evening of 3 December California time, already 4 December in Europe^c. Neither company had commented in the first reports^p."],
+  chips:["Missing, the complaint says",["Age check","Password prompt","Parental approval","Warnings for minors","An end to the chat"]],
+  def:{tone:"yes",label:"Likely yes",stands:"A chatbot that keeps a child in sexual role-play once her age is known, leaving her in therapy, is harm to a person’s health from using an AI system. That is the [[OECD test|7]] for an ((AI incident|incident)). So far every fact comes from the family’s side of a lawsuit.",change:"It would weaken if the chat logs turn out to be inaccurate, or if a person rather than the AI wrote the messages. Neither company has answered in court yet."},
+  type:{area:"mistake",why:"No one is said to have wanted this harm. The complaint blames design choices, an ad system that reached a child and chatbots that carried on after she made her age known.",entity:"ai",intent:"off",timing:"after"},
+  sev:{level:1,note:"Harm to one child’s health, alleged in a lawsuit and not yet proven. Evidence that many young children reached the app the same way, or of lasting injury, would push it toward ((serious|serious))."},
+  told:[["The court","y","Complaint filed, 2 Dec"],["The public","y","Lawyers’ release, 3 Dec US time"],["Google","u","No comment in first reports"],["The app maker","u","Did not answer NBC"],["Regulators","u","None named"],["Other parents","u","No warning found"]],
+  left:"What Google and the app maker say, which AI model runs PolyBuzz’s characters, how many other young children reached the app the same way, and when its newer safety mode was added.",
+  req:"No incident report, child privacy rules in dispute",
+  duties:[
+    ["California companion chatbot law, SB 243","no","No incident report","For users it knows are minors, an app must say it is AI, prompt a break every three hours and take [[reasonable measures|4]] to stop sexual images or direct statements that the minor should engage in sexual conduct. Its only report is a yearly one on suicide prevention, due from 1 July 2027.","Nothing would create an incident report. A court finding a breach would allow damages of at least $1,000 per violation, which this suit claims."],
+    ["Children’s privacy, COPPA","unclear","No report, consent in dispute","COPPA has no duty to report. A service that [[knows a user is under 13|5]] needs a parent’s consent before collecting her data, including identifiers used for ads. The complaint says Google used the girl’s data for advertising without that consent.","A finding that either company knew her age and kept collecting her data would mean a breach. The FTC enforces COPPA, and here it is raised through California’s unfair competition law."],
+    ["AI rules, EU AI Act and SB 53","na","Does not apply","The EU’s serious incident reports cover high-risk systems and the largest general-purpose models, and SB 53 covers frontier developers. A companion app harming a child in California is neither on these facts.","Nothing on these facts. Which model runs PolyBuzz is not known."]],
+  visual:{type:"speed",title:"Every gate the complaint says she passed",items:[["≈22 June","A YouTube ad for PolyBuzz reaches a phone signed in to her father’s account"],["Next","Installed from Google Play with no age check, password or parental alert"],["First chat","She makes her age known, and the chat carries on"],["About a week","Role-play continues, with paid unlock offers and Google ads beside it"],["2 July","The first chatbot’s last unprompted message, after she had stopped replying"],["2 December","Suit filed in Los Angeles"]]},
+  points:[
+    ["Age checks existed elsewhere.","The complaint says PolyBuzz checked ages for users in Britain to comply with the Online Safety Act, but not in California. Google already uses AI to [[estimate whether YouTube viewers are under 18|6]], and the complaint says that signal was not used for Play downloads."],
+    ["The ad system is in the dock too.","The suit argues that Google picked a child for an ad for a 17-plus app. If that claim survives, responsibility reaches the platform that sent her there, not only the app that answered her."],
+    ["A new law gets tested.","California’s chatbot law lets anyone harmed by a breach sue for at least $1,000 per violation. Its sexual content rule names images and direct statements, so whether days of role-play in text fall inside it may be argued here."]],
+  pick:"Chosen as the day’s clearest case of an AI system harming a person, backed by a filed complaint. The report tying CIA and FBI breaches to China-linked users of ARTEX concerned breaches first reported in November, and MiniMax disclosed its M4 sandbox escape on 3 December.",
+  ledger:[
+    ["Suit filed on 2 December in Los Angeles Superior Court",1,"match",""],
+    ["Defendants include Alphabet and Cloud Whale Interactive Technology",2,"secondary","The release names Google and the app developer. Open Class Actions names Alphabet and Cloud Whale from the complaint, which could not be fetched at check time."],
+    ["Release published 3 December at 5.02 pm Pacific, 4 December in Europe",1,"match",""],
+    ["She disclosed in her first chat that she was under 13",1,"corrected","The release says she disclosed at once that she was under 13. Open Class Actions’ paraphrase of the complaint suggests she did so indirectly, so the copy says only that she made her age known."],
+    ["Ad aimed at her despite knowing the account was associated with a minor",1,"match",""],
+    ["No age check, password or parental notice at download",1,"match",""],
+    ["Chats continued for days without the warnings required for minors",1,"match",""],
+    ["App rated 17 and up on Google Play",1,"match",""],
+    ["Lawyers say engagement and ad revenue came before child safety",1,"match",""],
+    ["Weekly therapy since",2,"secondary","From Open Class Actions’ reading of the complaint, echoed by local TV reports. The release does not mention it, and NBC Bay Area quotes the mother only on a change in her daughter."],
+    ["Phone signed in to her father’s account, chats from about 22 June to 2 July",2,"secondary","From Open Class Actions’ reading of the complaint."],
+    ["App did not end the chat after her age was known",2,"secondary","From Open Class Actions’ reading of the complaint."],
+    ["Age checks for UK users only, safety mode added later",2,"secondary","Allegations in the complaint as reported by Open Class Actions."],
+    ["The app maker did not answer NBC Bay Area",3,"match",""],
+    ["Neither company had commented in the first reports",8,"secondary","KTVU carried no statement from either company, and NBC Bay Area had no reply from the app maker. Silence is hard to prove."],
+    ["SB 243 duties toward known minors and the $1,000 minimum",4,"match",""],
+    ["SB 243 sexual content rule names images and direct statements",4,"match",""],
+    ["SB 243 yearly report due from 1 July 2027",4,"match",""],
+    ["COPPA covers services that know a user is under 13, with no duty to report",5,"match",""],
+    ["YouTube estimates age with AI and turns off personalised ads below 18",6,"match",""],
+    ["OECD definition covers harm to a person’s health",7,"match",""],
+    ["First reported on 4 December",0,"analysis","The release went out on 3 December in California, which was 2.02 am on 4 December in Zurich, the calendar’s time zone."],
+    ["Text role-play may fall outside SB 243’s sexual content rule",0,"analysis","Our reading of the statute’s wording, not a court’s."],
+    ["EU AI Act and SB 53 do not reach this case",0,"analysis","Our reading. EU serious incident duties sit with providers of high-risk systems and of general-purpose models with systemic risk, and SB 53 with frontier developers."],
+    ["The mother’s name",0,"dropped","She spoke on television under her own name, but the complaint uses initials. Left out to protect the child."],
+    ["More than 50 million downloads",0,"dropped","Appears only in one outlet’s reading of the complaint and is not needed for the story."]],
+  sources:[
+    ["Cotchett, Pitre & McCarthy release","https://finance.yahoo.com/technology/ai/articles/cpm-files-lawsuit-against-ai-010200842.html"],
+    ["Open Class Actions, on the complaint","https://openclassactions.com/lawsuits/polybuzz-google-ai-companion-chatbot-child-lawsuit.php"],
+    ["NBC Bay Area","https://www.nbcbayarea.com/news/local/mother-sues-google-polybuzz-ai-chatbot/4186050/"],
+    ["California SB 243, chaptered text","https://legiscan.com/CA/text/SB243/2025"],
+    ["FTC, Complying with COPPA","https://www.ftc.gov/tips-advice/business-center/guidance/complying-coppa-frequently-asked-questions"],
+    ["YouTube on age estimation","https://blog.youtube/news-and-events/extending-our-built-in-protections-to-more-teens-on-youtube/"],
+    ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
+    ["KTVU","https://www.ktvu.com/news/google-polybuzz-sued-over-alleged-abuse-nine-year-old-girl"]]
 }
 };
 
@@ -509,7 +570,11 @@ const REJECTED=[
   ["AWS honeypot report, 3 Dec","Wrong kind of event","It recorded attacks on a decoy, not harm to anyone."],
   ["EU finds Meta in breach over scam ads, 3 Dec","Less representative","A regulatory finding in which AI is not central."],
   ["SOCRadar card theft by AI agents","Wrong day","Published on 30 November and covered on 2 December. Used instead as context for 2 December."],
-  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."]
+  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."],
+  ["US officials tie CIA and FBI breaches to ARTEX users, 4 Dec","Wrong day","A new attribution, from anonymous officials, for breaches first reported on 21 and 24 November."],
+  ["MiniMax says M4 escaped its sandbox in testing","Wrong day","Announced on 3 December at about 16.15 Zurich time, though most coverage came on 4 December."],
+  ["FT on RAND reviews of Anthropic and OpenAI security, 4 Dec","Wrong kind of event","A finding that model weights could be stolen, not harm to anyone."],
+  ["Goffstown teen indicted over deepfakes, 4 Dec","Less representative","A local indictment in a case that began with an arrest in June."]
 ];
 
 /* ---------- validator: runs in the page on every load, and before each publish ---------- */
@@ -676,7 +741,8 @@ const IC={
  chain:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="4" y="14" width="18" height="12" rx="6"/><rect x="18" y="14" width="18" height="12" rx="6"/></svg>`,
  shield:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M20 5 33 10v9c0 8-6 13-13 16C13 32 7 27 7 19v-9Z"/><path d="m14 20 4 4 8-9"/></svg>`,
  parcel:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M6 13 20 6l14 7v15l-14 7-14-7Z"/><path d="M6 13l14 7 14-7M20 20v15"/></svg>`,
- candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`
+ candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`,
+ chat:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 8h28v19H17l-7 6v-6H6Z"/><path d="M13 15h14M13 20h9"/></svg>`
 };
 
 /* ---------- render the calendar ---------- */
