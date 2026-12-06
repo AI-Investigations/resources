@@ -345,6 +345,65 @@ button{font:inherit;color:inherit}
    ledger    [claim, source number or 0, status, note]  status match, corrected, secondary, analysis, dropped
    sources   [short name, url] */
 const DAYS = {
+5:{
+  icon:"image",
+  title:"Police open a case on AI-made nudes of teenage girls",
+  dek:"Police in Malaysia are investigating claims that teenage boys used AI to make fake nude images of underage girls and shared them in a Telegram group for months.",
+  facts:[
+    "{who|Police in Petaling Jaya, next to Kuala Lumpur,} [[said|1]] on {when|5 December} that they had opened an investigation into {what|the alleged spread of fake obscene images, made with AI, of underage teenage girls}^c. The case was opened after a police report, under section 509 of the Penal Code, on insulting modesty, and section 233 of the Communications and Multimedia Act, on improper use of network services^c. It is still under investigation, the deputy district police chief said^c.",
+    "{where|The claims surfaced in a post on Threads, which said the images were shared in a Telegram group}^p. {how|The post said five teenage boys at a Petaling Jaya school, all believed to be 17, used AI to create fake nude images of several underage girls}^p. It said this had been going on since April^p. {why|No report gives a motive or names the AI tool, and none mentions an arrest}^i."],
+  chips:["Not yet known",["How many girls","Which school","Which AI tool","Whether images were removed","Any arrests"]],
+  def:{tone:"yes",label:"Likely yes",stands:"Fake nude images of real girls, made with AI and shared without their consent, violate their rights. That is harm from using an AI system, which makes it an ((AI incident|incident)) under the [[OECD test|8]]. So far the account rests on one social media post, and police have said only that the case is open.",change:"It would fall away if the images turn out not to exist or not to be made with AI. Police have confirmed neither point yet."},
+  type:{area:"misuse",why:"People are said to have used AI on purpose to make and share sexual images of girls.",entity:"human",intent:"on",timing:"after"},
+  sev:{level:1,note:"Harm to the dignity and privacy of several girls, alleged and not yet confirmed. Sexual images of children cannot be recalled once shared, and evidence that they spread widely would push it toward ((serious|serious))."},
+  told:[["Police","y","Report lodged, case opened"],["The public","y","Threads post, police on 5 Dec"],["The girls’ families","u","Not stated"],["The school","u","Not named"],["Telegram","u","Not stated"],["Education ministry","u","No statement found"]],
+  left:"How many girls are affected, which school, which AI tool made the images, whether they have been taken off Telegram, and whether anyone has been questioned or arrested.",
+  req:"Likely, for anyone who knew",
+  duties:[
+    ["Child sexual offences law, SOAC 2017","cond","Likely required for anyone who knew","Under [[section 19|4]] anyone who knows of an offence under the Act must tell the nearest police station, or face a fine of up to RM5,000. The Act covers realistic images of a child engaged in sexually explicit conduct, and a deputy minister said in November that wholly [[AI-made material may fall within it|5]].","It would fall away if the images are found not to count under the Act. Police opened the case under other laws, so whether the Act applies is still open."],
+    ["Online Safety Act 2025, Telegram","cond","Required if the images count","Since 1 January, messaging and social media services with at least eight million Malaysian users are deemed licensed, and the regulator [[names Telegram among them|6]]. Licensed platforms must make child sexual abuse material [[inaccessible to all users as quickly as possible|7]].","Applies if the images count as child sexual abuse material and Telegram learns of the group. Neither is confirmed."],
+    ["AI rules, EU AI Act and SB 53","na","Does not apply","Both cover AI developers and their own models. Someone using an image tool in Malaysia meets neither, and the tool used is not known.","Nothing on these facts."]],
+  visual:{type:"speed",title:"Months of sharing before a police case",items:[["April","Images allegedly start circulating in a Telegram group"],["Not dated","A Threads post sets out the claims, and a police report is lodged"],["5 December","Police confirm an investigation under modesty and network laws"],["Still open","No arrest or charge reported so far"]]},
+  points:[
+    ["Not the first school case.","A Seremban student was suspended in October over about 200 deepfakes of female students, and three students in Muar were expelled last December for deepfakes of classmates, [[FMT reports|3]]."],
+    ["The child law has been tried before.","Malaysia’s child sexual offences law covers [[realistic images of a child|4]]. In Pulai a teenager first charged under it over AI-edited photos of a classmate later pleaded guilty to a separate charge of possessing pornographic images, and was bound over for two years. Here police opened the case under modesty and network laws."],
+    ["Closed groups hide the harm.","The post says sharing began in April, about eight months before police spoke. Telegram has been deemed licensed in Malaysia since 1 January and must make child sexual abuse material [[inaccessible as quickly as possible|7]], but a private group is seen only by its members until one of them, or a victim, speaks up."]],
+  pick:"Chosen as the day’s clearest new case of AI harm, first reported on Saturday 5 December. The order to release the Tumbler Ridge shooter’s ChatGPT logs concerns harms from February, and the FBI’s warning on AI-automated attacks covers campaigns first reported in November.",
+  ledger:[
+    ["Police opened an investigation into alleged AI-made obscene images of underage girls",1,"match",""],
+    ["Police gave their statement on 5 December",9,"match",""],
+    ["Opened under Penal Code 509 and Communications and Multimedia Act 233, after a police report",2,"match",""],
+    ["Section 509 concerns insulting a person’s modesty",3,"match",""],
+    ["Section 233 concerns improper use of network facilities or services",10,"match",""],
+    ["The case is still under investigation",1,"match",""],
+    ["Five boys, believed to be 17, made fake nudes of several underage girls",2,"secondary","Allegations in a Threads post as reported by Bernama. Police have not confirmed them."],
+    ["The boys are at a school in Petaling Jaya",3,"secondary","From FMT’s reading of the post. Bernama does not mention a school."],
+    ["Images shared in a Telegram group since April",2,"secondary","Allegations in the post, not confirmed by police."],
+    ["No motive or AI tool given, no arrest reported",0,"analysis","None of the reports mentions one. Absence is hard to prove."],
+    ["Section 4 covers realistic images of a child in sexually explicit conduct",4,"match",""],
+    ["Section 19 duty to tell police, fine of up to RM5,000",4,"match",""],
+    ["Deputy minister says wholly AI-made material may fall within section 4",5,"match",""],
+    ["Telegram named among platforms deemed licensed from 1 January",6,"match",""],
+    ["Online Safety Act in force since 1 January",7,"match",""],
+    ["Child sexual abuse material must be made inaccessible as quickly as possible",7,"match",""],
+    ["OECD definition covers violations of human rights",8,"match",""],
+    ["Seremban suspension, Muar expulsions and the Pulai plea",3,"match",""],
+    ["A private group hides images from outsiders until someone speaks up",0,"analysis","Our reading of why the images surfaced only after months."],
+    ["First reported on 5 December",0,"analysis","Police spoke on 5 December in Malaysia. The first reports we found went up after midnight Malaysian time, still 5 December in Zurich. The Threads post itself is undated."],
+    ["The Threads account’s name",0,"dropped","Named in the reports, but left out to avoid drawing more attention to a post about children."],
+    ["The images were made from the girls’ own photos",0,"dropped","Implied by the word deepfake, but no report says how the images were made."]],
+  sources:[
+    ["Bernama, police statement","https://www.bernama.com/en/crime_courts/news.php?id=2644350"],
+    ["Malay Mail, with Bernama","https://www.malaymail.com/news/malaysia/2026/12/06/pj-police-probe-alleged-ai-generated-nude-images-of-underage-girls-shared-on-telegram/246129"],
+    ["Free Malaysia Today","https://www.freemalaysiatoday.com/category/nation/2026/12/06/police-investigate-post-on-ai-nude-images-of-pj-schoolgirls"],
+    ["Sexual Offences against Children Act 2017","https://www.foongchengleong.com/downloads/Sexual%20Offences%20Against%20Children%20Act%202017.pdf"],
+    ["Malaysiakini, deputy minister on AI material","https://www.malaysiakini.com/news/889668-ai-generated-child-sex-abuse-material-already-covered-by-law-deputy-minister"],
+    ["MCMC, platforms deemed licensed","https://www.mcmc.gov.my/skmmgovmy/media/General/pdf2/MEDIA-STATEMENT_Internet-Messaging-and-Social-Media-Service-Providers-Deemed-Registered-Effective-1-January-2026_15-Dec-2025.pdf"],
+    ["MCMC on the Online Safety Act","https://www.malaysianwireless.com/2026/01/mcmc-enforcing-online-safety-act-platforms/"],
+    ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
+    ["The Star, with Bernama","https://www.thestar.com.my/news/nation/2026/12/06/investigation-paper-opened-over-alleged-spread-of-fake-ai-generated-obscene-images-of-teenage-girls"],
+    ["Communications and Multimedia Act 1998","https://www.importlicensing.wto.org/sites/default/files/members/91/Act%20No.588%20-%20Communications%20Multimedia%201998_01.01.2006.pdf"]]
+},
 1:{
   icon:"bolt",
   title:"AI-assisted attackers raid an internet provider in minutes",
@@ -504,6 +563,10 @@ const GLOSS={
 
 /* candidates the screen rejected, shown in the method view */
 const REJECTED=[
+  ["Judge orders Tumbler Ridge ChatGPT logs released, 5 Dec","Less representative","A ruling on sealing in a case over harms from February. The logs themselves are due out on 8 December."],
+  ["FBI warning on AI-automated attacks, 5 Dec","Less representative","An official warning about campaigns first reported in November, naming no victims."],
+  ["OpenAI and Anthropic statement on encryption, 5 Dec","Wrong kind of event","A finding that some encryption could be weakened, not harm to anyone. The NSA’s warning came earlier in the week."],
+  ["Conseil d’État voids the Vars election over a deepfake","Wrong day","Decided and first reported on 4 December."],
   ["Epson’s notice of leaked Notion AI chats, 1 Dec","Less representative","A late, downstream disclosure of a breach first reported in November."],
   ["New Mexico sues xAI over Grok images, 1 Dec","Less representative","A lawsuit over harms from a year earlier, not a new incident."],
   ["AWS honeypot report, 3 Dec","Wrong kind of event","It recorded attacks on a decoy, not harm to anyone."],
@@ -672,6 +735,7 @@ function scene(){
 
 /* ---------- icons revealed behind doors ---------- */
 const IC={
+ image:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="8" width="30" height="24" rx="3"/><circle cx="14" cy="16" r="3"/><path d="m5 28 9-8 7 6 5-4 9 8"/></svg>`,
  bolt:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M23 4 9 23h10l-3 13 15-20H21Z"/></svg>`,
  chain:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="4" y="14" width="18" height="12" rx="6"/><rect x="18" y="14" width="18" height="12" rx="6"/></svg>`,
  shield:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M20 5 33 10v9c0 8-6 13-13 16C13 32 7 27 7 19v-9Z"/><path d="m14 20 4 4 8-9"/></svg>`,
