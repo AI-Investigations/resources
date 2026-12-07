@@ -388,6 +388,61 @@ const DAYS = {
     ["FCC breach rule, 47 CFR 64.2011","https://www.law.cornell.edu/cfr/text/47/64.2011"],
     ["NIS2 reporting deadlines","https://cms.law/en/bel/legal-updates/belgian-nis-2-cybersecurity-authority-releases-guidelines-on-incident-reporting-obligations"]]
 },
+6:{
+  icon:"lens",
+  title:"Chinese police find data problems at most AI firms inspected",
+  dek:"Police checks found training data problems at more than 60% of the AI companies inspected this year, and privacy notices at some services that did not match what they did.",
+  facts:[
+    "{who|China’s Ministry of Public Security} [[said|1]] on {when|Sunday 6 December} that {what|more than 60% of the AI companies its police inspected this year had problems with the sourcing, labelling or use of training data}^c. More than 200 AI services had also failed to put the national ((tiered cybersecurity protection scheme|mlps)) in place^c. {where|The checks covered AI models and services across China that had already been registered with the authorities}^c.",
+    "{how|Local police cyber units found that one leading model developer left the vetting and training of outsourced data labellers entirely to its suppliers, that some privacy notices did not match practice or lacked separate user consent, and that weak prompt isolation and loose interface controls left some services open to leaks}^c. {why|The ministry’s cybersecurity bureau says most operators guard mainly against models saying the wrong thing, with few verifiable controls on outputs and on how data is used}^c. It named no company, gave no total number inspected and reported no penalty^p."],
+  chips:["Not disclosed",["Company names","Number inspected","Users affected","Any penalties","Any actual leak"]],
+  def:{tone:"yes",label:"Yes, in part",stands:"Privacy notices that did not match practice, and missing separate consent, fall short of China’s privacy law, which requires a truthful notice before data is handled and separate consent in cases such as [[sensitive data|7]]. The [[OECD test|6]] counts a breach of legal duties that protect fundamental rights as harm, which makes this an ((AI incident|incident)). The prompt and interface weaknesses are ((hazards|hazard)), since no leak is reported.",change:"It would shrink to a set of hazards if the privacy gaps prove to be paperwork, with no data actually gathered without consent. The bureau gives no example or count, so this cannot be checked yet."},
+  type:{area:"structural",why:"The gaps run across much of an industry, from outsourced labelling to services built on other firms’ models, rather than one system failing.",entity:"human",intent:"off",timing:"after"},
+  sev:{level:1,note:"Breaches of privacy and security rules at an unknown number of registered AI services. No leak, loss or injury is reported, and no firm is named. A confirmed leak through the weak points the bureau lists would make it more severe."},
+  told:[["The public","y","Bureau’s WeChat post, 6 Dec"],["Inspected firms","u","Not stated"],["Their users","x","No firm named"],["Other regulators","u","Not stated"],["Investors","u","No firm named"]],
+  left:"Which companies and services fell short, how many were inspected, whether any personal data actually leaked, how many users are affected and whether anyone was penalised.",
+  req:"Only if data actually leaked",
+  duties:[
+    ["China privacy law, PIPL","cond","Required if data leaked","A firm must act at once and [[tell the regulator and the people affected|7]] if personal data leaks, is altered or is lost, or may have been. The bureau describes weak points, not a confirmed leak.","Evidence that the weak prompt isolation was used to pull out personal data would trigger it for the firms concerned."],
+    ["China cyber incident reporting","cond","Required if an incident occurred","Since 1 November 2025 network operators in China must report incidents graded significant or above [[within four hours, or one hour|8]] for critical infrastructure. Gaps found in an inspection are not incidents in themselves.","A breach or outage that grew out of these gaps would bring it into play."],
+    ["AI rules, EU AI Act and SB 53","na","Does not apply","Both cover developers’ own models in the EU and California. The firms are unnamed Chinese services, and nothing shows they serve either market.","Nothing on these facts."]],
+  visual:{type:"speed",title:"What the inspections found",items:[["Over 60%","of inspected AI firms had problems with where training data came from, how it was labelled or how it was used"],["200+","AI services lacked the testing, grading or filing the tiered protection scheme requires"],["One","leading model developer left the vetting and training of outsourced labellers to its suppliers"],["Some","privacy notices did not match practice, and separate consent was not obtained"],["Some","services had weak prompt isolation and loose interface controls, risking leaks of prompts and sensitive data"],["None","named, fined or reported to have leaked data"]]},
+  points:[
+    ["Registered is not the same as safe.","The bureau calls filing an entry step, not proof of security, and says firms that build on another company’s model through an API must [[register and pass a security assessment themselves|2]]. Model filing has run for more than two years, [[Zaobao reports|2]]."],
+    ["Guardrails aimed at words, not data.","Most operators focus on keeping models from saying the wrong thing, the bureau says, with few verifiable controls on outputs and on how data moves. Weak prompt isolation is the kind of gap that lets an attacker [[pull out system prompts, keys or personal data|1]]."],
+    ["A finding no one outside can check.","With no company names, total count or penalty, users cannot tell whether their service is affected, and the 60% figure has no denominator. The bureau warns that policies firms cannot show they follow may count as [[management negligence|5]] in an inspection."]],
+  pick:"Chosen as the clearest AI harm first reported on Sunday 6 December, on a thin day. The Straits Times test of Meta’s Muse at OCBC went up at 23.32 Zurich time on 5 December, Float’s account of an insider copying its code with Claude Code dates from 3 December, and LG Energy Solution’s shutdown after a cyberattack has not been tied to AI.",
+  ledger:[
+    ["The bureau posted its findings on its WeChat account on Sunday 6 December",2,"match",""],
+    ["More than 60% of inspected firms had problems with training data sourcing, labelling or use",1,"match",""],
+    ["More than 200 AI services had not implemented the tiered protection scheme",2,"match",""],
+    ["Checks covered registered models and services and were nationwide",3,"match",""],
+    ["The bureau organised local police cyber units to carry out the checks",1,"match",""],
+    ["One leading developer left vetting and training of outsourced labellers to suppliers",1,"match",""],
+    ["Some privacy notices did not match practice, and separate consent was not obtained",2,"match",""],
+    ["Weak prompt isolation and interface controls risked leaks of prompts and sensitive data",1,"match",""],
+    ["Operators focus on keeping models from saying the wrong thing, with few controls on outputs and data",4,"match",""],
+    ["No company named, no total inspected, no penalty disclosed",3,"match",""],
+    ["Firms building on another model through an API must register and be assessed themselves",2,"corrected","An earlier draft tied this to Sina’s text of the notice, which does not mention APIs. Zaobao’s report does."],
+    ["Model filing has run for more than two years",2,"match",""],
+    ["Unproven policies may count as management negligence",5,"match",""],
+    ["PIPL requires a truthful notice and separate consent for sensitive data",7,"match",""],
+    ["PIPL requires immediate remedial steps and notice after a leak",7,"match",""],
+    ["Incident reports within four hours, or one hour for critical infrastructure, since 1 November 2025",8,"match",""],
+    ["OECD counts breaches of law that protect fundamental rights as harm",6,"match",""],
+    ["The privacy findings fall short of China’s privacy law",0,"analysis","Our reading of the bureau’s description against PIPL. The bureau does not cite the law or say whether the data was sensitive."],
+    ["First reported on 6 December",0,"analysis","Sina carried the bureau’s text at 12.42 Beijing time on 6 December, which is 05.42 in Zurich. The time of the original post is not shown."],
+    ["The bureau’s original WeChat post",0,"dropped","Linked by other outlets but it could not be opened for checking, so every claim rests on reports of it."]],
+  sources:[
+    ["IT之家 report","https://www.ithome.com/1/037/692.htm"],
+    ["Lianhe Zaobao, on zaochenbao.com","https://www.zaochenbao.com/news/china/202612/0686832.html"],
+    ["Investing.com, via Yahoo","https://www.yahoo.com/news/world/articles/china-finds-ai-training-data-101212748.html"],
+    ["Sina Finance, the bureau’s text","https://finance.sina.com.cn/roll/2026-12-06/doc-inkcemru7346425.shtml"],
+    ["AI Affairs","https://www.aiaffairs.com/government/china-police-ai-training-data-compliance-inspections/"],
+    ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
+    ["China’s Personal Information Protection Law","https://digichina.stanford.edu/work/translation-personal-information-protection-law-of-the-peoples-republic-of-china-effective-nov-1-2021/"],
+    ["China’s incident reporting measures","https://cms.law/en/chn/legal-updates/china-releases-administrative-measures-for-the-reporting-of-national-cybersecurity-incidents"]]
+},
 2:{
   icon:"shield",
   title:"An AI attacker meets a boundary that holds",
@@ -499,13 +554,18 @@ const GLOSS={
   mistake:["Mistake","An AI system causing harm by accident, with no one intending it."],
   structural:["Structural","Harm from many systems or people interacting, with no single one at fault."],
   material:["Material","Important enough that a reasonable investor would want to know about it."],
-  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."]
+  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."],
+  mlps:["Tiered cybersecurity protection scheme","China’s Multi-Level Protection Scheme, under which network operators grade their systems by risk, have them tested and file the results."]
 };
 
 /* candidates the screen rejected, shown in the method view */
 const REJECTED=[
   ["Epson’s notice of leaked Notion AI chats, 1 Dec","Less representative","A late, downstream disclosure of a breach first reported in November."],
   ["New Mexico sues xAI over Grok images, 1 Dec","Less representative","A lawsuit over harms from a year earlier, not a new incident."],
+  ["Straits Times test of Meta’s Muse at OCBC","Wrong day","Published at 23.32 Zurich time on 5 December. The agent reached a bank login page after being blocked, and no harm was reported."],
+  ["Float says an insider copied its code with Claude Code","Wrong day","Float’s statement and Bloomberg’s feature came out on 3 December, though much of the coverage came on 6 December."],
+  ["LG Energy Solution halts output after a cyberattack","Less representative","Detected on 6 December and disclosed on 7 December. No report ties it to AI."],
+  ["NYT on AI toys still on sale, 6 Dec","Less representative","A follow-up on toys already pulled by big retailers, not a new case."],
   ["AWS honeypot report, 3 Dec","Wrong kind of event","It recorded attacks on a decoy, not harm to anyone."],
   ["EU finds Meta in breach over scam ads, 3 Dec","Less representative","A regulatory finding in which AI is not central."],
   ["SOCRadar card theft by AI agents","Wrong day","Published on 30 November and covered on 2 December. Used instead as context for 2 December."],
@@ -674,6 +734,7 @@ function scene(){
 const IC={
  bolt:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M23 4 9 23h10l-3 13 15-20H21Z"/></svg>`,
  chain:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="4" y="14" width="18" height="12" rx="6"/><rect x="18" y="14" width="18" height="12" rx="6"/></svg>`,
+ lens:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><circle cx="17" cy="17" r="10"/><path d="m25 25 10 10M12 14h10M12 20h7"/></svg>`,
  shield:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M20 5 33 10v9c0 8-6 13-13 16C13 32 7 27 7 19v-9Z"/><path d="m14 20 4 4 8-9"/></svg>`,
  parcel:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M6 13 20 6l14 7v15l-14 7-14-7Z"/><path d="M6 13l14 7 14-7M20 20v15"/></svg>`,
  candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`
