@@ -485,6 +485,81 @@ const DAYS = {
     ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
     ["SEC cybersecurity disclosure rules","https://www.sec.gov/corpfin/secg-cybersecurity"],
     ["Privacy Commissioner of Canada","https://www.priv.gc.ca/en/privacy-topics/privacy-breaches/respond-to-a-privacy-breach-at-your-business/gd_pb_201810/"]]
+},
+10:{
+  icon:"form",
+  title:"Attacks reportedly using AI take state unemployment portals offline",
+  dek:"An unnamed official says attacks using AI hit at least 17 states’ unemployment systems over six days, and several states pulled their claim portals to protect claimants.",
+  facts:[
+    "{who|At least 17 US states} {what|had their unemployment insurance systems hit by attacks using AI, and at least seven took their claim portals offline}, a government official [[told the Associated Press|1]]^p. {when|AP published on the evening of 9 December US time, already 10 December in Zurich, and said the attacks began on a Friday, which [[CBS|3]] dates to 4 December}^p. {where|That evening AP found claim portals down in Kansas, Maryland, Missouri, New Jersey, Pennsylvania, South Carolina, South Dakota, Texas and Wisconsin, though it was not clear every outage was linked}^p.",
+    "{how|The official described spikes in claims filed in the names of dead people, and an unusual number of changes to claimants’ email addresses and bank details}^p. No state or federal statement we found says on the record that AI was used, or how^i. {why|No one has said who is behind the attacks, but new claims and redirected bank details point to stealing benefits}^i.",
+    "New Jersey [[says|4]] it took its unemployment, disability, family leave and workers’ compensation systems offline on the evening of 2 December, after the state’s homeland security office flagged unusual activity on its ((single sign-on|sso)) servers^c. It says several attempts to export claimant data were blocked, but the personal information of 112 people was compromised, and they have been told^c. The Labor Department’s inspector general [[said|2]] late on 9 December that it was taking swift action with federal and state partners, and a department spokesperson [[says|3]] a criminal investigation is open^p."],
+  chips:["Not yet disclosed",["Most of the 17 states","How AI was used","Who is behind it","How much was paid out","Data taken outside New Jersey"]],
+  def:{tone:"unclear",label:"Not yet established",stands:"Harm is confirmed, since claim portals went dark in several states and New Jersey says 112 people’s personal information was compromised. AI’s part rests on one unnamed official speaking to AP. The state notices we read speak of a cybersecurity incident, suspicious activity or maintenance, and none mentions AI.",change:"It counts as an ((AI incident|incident)) under the [[OECD definition|11]] if the inspector general or a state confirms that AI tools filed the claims or broke into the accounts. If AI played no real part, it is a familiar wave of benefits fraud."},
+  type:{area:"misuse",why:"People attacked the benefit systems, and an official says they used AI to do it.",entity:"human",intent:"on",timing:"after"},
+  sev:{level:1,note:"Claim portals down for days in several states in the run-up to the holidays, fraudulent claims and changed bank details reported, and 112 people’s data compromised in New Jersey. All of it reversible so far. Large sums paid to fraudsters, or weeks without a way to claim, would push it toward ((serious|serious))."},
+  told:[["US Labor Department","y","Briefed by states, 9 Dec"],["Labor inspector general","y","Acting with partners, statement 9 Dec"],["112 New Jersey residents","y","Notified by 10 Dec"],["Claimants elsewhere","u","Outage notices only"],["The public","x","Most of the 17 states unnamed"],["FBI and CISA","u","Not mentioned"]],
+  left:"Which 17 states were hit, how AI was used, who is behind it, how many claims or accounts were fraudulent and how much was paid out, whether New Jersey’s break-in on 2 December belongs to the same attacks, and whether personal data was taken anywhere else.",
+  req:"Yes in New Jersey, elsewhere unclear",
+  duties:[
+    ["New Jersey breach law","yes","Required, and done","The law covers public bodies as well as businesses. When personal information is reasonably believed to have been accessed, people must be told [[in the most expedient time possible|13]], and the State Police must be told first. The labor department says it has notified the 112.","Nothing on these facts. Whether the State Police were told first is not stated, and more people found to be affected would need notices too."],
+    ["Breach notices, other states","unclear","Depends on what was reached","Most states say they pulled their portals to protect claimants’ data, and Kansas says it sees [[no evidence its system was compromised|7]]. Changed email and bank details suggest some claimant accounts were taken over, which would usually mean personal information was reached.","A state finding that accounts or records were accessed would bring its own breach notice rules into play."],
+    ["Fraud referral, Labor Department rules","yes","Required, under way","States must refer allegations they reasonably believe are unemployment fraud to the Labor Department’s [[inspector general|12]]. The inspector general says it is already acting with federal and state partners.","Nothing on these facts. The duty applies whatever part AI played."],
+    ["AI rules, EU AI Act and SB 53","na","Does not apply","Both cover developers and their own models. The states are victims, and no AI developer or model has been named.","Nothing on these facts. A frontier developer’s model being identified behind the attacks would raise the question again."]],
+  visual:{type:"speed",title:"How the outages built up",items:[["2 Dec","New Jersey takes four benefit systems offline after unusual activity on its sign-on servers"],["4 Dec","The attacks begin, according to the official who spoke to AP"],["5 Dec","The FBI warns that attackers are using AI to automate attacks on government"],["7 Dec","Kansas spots suspicious activity in its unemployment system"],["8 Dec","Texas’s portal is reported down for days, as users say their accounts were hijacked"],["9 Dec","States brief the Labor Department, its inspector general responds, and AP reports the AI attacks that evening"],["10 Dec","Portals still down in several states, New Jersey says 112 people’s data was compromised, and Missouri says its system is back"]]},
+  points:[
+    ["The AI link rests on one unnamed official.","Every state notice we read speaks of an incident, suspicious activity or maintenance, and New Jersey’s, the most detailed, never mentions AI. DoorDash left a similar gap on 3 December. Until an agency says what the AI did, an AI campaign is hard to tell apart from a familiar wave of benefits fraud."],
+    ["Shutting the door shuts out claimants too.","Maryland’s portal stopped [[taking new claims|10]], and several states [[told claimants to call|1]] instead. Wisconsin said claims were still being processed, but anyone who lost a job this week had fewer ways to apply."],
+    ["The warning came days earlier.","On 5 December the FBI [[warned|5]] that attackers had been using AI to automate attacks on government and other targets since at least October, and urged defenders to automate containment. Pulling whole portals offline is containment at its bluntest."]],
+  pick:"Chosen as the widest harm with a reported AI link first published on 10 December, Zurich time. Texas’s outage was first reported on 8 December with no AI link, Nestlé confirmed a breach that day that no one has tied to AI, and the Tumbler Ridge families’ amended complaint against OpenAI came on 9 December.",
+  ledger:[
+    ["An official told AP that at least 17 states were hit and at least seven took portals offline",1,"secondary","AP’s source is unnamed, and no agency has confirmed the count."],
+    ["AP’s source is a government official",1,"corrected","An earlier draft said an official in one affected state. AP does not say where the official works."],
+    ["The official said AI was used in the attacks",1,"secondary","AP’s lead, attributed to the official, calls them AI attacks. None of the official’s details describe what the AI did, and no state or federal statement we read mentions AI."],
+    ["AP published on the evening of 9 December US time, after midnight in Zurich",1,"analysis","ABC’s copy of the AP story is stamped 8.00 PM on 9 December with no time zone. US Eastern time would make it 2.00 on 10 December in Zurich."],
+    ["The Journal Sentinel credits AP with first reporting the AI attacks",9,"match",""],
+    ["The attacks began on a Friday, 4 December",3,"secondary","AP says they began on a Friday, and CBS gives the date."],
+    ["Portals down in nine named states on the evening of 9 December",1,"secondary","AP found these itself and says it is unclear that every outage was linked."],
+    ["Spikes in claims in dead people’s names and changes to email and bank details",1,"secondary","From the unnamed official, who said the activity varied by state."],
+    ["States briefed the Labor Department on 9 December",1,"secondary","From the unnamed official."],
+    ["No state or federal statement says on the record that AI was used",0,"analysis","Drawn from every state and federal statement we found, as quoted in the press. Absence is hard to prove."],
+    ["New claims and redirected bank details point to stealing benefits",0,"analysis","Our reading of the fraud signs the official described."],
+    ["New Jersey took four systems offline on the evening of 2 December",4,"match","Read in Insider NJ’s copy of the release, as we could not find it on nj.gov."],
+    ["The state’s homeland security office flagged unusual activity on the single sign-on servers",4,"match",""],
+    ["Export attempts were blocked, and 112 people’s information was compromised and they were notified",4,"match",""],
+    ["New Jersey’s release does not mention AI",4,"match",""],
+    ["The inspector general is taking swift action with federal and state partners",2,"secondary","From a statement posted late on 9 December and quoted by ABC News."],
+    ["A criminal investigation is open",3,"corrected","An earlier draft tied this to the inspector general. CBS quotes a Labor Department spokesperson, in a statement on 10 December."],
+    ["Kansas saw suspicious activity on 7 December and sees no evidence of compromise",7,"secondary","A department spokesperson quoted by KCTV, which says public access was cut on Tuesday 8 December."],
+    ["Missouri restricted access after suspicious activity and has restored its system",7,"corrected","An earlier draft also credited Governor Kehoe, who is not quoted in KCTV’s report. The source is a department spokesperson."],
+    ["Texas users reported hijacked accounts with changed email, bank and MFA settings",8,"secondary","Reported on 8 December, with no AI link and no cause given by the commission."],
+    ["Maryland’s portal is offline after a cybersecurity incident and not taking new claims",10,"secondary","The department’s notice as reported by WMAR."],
+    ["Seven portals still offline on 10 December",6,"secondary","StateScoop’s count includes Missouri, which KCTV reports restored the same day."],
+    ["Wisconsin pulled its portal to protect claimants’ information, and claims are still processed",1,"secondary","The governor’s spokeswoman, quoted by AP."],
+    ["Some states told claimants to call while their sites were down",1,"secondary","AP, from the states’ notices."],
+    ["Texas said payments would continue",0,"dropped","Appears in AP’s later version of its story, not in the copy we cite."],
+    ["Iowa’s payment system outage belongs to the same attacks",0,"dropped","Stateline groups it with the unemployment outages, but Iowa tied it to a vendor’s server and nothing links it to these attacks."],
+    ["The FBI warned on 5 December of AI-automated attacks on government since at least October",5,"match","The FBI calls the technology super intelligence, or SI."],
+    ["The FBI urges defenders to automate containment",5,"match",""],
+    ["Changed contact and bank details suggest accounts were taken over",0,"analysis","Our reading. No state has said how the changes were made."],
+    ["OECD counts harm from the use of an AI system as an incident",11,"match",""],
+    ["New Jersey’s breach law covers public bodies, asks for notice in the most expedient time possible and a report to the State Police first",13,"match","Who counts as a public entity is defined in a related section we did not read."],
+    ["States must refer suspected unemployment fraud to the inspector general",12,"match",""],
+    ["DoorDash left a similar gap on 3 December",0,"analysis","A cross-reference to this calendar’s entry for 3 December."]],
+  sources:[
+    ["AP report, via ABC News","https://abcnews.com/US/wireStory/ai-attacks-hit-17-states-unemployment-systems-7-138804384"],
+    ["ABC News on the inspector general","https://abcnews.com/US/multiple-state-unemployment-sites-unavailable-amid-cybersecurity-incidents/story?id=138813621"],
+    ["CBS News","https://www.cbsnews.com/news/outages-hit-multiple-state-unemployment-websites/"],
+    ["New Jersey labor department release","https://www.insidernj.com/press-release/directed-by-governor-sherrill-new-jersey-department-of-labor-proactively-protects-workers-and-families-after-systems-incident/"],
+    ["FBI warning, 5 December","https://www.ic3.gov/PSA/2026/PSA261205"],
+    ["StateScoop","https://statescoop.com/at-least-7-state-unemployment-systems-remain-offline-after-cyberattacks-leveraged-by-ai/"],
+    ["KCTV on Kansas and Missouri","https://www.kctv5.com/2026/12/10/kansas-unemployment-website-remains-offline-missouri-system-restored-after-suspicious-activity/"],
+    ["BleepingComputer on Texas","https://www.bleepingcomputer.com/news/security/texas-workforce-commission-down-for-days-amid-account-hijack-reports/"],
+    ["Milwaukee Journal Sentinel","https://www.yahoo.com/news/us/articles/wisconsin-takes-unemployment-portal-offline-034643350.html"],
+    ["WMAR on Maryland","https://www.wmar2news.com/local/marylands-unemployment-insurance-portal-offline-dec-10-2026"],
+    ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
+    ["Labor Department fraud referral rule","https://www.dol.gov/agencies/eta/advisories/unemployment-insurance-program-letter-no-04-17-change-1"],
+    ["New Jersey breach law, 56:8-163","https://law.justia.com/codes/new-jersey/title-56/section-56-8-163/"]]
 }
 };
 
@@ -499,7 +574,8 @@ const GLOSS={
   mistake:["Mistake","An AI system causing harm by accident, with no one intending it."],
   structural:["Structural","Harm from many systems or people interacting, with no single one at fault."],
   material:["Material","Important enough that a reasonable investor would want to know about it."],
-  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."]
+  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."],
+  sso:["Single sign-on","One login that opens several systems, so the servers that handle it are a way into all of them."]
 };
 
 /* candidates the screen rejected, shown in the method view */
@@ -509,7 +585,10 @@ const REJECTED=[
   ["AWS honeypot report, 3 Dec","Wrong kind of event","It recorded attacks on a decoy, not harm to anyone."],
   ["EU finds Meta in breach over scam ads, 3 Dec","Less representative","A regulatory finding in which AI is not central."],
   ["SOCRadar card theft by AI agents","Wrong day","Published on 30 November and covered on 2 December. Used instead as context for 2 December."],
-  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."]
+  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."],
+  ["Nestlé confirms a data breach, 10 Dec","Less representative","A breach that no one has tied to AI. Nestlé first said it was investigating on 7 December."],
+  ["Tumbler Ridge families amend their complaint against OpenAI","Wrong day","Reported on 9 December, in a case over harms from February."],
+  ["Anthropic restricts Claude’s cryptography work","Wrong kind of event","A policy change over a risk, not harm to anyone, first reported on 9 December."]
 ];
 
 /* ---------- validator: runs in the page on every load, and before each publish ---------- */
@@ -676,6 +755,7 @@ const IC={
  chain:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="4" y="14" width="18" height="12" rx="6"/><rect x="18" y="14" width="18" height="12" rx="6"/></svg>`,
  shield:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M20 5 33 10v9c0 8-6 13-13 16C13 32 7 27 7 19v-9Z"/><path d="m14 20 4 4 8-9"/></svg>`,
  parcel:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M6 13 20 6l14 7v15l-14 7-14-7Z"/><path d="M6 13l14 7 14-7M20 20v15"/></svg>`,
+ form:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5h14l6 6v24H10Z"/><path d="M24 5v6h6M15 19h10M15 25h10M15 31h6"/></svg>`,
  candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`
 };
 
