@@ -485,6 +485,83 @@ const DAYS = {
     ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
     ["SEC cybersecurity disclosure rules","https://www.sec.gov/corpfin/secg-cybersecurity"],
     ["Privacy Commissioner of Canada","https://www.priv.gc.ca/en/privacy-topics/privacy-breaches/respond-to-a-privacy-breach-at-your-business/gd_pb_201810/"]]
+},
+11:{
+  icon:"chain",
+  title:"An attacker chains bugs at PostHog to take 329 AI keys",
+  dek:"An attacker got in through the server that lets AI agents use PostHog, then searched AI traces for keys to run models on other people’s accounts.",
+  facts:[
+    "{who|PostHog}, whose [[open-source platform|4]] bundles analytics and other tools for building software products, [[disclosed|1]] on {when|11 December} that {what|an attacker chained several bugs in its systems between 6 and 8 December, took 329 AI provider keys and viewed the names and email addresses of 321 customers}^c. {why|PostHog says the attacker was looking for secrets and mostly seems to have wanted AI inference keys, which let someone run models on the owner’s account without paying the bill}^c.",
+    "{where|The way in was PostHog’s ((MCP server|mcp)), the [[endpoint that lets people’s AI agents use PostHog|3]]}^c. {how|A bug in it let the attacker send requests to PostHog’s internal services^c. From there they reached a deprecated internal endpoint with a ((SQL injection|sqli)) bug and ran 32 queries against the US database, raised their own access through a bug in validation logic, and searched 14 days of query logs and internal AI traces on a data warehouse server for secrets}^c. PostHog says the attacker read its public source code to find the flaws while probing its service^c.",
+    "The keys had been sent to PostHog in plain text, pasted by customers into the setup wizard, SQL queries or [[AI chats|2]], carried by customers’ own users inside the ((LLM traces|trace)) their products pass to PostHog, or copied by PostHog’s own AI features^c. PostHog worked with each provider to revoke the exposed keys, told affected users before going public and says it has no evidence that analytics events or session recordings were downloaded^c. It was alerted by an AI-driven log investigation tool^c. Its account does not say whether the attacker used AI, or whether any key was used before it was revoked^i."],
+  chips:["Keys taken, by provider",["Google 250","OpenAI 26","Anthropic 25","Groq 13","OpenRouter 12","xAI 3"]],
+  def:{tone:"unclear",label:"Borderline",stands:"Harm is confirmed, since keys were taken and customer details viewed. AI systems were the prize and the hiding place rather than the cause. The keys sat in AI traces, chats and queries, and the first step went through a server built for AI agents, so AI use led to the harm only indirectly. The [[OECD definition|5]] counts indirect harm, but a bug in software around AI is a weak link.",change:"It would count more clearly as an ((AI incident|incident)) if PostHog finds that the attacker used AI to find and chain the bugs. If no AI was involved in the break-in, it reads as a breach of AI infrastructure rather than harm caused by AI."},
+  type:{area:"misuse",why:"PostHog believes the attacker broke in on purpose to get keys for running AI models on other people’s accounts. Whether they used AI to break in is not known.",entity:"human",intent:"on",timing:"after"},
+  sev:{level:1,note:"329 keys and the contact details of 321 customers, at fewer than 0.5% of organisations using PostHog. The keys have been revoked, and PostHog does not say whether any was used first. Everyone was signed out and some features were briefly disabled, but no lasting outage and no sensitive personal data are reported, so nothing points toward ((serious|serious))."},
+  told:[["Affected customers","y","By email, before the public post"],["Owners of exposed keys","y","760 people emailed"],["Admins with saved AI keys","y","2,365 emailed"],["AI providers","y","Keys revoked with each"],["The public","y","Blog post and advisory, 11 Dec"],["Data protection regulators","u","Not mentioned"],["Police","u","Not mentioned"]],
+  left:"Who the attacker is, whether they used AI, whether any stolen key was used before it was revoked, where the affected customers are, and whether any regulator or the police were told.",
+  req:"Possibly in the EU, otherwise probably not",
+  duties:[
+    ["EU data protection, GDPR","cond","Depends on who and what risk","Names and emails are personal data. A company in charge of the data must tell its regulator without undue delay and, [[where feasible, within 72 hours|6]], unless the breach is unlikely to put anyone at risk. A company holding data for its customers must tell them without undue delay. PostHog has emailed those affected but does not mention a regulator.","Most likely to apply if any of the 321 customers are in the EU. Phishing aimed at them would make a report hard to avoid, while a finding that none are in the EU would probably end the question."],
+    ["US state breach laws","no","Probably not required","These laws usually cover an email address only with a [[password or security answer that opens an account|7]], or a name with an ID number, a financial account number with its code, or health data. Names and emails alone fall outside that. API keys are credentials, but they are not tied to a username in the way these laws describe.","A finding that passwords were taken, or a regulator treating API keys as account passwords. PostHog treats some US login sessions from 7 December as possibly exposed, without evidence, and signed everyone out."],
+    ["AI rules, EU AI Act and SB 53","na","Does not apply","The EU AI Act makes providers of [[high-risk AI systems report serious incidents|9]], and SB 53 makes frontier developers report [[four narrow cases|8]], such as stolen model weights that cause injury. PostHog’s tools are not a high-risk system, stolen API keys give use of a model rather than its weights, and no one was hurt.","Nothing on these facts."]],
+  visual:{type:"speed",title:"From first request to public account, times in UTC",items:[["6 Dec, 19.35","First successful request, through a bug in the MCP server"],["7 Dec, 15.20","Reads internal metrics and logs through the MCP server"],["7 Dec, 17.30","Reaches the deprecated endpoint with the SQL injection bug, and by the next day has raised its own access"],["8 Dec, 05.56","Last successful signed-in request, a check that its credentials still work"],["8 Dec, 13.16 to 14.29","PostHog limits the raised access, closes the endpoint and cuts the MCP server and warehouse off"],["8 Dec, 15.28","Everyone signed out of PostHog in the US and the EU"],["11 Dec","Public account, after affected users were told"]]},
+  points:[
+    ["AI access is the loot.","PostHog believes the attacker mostly wanted keys to run AI models on someone else’s bill. The agent that [[probed Perplexity|10]] on 2 December was told to get credentials for running frontier models too, so stolen AI access looks like a prize in its own right."],
+    ["Traces keep what they are given.","An LLM trace records what was sent to a model, so a key pasted into a prompt is stored with it, and PostHog’s AI features made further copies. Its advice is now to [[never put a secret in a prompt, an event or a trace|1]]."],
+    ["A door for agents, an alarm run by AI.","The attack started at the server that lets AI agents use PostHog, and an AI-driven log tool spotted it. PostHog says it will now run that tool continuously and has paused all feature work to harden its systems."]],
+  pick:"Chosen as the most detailed first-hand account of harm involving AI first published on 11 December. Maryland’s emergency declaration that day belongs to the unemployment attacks covered on 10 December, and Certum named AI in an attack on its trust services without saying what it did.",
+  ledger:[
+    ["Account published on 11 December",1,"match",""],
+    ["Advisory PSA-2026-00003 dated 11 December and rated Critical",2,"match",""],
+    ["PostHog’s open-source platform bundles analytics and other tools for building software products",4,"corrected","An earlier draft said it makes open-source analytics tools. Hogpedia describes a platform in which analytics is one of many tools."],
+    ["Several bugs chained between 6 and 8 December",1,"match",""],
+    ["329 AI provider keys taken, Google 250, OpenAI 26, Anthropic 25, Groq 13, OpenRouter 12, xAI 3",1,"match",""],
+    ["Names and email addresses of 321 customers viewed",1,"match",""],
+    ["Fewer than 0.5% of organisations affected",1,"match",""],
+    ["The attacker mostly seems to have wanted AI inference keys, to run models without paying",1,"corrected","An earlier draft stated the motive as fact, here and in the type and first takeaway. PostHog says the attacker seems to have wanted them."],
+    ["The MCP server lets people’s AI agents use PostHog",3,"match",""],
+    ["A bug in the MCP server let requests reach internal services",1,"match",""],
+    ["A deprecated internal endpoint with a SQL injection bug, 32 queries against the US database",1,"corrected","An earlier draft called the endpoint old. PostHog says deprecated."],
+    ["Access raised through a bug in validation logic, between 7 and 8 December",1,"match",""],
+    ["14 days of query logs and internal AI traces searched on a data warehouse server",1,"match",""],
+    ["The attacker read the public source code while probing",1,"match",""],
+    ["Keys sent in plain text through the setup wizard, SQL queries, AI chats, customers’ users’ traces and PostHog’s AI features",2,"corrected","An earlier draft left out AI chats, which the advisory names. The other routes are in the account."],
+    ["Keys revoked with each provider",1,"match",""],
+    ["Affected users told before public disclosure",1,"corrected","An earlier draft dated the emails before 11 December. PostHog gives no date, only that it told them before disclosing publicly."],
+    ["760 people whose projects sent exposed keys, and 2,365 owners and admins with saved AI keys, were emailed",1,"corrected","An earlier draft said about 760 and left out the 2,365."],
+    ["No evidence analytics events or session recordings were downloaded",1,"match",""],
+    ["Alerted by an AI-driven log investigation tool, now to run continuously",1,"match",""],
+    ["All feature work paused to harden systems",1,"match",""],
+    ["Some features briefly disabled and everyone signed out",1,"corrected","An earlier draft said no outage. Severity now says no lasting outage."],
+    ["Timeline times from 6 Dec 19.35 to 8 Dec 15.28, in UTC",1,"match","Two steps on 7 December are ranges in the account, shown by their start times."],
+    ["Some US login sessions from 7 December treated as possibly exposed, without evidence",1,"match",""],
+    ["No misuse of the keys reported",0,"dropped","PostHog does not say either way. An earlier draft read as reassurance."],
+    ["The account does not say whether the attacker used AI or whether any key was used",0,"analysis","Drawn from reading the account and the advisory. Absence is hard to prove."],
+    ["No regulator or police notice mentioned",0,"analysis","Neither the account nor the advisory mentions one."],
+    ["AI use led to the harm only indirectly",0,"analysis","Our reading of the OECD test against PostHog’s account."],
+    ["OECD counts harm the use of AI leads to directly or indirectly",5,"match",""],
+    ["GDPR asks for notice without undue delay and where feasible within 72 hours, unless the breach is unlikely to result in a risk",6,"corrected","An earlier draft gave 72 hours flatly and called the exception low risk."],
+    ["A processor must tell the controller without undue delay",6,"match",""],
+    ["GDPR is most likely to apply if EU customers are among the 321",0,"analysis","Whether GDPR reaches PostHog turns on its territorial scope, which we did not check."],
+    ["California covers an email address with a password or security answer, and a name with listed numbers or data",7,"match","The law lists more kinds of data than the summary names."],
+    ["API keys are not tied to a username the way breach laws describe",0,"analysis","Our reading. A regulator could see it differently."],
+    ["The EU AI Act makes providers of high-risk AI systems report serious incidents",9,"match",""],
+    ["PostHog’s tools are not a high-risk AI system",0,"analysis","Our reading, not checked against the Act’s full list of high-risk uses."],
+    ["SB 53 covers four narrow cases, including stolen weights that cause injury",8,"match",""],
+    ["The agent that probed Perplexity was told to get credentials for running frontier models",10,"match",""],
+    ["Stolen AI access looks like a prize in its own right",0,"analysis","Inferred from two attacks with a similar stated aim."]],
+  sources:[
+    ["PostHog account","https://posthog.com/blog/posthog-attack-dec-2026"],
+    ["PostHog security advisories","https://posthog.com/handbook/company/security-advisories"],
+    ["PostHog MCP documentation","https://posthog.com/docs/model-context-protocol"],
+    ["PostHog Hogpedia entry","https://posthog.com/hogpedia/posthog"],
+    ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
+    ["GDPR Article 33","https://gdpr-info.eu/art-33/"],
+    ["California breach law, 1798.82","https://law.justia.com/codes/california/2022/code-civ/division-3/part-4/title-1-81/section-1798-82/"],
+    ["SB 53 critical safety incidents","https://casrai.org/guides/sb-53-critical-safety-incident-reporting"],
+    ["EU AI Act, Article 73","https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-73"],
+    ["Perplexity account, 2 December","https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker"]]
 }
 };
 
@@ -499,7 +576,10 @@ const GLOSS={
   mistake:["Mistake","An AI system causing harm by accident, with no one intending it."],
   structural:["Structural","Harm from many systems or people interacting, with no single one at fault."],
   material:["Material","Important enough that a reasonable investor would want to know about it."],
-  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."]
+  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."],
+  mcp:["MCP server","A connector built on the Model Context Protocol that lets AI assistants and agents read and act on a service’s data."],
+  sqli:["SQL injection","A flaw that lets an attacker slip their own commands into a database query that a system runs."],
+  trace:["LLM trace","A saved record of a call to an AI model, usually with the prompt and the reply in full, kept for debugging and cost tracking."]
 };
 
 /* candidates the screen rejected, shown in the method view */
@@ -509,7 +589,11 @@ const REJECTED=[
   ["AWS honeypot report, 3 Dec","Wrong kind of event","It recorded attacks on a decoy, not harm to anyone."],
   ["EU finds Meta in breach over scam ads, 3 Dec","Less representative","A regulatory finding in which AI is not central."],
   ["SOCRadar card theft by AI agents","Wrong day","Published on 30 November and covered on 2 December. Used instead as context for 2 December."],
-  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."]
+  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."],
+  ["Maryland declares an emergency over AI-driven attacks, 11 Dec","Less representative","A new step in the attacks on unemployment systems covered on 10 December, not a new incident."],
+  ["Certum confirms an AI-assisted attack on its trust services, 11 Dec","Less representative","The company says AI was used but not how, and coverage stayed mostly in Polish outlets."],
+  ["Anthropic raises its misalignment risk rating","Wrong kind of event","A risk assessment published on 10 December, not harm to anyone."],
+  ["Bunnings data breach","Wrong day","Disclosed on 10 December, and Bunnings does not link it to AI."]
 ];
 
 /* ---------- validator: runs in the page on every load, and before each publish ---------- */
