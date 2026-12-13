@@ -485,6 +485,68 @@ const DAYS = {
     ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
     ["SEC cybersecurity disclosure rules","https://www.sec.gov/corpfin/secg-cybersecurity"],
     ["Privacy Commissioner of Canada","https://www.priv.gc.ca/en/privacy-topics/privacy-breaches/respond-to-a-privacy-breach-at-your-business/gd_pb_201810/"]]
+},
+12:{
+  icon:"coin",
+  title:"India’s CBI arrests three over a ₹26 crore fintech raid blamed on AI",
+  dek:"A fintech company told India’s federal police that attackers used AI to break into its systems. The three people arrested so far are accused of moving the money, not of the break-in.",
+  facts:[
+    "{who|India’s Central Bureau of Investigation (CBI)} said on {when|12 December} that {what|it had arrested three people over an AI-enabled cyberattack on a fintech company that lost ((₹26 crore|crore))}^p. The company had [[complained|1]] that attackers used AI to break into its systems^p. The CBI has not named the company or said [[how AI was used|2]]^p.",
+    "{where|Investigators searched sites in nine states and territories, from Delhi to Manipur, on 11 December, and arrested one person each in Tamil Nadu, West Bengal and Odisha}^p. {how|The CBI says it followed the money to handlers of ((mule accounts|mule)), suspected shell companies and bank officials it suspects of colluding, and that the three held were a mule account aggregator, a handler and an end beneficiary}^p. A cryptocurrency wallet linked to the case was frozen^p. {why|The aim appears to have been theft}^i, and the CBI says it is working with partners abroad to find the foreign perpetrators^p."],
+  chips:["Not disclosed so far",["The company","When it was hit","What the AI did","How much is recovered"]],
+  def:{tone:"unclear",label:"Not yet established",stands:"Harm is reported, since the company complained of losing ₹26 crore and the CBI has traced where the money went. AI’s part rests on the company’s complaint, which the CBI repeats as a suspicion, and no one has said what the AI did. The [[OECD definition|7]] counts harm to property only when the use of AI led to it, directly or indirectly.",change:"It would count clearly as an ((AI incident|incident)) if the investigation shows that AI found or exploited the way in. A finding that the attackers got in through a plain configuration error, with no AI involved, would make it an ordinary theft."},
+  type:{area:"misuse",why:"People allegedly used AI on purpose to break in and take money. No one has said whether a person or an AI agent ran the attack.",entity:"human",intent:"on",timing:"after"},
+  sev:{level:1,note:"A loss of ₹26 crore at one company. A crypto wallet has been frozen, but its balance is not given. No harm to customers, data theft or service outage is reported, so nothing points toward ((serious|serious))."},
+  told:[["Police","y","The company complained to the CBI"],["The public","y","CBI statement, 12 Dec"],["The company’s customers","u","Not stated"],["Payment regulator, RBI","u","Not stated"],["Cyber agency, CERT-In","u","Not stated"],["Investors","u","Company not named"]],
+  left:"Which company was hit and when, how the attackers got in, what the AI did, who the arrested people are, and how much of the money has been recovered.",
+  req:"Likely yes, to CERT-In within six hours",
+  duties:[
+    ["India’s cyber agency, CERT-In","yes","Required","Companies in India must report incidents such as unauthorised access to their systems to CERT-In [[within six hours of noticing them|8]]. A break-in that moved ₹26 crore falls within that list.","Nothing likely. Whether the company reported in time is not known."],
+    ["Payment regulator, RBI","cond","Required if a payment operator","Non-bank payment operators, including payment aggregators, must report cyberattacks to the RBI [[within six hours of detection|9]] under rules issued on 5 November 2026, and report them to CERT-In as well.","Applies if the company is an authorised payment operator. The CBI calls it a fintech without saying what licence it holds."],
+    ["India’s data protection law, DPDP","no","Not yet in force","The duty to tell the Data Protection Board and affected people of a personal data breach, with a detailed report [[within 72 hours|10]], only starts in [[May 2027|11]].","Nothing before May 2027. No personal data is reported taken in any case."],
+    ["AI rules, EU AI Act and SB 53","na","Does not apply","Both cover AI developers and their own models. Here someone allegedly used AI to attack a company in India.","Nothing on these facts."]],
+  visual:{type:"speed",title:"How the money moved, as the CBI describes it",items:[["The break-in","The company says attackers used AI to get into its systems"],["₹26 crore lost","The company complains and the CBI registers a case"],["Mule accounts","Money passes through other people’s bank accounts, gathered by an aggregator and run by a handler"],["Shell companies","Suspected shell companies and bank officials allegedly helped move the money"],["End beneficiary","One of the three arrested is accused of receiving proceeds"],["Crypto wallet","Frozen by the CBI"],["Abroad","The attackers, still being sought with partners outside India"]]},
+  points:[
+    ["The arrests reach the money, not the hackers.","The three people held are accused of gathering mule accounts, running them or receiving the money. The CBI says the attackers are abroad, so these arrests say little about what the AI did."],
+    ["A word without a mechanism.","“AI-enabled” comes from the company’s complaint. As with DoorDash on 3 December, no one has said whether AI found the way in, ran the break-in or only helped. In November CERT-In warned that a group it calls Crafty Falcon was [[using AI attack tools against Indian fintechs and lenders|6]]."],
+    ["A possible match.","Razorpay’s updated IPO papers, reported on 3 December, say it [[lost about ₹26 crore in November|5]] when an exposed test environment let payouts run without authorisation. Inc42’s account of them mentions no AI. The CBI has not named its fintech, so whether the two cases are the same is not known."]],
+  pick:"Chosen as the only new harm with a stated AI link first reported on Saturday 12 December, a thin day. Infrawatch’s account of 81 US government servers broken into with ARTEX was published on 11 December, the Social Security Administration cutting some links to state jobless systems is a new step in the attacks covered on 10 December, and France’s Treasury has not tied its break-in to AI.",
+  ledger:[
+    ["The CBI announced the arrests on Saturday 12 December",4,"secondary","From the CBI’s statement as reported by Kalinga TV and IANS. The CBI’s own release could not be read."],
+    ["First reported on 12 December, in the early afternoon Zurich time",1,"corrected","An earlier draft credited IANS with the first report. The earliest copies found went up between about 12.45 and 13.00 UTC, from IANS and others. No earlier report of the case was found."],
+    ["The company complained of a ₹26 crore loss and said AI was used to break in",1,"secondary","IANS says the company claimed use of AI for breaking into its system. Some outlets say more than ₹26 crore."],
+    ["The CBI registered a case and calls the attack a suspected AI-enabled one",3,"secondary","National Herald, reporting the CBI’s statement."],
+    ["The CBI did not name the company or say how AI was used",2,"secondary","Inc42, reporting the CBI’s statement."],
+    ["Searches on 11 December in Delhi, Rajasthan, West Bengal, Bihar, Maharashtra, Tamil Nadu, Andhra Pradesh, Telangana and Manipur",1,"corrected","An earlier draft said nine states. Delhi is a union territory, and Kalinga TV says states and union territories. IANS gives Saturday in its opening line but Friday 11 December in the body."],
+    ["One arrest each in Tamil Nadu, West Bengal and Odisha",1,"secondary","IANS, reporting the CBI’s statement."],
+    ["The three were a mule account aggregator, a handler and an end beneficiary",1,"secondary","IANS does not say which role each person had."],
+    ["Money followed to mule account handlers, suspected shell companies and bank officials",1,"secondary","IANS quotes the CBI calling the officials conniving."],
+    ["Documents and devices seized and a cryptocurrency wallet frozen",1,"secondary","The wallet’s balance is not given."],
+    ["The CBI is working with partners abroad to find the foreign perpetrators",1,"secondary","IANS, reporting the CBI’s statement."],
+    ["Names of the three arrested",0,"dropped","Reported by the Times of India as cited elsewhere, but not checked against its article, and the CBI did not name them."],
+    ["The aim appears to have been theft",0,"analysis","Inferred from the loss and the money trail."],
+    ["Razorpay lost about ₹26 crore in November through an exposed test environment",5,"corrected","An earlier draft dated the IPO papers 2 December, which Inc42 does not say. Inc42 reports from the papers, which we could not read in full."],
+    ["Inc42’s account of the disclosure mentions no AI",5,"corrected","An earlier draft said the disclosure itself does not mention AI, which only the full papers could show. Razorpay also said its merchants and customers lost nothing."],
+    ["The CBI case and Razorpay’s loss may be the same",0,"analysis","Same amount, country and kind of company. Neither the CBI nor Razorpay has linked them."],
+    ["CERT-In warned in November of a group using AI attack tools against Indian fintechs and lenders",6,"secondary","Deccan Chronicle, reporting CERT-In’s advisory, which names ARTEX, PentAGI, Cairn and CyberStrikeAI."],
+    ["OECD counts harm to property that the use of AI leads to directly or indirectly",7,"match",""],
+    ["CERT-In requires reports within six hours of noticing an incident, including unauthorised access",8,"match",""],
+    ["RBI rules of 5 November 2026 require non-bank payment operators to report cyberattacks within six hours of detection",9,"match",""],
+    ["The DPDP breach rule asks for a detailed report to the Board within 72 hours",10,"match",""],
+    ["The breach rule is among those that start in May 2027",11,"corrected","An earlier draft gave 13 May 2027 from Khaitan & Co, which dates the main obligations to that day without naming the breach rule. Taxmann places the breach rule, Rule 7, in that group."],    ["No personal data is reported taken",0,"analysis","No report mentions data. Absence is hard to prove."],
+    ["No report says whether CERT-In or the RBI was told",0,"analysis","None of the reports mentions either. Absence is hard to prove."]],
+  sources:[
+    ["IANS report, via Ommcom News","https://ommcomnews.com/india-news/cbi-conducts-searches-across-9-states-3-held-for-ai-enabled-cyberattack-on-a-fintech-firm/"],
+    ["Inc42 on the arrests","https://inc42.com/buzz/cbi-nabs-three-over-%E2%82%B926-cr-hack-at-a-fintech-platform/"],
+    ["National Herald","https://www.nationalheraldindia.com/national/cbi-arrests-three-in-rs-26-crore-fintech-cyberattack-case"],
+    ["Kalinga TV","https://kalingatv.com/odisha/cbi-cracks-down-on-rs-26-crore-ai-enabled-cyber-fraud-racket-three-arrested-including-one-from-odisha/"],
+    ["Inc42 on Razorpay’s IPO papers","https://inc42.com/buzz/razorpay-hit-by-cybersecurity-incidents-involving-%E2%82%B976-9-cr-ahead-of-ipo/"],
+    ["Deccan Chronicle on CERT-In’s warning","https://www.deccanchronicle.com/amp/technology/cert-in-flags-chinese-linked-ai-tools-in-hacking-campaign-against-financial-firms-2001937"],
+    ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
+    ["CERT-In six-hour rule, Hunton","https://www.hunton.com/privacy-and-cybersecurity-law-blog/2022/05/02/india-to-require-cybersecurity-incident-reporting-within-six-hours/"],
+    ["RBI payment operator rules, Vinod Kothari","https://vinodkothari.com/2026/11/rbis-consolidated-master-directions-on-cyber-resilience-and-digital-payment-security-controls-for-non-bank-payment-system-operators/"],
+    ["DPDP Rules, Khaitan & Co","https://www.khaitanco.com/sites/default/files/2025-11/ERGO%20-%20Digital%20Personal%20%20Data%20Protection%20Rules%20-%2015%20November%202025.pdf"],
+    ["DPDP timeline, Taxmann","https://www.taxmann.com/post/blog/analysis-indias-dpdp-act-and-rules/"]]
 }
 };
 
@@ -499,7 +561,9 @@ const GLOSS={
   mistake:["Mistake","An AI system causing harm by accident, with no one intending it."],
   structural:["Structural","Harm from many systems or people interacting, with no single one at fault."],
   material:["Material","Important enough that a reasonable investor would want to know about it."],
-  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."]
+  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."],
+  crore:["Crore","Ten million in the Indian numbering system, so ₹26 crore is ₹260 million."],
+  mule:["Mule account","A bank account lent or sold to criminals, often for a commission, so that stolen money can pass through it under someone else’s name."]
 };
 
 /* candidates the screen rejected, shown in the method view */
@@ -509,7 +573,11 @@ const REJECTED=[
   ["AWS honeypot report, 3 Dec","Wrong kind of event","It recorded attacks on a decoy, not harm to anyone."],
   ["EU finds Meta in breach over scam ads, 3 Dec","Less representative","A regulatory finding in which AI is not central."],
   ["SOCRadar card theft by AI agents","Wrong day","Published on 30 November and covered on 2 December. Used instead as context for 2 December."],
-  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."]
+  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."],
+  ["Infrawatch on ARTEX and 81 US government servers","Wrong day","Infrawatch published its report on 11 December, and CNN’s story is dated the same day."],
+  ["Social Security cuts links to state jobless systems, 12 Dec","Less representative","A new step in the attacks on unemployment systems covered on 10 December, not a new incident."],
+  ["France’s Treasury discloses a break-in through a Microsoft flaw, 12 Dec","Less representative","The ministry has not tied the break-in to AI."],
+  ["Quinnipiac ex-student charged over an AI-made gunman photo","Wrong day","Police announced the charge on 11 December, over a lockdown on 19 November."]
 ];
 
 /* ---------- validator: runs in the page on every load, and before each publish ---------- */
@@ -676,7 +744,8 @@ const IC={
  chain:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="4" y="14" width="18" height="12" rx="6"/><rect x="18" y="14" width="18" height="12" rx="6"/></svg>`,
  shield:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M20 5 33 10v9c0 8-6 13-13 16C13 32 7 27 7 19v-9Z"/><path d="m14 20 4 4 8-9"/></svg>`,
  parcel:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M6 13 20 6l14 7v15l-14 7-14-7Z"/><path d="M6 13l14 7 14-7M20 20v15"/></svg>`,
- candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`
+ candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`,
+ coin:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="15"/><path d="M14 12h12M14 17h12M17 12c5 0 7 2 7 5s-2 5-7 5h-2l9 7"/></svg>`
 };
 
 /* ---------- render the calendar ---------- */
