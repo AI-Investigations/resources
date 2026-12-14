@@ -485,6 +485,73 @@ const DAYS = {
     ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
     ["SEC cybersecurity disclosure rules","https://www.sec.gov/corpfin/secg-cybersecurity"],
     ["Privacy Commissioner of Canada","https://www.priv.gc.ca/en/privacy-topics/privacy-breaches/respond-to-a-privacy-breach-at-your-business/gd_pb_201810/"]]
+},
+13:{
+  icon:"mask",
+  title:"Faked police officers advertise a scam casino on Instagram",
+  dek:"A sponsored video showed Polish police officers urging people to gamble at an illegal online casino. Several outlets believe the footage was altered with AI, and the police warned the public the same day.",
+  facts:[
+    "{who|Rafał Brzoska}, who founded the parcel company InPost, [[posted|2]] on {when|13 December} {what|a sponsored video in which uniformed Polish police officers appear to urge people to play at an online casino called Polska Loteria}^p. {where|The ad ran on [[Instagram|6]] and was aimed at people in Poland}^p. He called the casino illegal and a scam, and blamed Meta for letting a firm he names as AIO, formerly of St Petersburg and now of Tbilisi, [[spread it|8]]^p.",
+    "{how|Several outlets say the scammers probably took real police footage and altered it with AI}^p. No one has confirmed this, and the police warning does not mention AI^i. Later that day the national police headquarters [[warned|1]] of a manipulated recording that uses officers’ likenesses, adding that modern tools can fake real people’s faces and voices^p. {why|The police call it an attempt to exploit public trust in the police to make a likely fraud look credible}^p."],
+  chips:["Not known so far",["Who made the video","Whether AI was used","How many people saw it","Whether anyone lost money","Whether Meta took it down"]],
+  def:{tone:"unclear",label:"Likely, not yet established",stands:"Harm is likely, since a fake ad impersonating the police was shown to Instagram users to draw them to an illegal casino, though no losses are reported yet. AI’s part rests on outlets’ assessments, while the police speak only of a manipulated recording. The [[OECD definition|7]] needs the use of AI to have led to the harm, directly or indirectly.",change:"It counts as an ((AI incident|incident)) if the officers’ faces or voices turn out to be AI-made, as most outlets believe. If the clip was cut together from real footage with ordinary editing, it is a scam ad without an AI part."},
+  type:{area:"misuse",why:"Someone deliberately faked police officers to promote a scam, most likely with AI tools.",entity:"human",intent:"on",timing:"after"},
+  sev:{level:1,note:"Deceptive ads of unknown reach, with no losses reported so far. Faking the police damages trust in a public institution, but nothing points to the scale or permanence that would make it ((serious|serious))."},
+  told:[["The public","y","Police warning, 13 Dec"],["Meta","y","Tagged in Brzoska’s post, 13 Dec"],["Prosecutors","y","Tagged by Brzoska, no reply reported"],["Interior ministry","y","Tagged by Brzoska, no reply reported"],["Officers shown","u","Not stated"],["People who clicked","u","No contact reported"]],
+  left:"Who made the video and with what tools, how long the ad ran and how many people saw it, whether anyone lost money, and whether Meta has removed it.",
+  req:"No report due, but Meta must act on notices",
+  duties:[
+    ["Platform duties, EU Digital Services Act","yes","Required once notified","Meta must handle notices of illegal content [[in a timely and diligent way|9]], and as a very large platform it must keep each ad in a [[public repository|10]] until a year after it last ran. On 3 December the Commission [[preliminarily found|5]] that Meta does not protect users from scam ads well enough.","Nothing on these facts. Whether anyone filed a formal notice, and how fast Meta acted, is not known."],
+    ["EU AI Act, deepfake labels","cond","Applies if AI made it","Since [[2 August 2026|11]], anyone who uses AI to make a ((deepfake|deepfake)) must disclose that the content is artificial, and the law reaches users abroad when the output is [[used in the EU|12]]. No report mentions a label on the ad.","Applies only if the officers were AI-made. Enforcing it against an advertiser outside the EU is a separate problem."],
+    ["AI incident reports, EU AI Act and SB 53","na","Does not apply","These cover the makers of high-risk systems and of frontier models. A scammer using an editing or face tool is neither.","A finding that a frontier model made the video and that its maker judged the misuse a serious incident."],
+    ["Breach reporting, GDPR and NIS2","na","Does not apply","No organisation’s systems or stored data were breached. Misusing the officers’ images is a matter for criminal law and for the platform.","A finding that the footage was taken from a police system rather than from public videos."]],
+  visual:{type:"speed",title:"Eighteen months of the same trick",items:[["June 2025","Police warn of deepfaked officers promoting online casinos"],["23 Oct 2026","Brzoska’s team tells a Sejm group that scam ads on Meta link to a firm called AIO"],["3 Dec","The Commission preliminarily finds that Meta breaches the DSA over scam ads"],["13 Dec, 08.44","Brzoska posts the police casino ad on X"],["13 Dec, later","National police headquarters warns of the manipulated recording"],["Still open","Who made it, whether AI was used and whether the ad is down"]]},
+  points:[
+    ["A uniform is the hook.","Polish police have warned since at least [[June 2025|3]] that deepfakes of officers are used to sell casinos and investments. Real officers never promote either, which is a rule a viewer can apply without spotting any flaw in the video."],
+    ["The fight has moved to the suppliers.","In October Brzoska’s team [[told a Sejm group|4]] that scam ads on Meta lead back to AIO, a firm that offers ((cloaking|cloaking)), and Brzoska said they had stopped chasing single ads to go after the infrastructure behind them. Taking down one clip does little while the same supplier keeps buying space."],
+    ["Ten days after Brussels spoke.","The ad surfaced ten days after the Commission [[preliminarily found|5]] that Meta’s defences against scam ads, including AI fakes of public figures, fall short. Meta disputes that finding, and this case is the kind it describes."]],
+  pick:"Chosen as the clearest new case of likely AI misuse first reported on Sunday 13 December, a thin day. The Tesla robotaxi crash in Miami was caused by another driver, Ukraine’s warning about an AI-made photo concerned a single propaganda image, Mexico’s warning on AI impersonation named no case, and the GPT-6.3 Astra and Claude synagogue stories were first reported earlier.",
+  ledger:[
+    ["Brzoska’s post went up at 08.44 Polish time on 13 December",2,"analysis","Worked out from the post’s ID, since our tools cannot open X. wPolityce quotes its text."],
+    ["Press reports followed the same morning",8,"corrected","An earlier draft named wPolityce, at 10.30 UTC, as the first report. Telepolis shows 10.53 with no date or time zone and may have been earlier. No report of this ad before 13 December was found."],
+    ["The video shows uniformed officers urging people to play at an online casino",8,"secondary","Described by wPolityce and WP. We could not view the clip."],
+    ["The casino is called Polska Loteria and the ad ran on Instagram",6,"secondary","Telepolis, repeated by Super Biznes and ESKA."],
+    ["Brzoska calls the casino illegal and a scam and blames Meta for letting AIO spread the ad",8,"secondary","Quoted from his post by wPolityce. In October Rzeczpospolita reported that AIO Software is registered in the UAE with ties to Russia, not that it is based in Tbilisi."],
+    ["He tagged the interior ministry and the national prosecutor’s office",8,"secondary","From the post as quoted by wPolityce."],
+    ["Outlets say the footage was probably altered with AI",6,"secondary","Telepolis, Super Biznes, ESKA and Świat Gwiazd say probably. wPolityce states it as fact."],
+    ["No one has confirmed AI made the video",0,"analysis","The police warning does not mention AI, and neither Meta nor the makers have commented. Absence is hard to prove."],
+    ["National police headquarters warned of a manipulated recording on 13 December",1,"secondary","WP quotes the warning. We could not find it on a police website."],
+    ["Police say modern tools can fake real people’s faces and voices",1,"secondary","From the warning as quoted by WP."],
+    ["Police call it an attempt to exploit trust in the police to make a likely fraud credible",13,"secondary","Quoted by iGaming Polska and WP."],
+    ["No investigation, takedown or reply from Meta reported",13,"analysis","iGaming Polska notes that the warning names no further steps. Absence is hard to prove."],
+    ["Brzoska founded InPost",1,"secondary","WP describes him so."],
+    ["Polish police warned in June 2025 of deepfaked officers promoting casinos",3,"match",""],
+    ["No officer promotes gambling or investments",3,"match",""],
+    ["Brzoska’s team named AIO and its cloaking services before a Sejm group on 23 October",4,"match","Rzeczpospolita names it the parliamentary team on countering online fraud and deepfakes."],
+    ["Brzoska said they stopped chasing single ads to go after the infrastructure behind them",4,"corrected","An earlier draft said the team now traces the firms behind the ads. Rzeczpospolita quotes Brzoska and Kondracki on the infrastructure that runs many campaigns."],
+    ["The Commission found on 3 December that Meta breaches the DSA over scam ads, including AI fakes of public figures",5,"match",""],
+    ["Meta disputes the Commission’s findings",1,"secondary","WP reports Meta’s position."],
+    ["AIO has Russian links",0,"dropped","Brzoska implies it and Rzeczpospolita reported ties in October, but neither is evidence about this ad."],
+    ["The ad also ran on Facebook",0,"dropped","Only Instagram is named. Some outlets speak of Meta’s platforms in general."],
+    ["OECD counts harm that the use of AI leads to directly or indirectly",7,"match",""],
+    ["DSA Article 16 requires timely, diligent handling of notices",9,"match",""],
+    ["DSA Article 39 keeps ads in a repository until a year after they last ran",10,"match",""],
+    ["The AI Act deepfake disclosure duty applies from 2 August 2026",11,"match",""],
+    ["The AI Act covers deployers abroad whose output is used in the EU",12,"match",""]],
+  sources:[
+    ["Wirtualna Polska on the police warning","https://wiadomosci.wp.pl/brzoska-zwrocil-uwage-na-problem-policja-reaguje-na-falszywe-nagrania-7361237312391200a"],
+    ["Brzoska’s post on X","https://x.com/RBrzoska/status/2132018858366013650"],
+    ["Lubuska police warning, June 2025","https://lubuska.policja.gov.pl/go/serwis-informacyjny/aktualnosci/56661,Falszywe-filmiki-z-policjantami-dziennikarzami-i-celebrytami-w-sieci-Uwaga-na-no.html"],
+    ["Rzeczpospolita on AIO","https://cyfrowa.rp.pl/it/art45387151-rosyjski-slad-w-oszustwach-na-facebooku-brzoska-ujawnia-nowe-ustalenia"],
+    ["European Commission on Meta’s scam ads","https://europa.eu/newsroom/ecpc-failover/pdf/ip-26-2670_en.pdf"],
+    ["Telepolis","https://www.telepolis.pl/wiadomosci/polska-policja-reklamuje-kasyno-czyli-jak-meta-kpi-sobie-z-polakow"],
+    ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
+    ["wPolityce","https://wpolityce.pl/media/polscy-policjanci-reklamuja-kasyno-stoi-za-tym-firma-z-rosji,389916"],
+    ["DSA Article 16","https://www.springlex.eu/en/packages/dsa/dsa-regulation/article-16/"],
+    ["DSA Article 39","https://www.springlex.eu/en/packages/dsa/dsa-regulation/article-39/"],
+    ["AI Act Article 50 guide","https://artificialintelligenceact.eu/it/transparency-rules-article-50/"],
+    ["AI Act Article 2, European Commission","https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-2"],
+    ["iGaming Polska","https://igamingpolska.pl/oszusci-wykorzystuja-policjantow-w-reklamie-kasyna-policja-ostrzega-ale-to-za-malo/"]]
 }
 };
 
@@ -499,7 +566,9 @@ const GLOSS={
   mistake:["Mistake","An AI system causing harm by accident, with no one intending it."],
   structural:["Structural","Harm from many systems or people interacting, with no single one at fault."],
   material:["Material","Important enough that a reasonable investor would want to know about it."],
-  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."]
+  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."],
+  deepfake:["Deepfake","Image, audio or video made or altered with AI so that a real person seems to say or do something they did not."],
+  cloaking:["Cloaking","Showing a platform’s reviewers a harmless page while sending ordinary users to the scam."]
 };
 
 /* candidates the screen rejected, shown in the method view */
@@ -509,7 +578,12 @@ const REJECTED=[
   ["AWS honeypot report, 3 Dec","Wrong kind of event","It recorded attacks on a decoy, not harm to anyone."],
   ["EU finds Meta in breach over scam ads, 3 Dec","Less representative","A regulatory finding in which AI is not central."],
   ["SOCRadar card theft by AI agents","Wrong day","Published on 30 November and covered on 2 December. Used instead as context for 2 December."],
-  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."]
+  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."],
+  ["Tesla Cybercab hit by a pickup in Miami, 13 Dec","Wrong kind of event","Police cited the pickup driver, so the AI system caused no harm."],
+  ["Ukraine flags an AI-made photo of Russian saboteurs, 13 Dec","Less representative","A single propaganda image with no measured reach."],
+  ["Mexico’s security ministry warns of AI impersonation fraud, 13 Dec","Less representative","A general warning that names no case, victim or loss."],
+  ["Researcher says GPT-6.3 Astra passed off synthetic data as real","Wrong day","Aaron Ring posted the claim on 12 December. The press followed on 13 December."],
+  ["Anthropic flags a synagogue threat typed into Claude","Wrong day","Texas Public Radio reported the arrest on 11 December. Other outlets picked it up on 13 December."]
 ];
 
 /* ---------- validator: runs in the page on every load, and before each publish ---------- */
@@ -676,7 +750,8 @@ const IC={
  chain:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="4" y="14" width="18" height="12" rx="6"/><rect x="18" y="14" width="18" height="12" rx="6"/></svg>`,
  shield:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M20 5 33 10v9c0 8-6 13-13 16C13 32 7 27 7 19v-9Z"/><path d="m14 20 4 4 8-9"/></svg>`,
  parcel:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M6 13 20 6l14 7v15l-14 7-14-7Z"/><path d="M6 13l14 7 14-7M20 20v15"/></svg>`,
- candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`
+ candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`,
+ mask:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9c9-4 19-4 28 0v10c0 9-6 15-14 15S6 28 6 19Z"/><path d="M12 18c2-2 5-2 7 0M21 18c2-2 5-2 7 0M15 27c3 2 7 2 10 0"/></svg>`
 };
 
 /* ---------- render the calendar ---------- */
