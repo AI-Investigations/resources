@@ -485,6 +485,79 @@ const DAYS = {
     ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
     ["SEC cybersecurity disclosure rules","https://www.sec.gov/corpfin/secg-cybersecurity"],
     ["Privacy Commissioner of Canada","https://www.priv.gc.ca/en/privacy-topics/privacy-breaches/respond-to-a-privacy-breach-at-your-business/gd_pb_201810/"]]
+},
+15:{
+  icon:"power",
+  title:"Allstate blames AI-driven attacks for weeks of outages",
+  dek:"The insurer told investors it now believes AI-driven cyberattacks were behind the shutdown that cut customers and agents off from its systems, on and off, since late November.",
+  facts:[
+    "{who|Allstate} told investors in a [[filing|1]] on {when|15 December} that {what|it now believes the suspicious activity it found from 18 November onward came from artificial intelligence-driven cyberattacks}^c. {where|The activity was in its own technology environment}^c. As part of its response it took applications offline and suspended access to some systems, which disrupted customer service, agent support and new sales^c. Its website and app had gone down on 23 November^p.",
+    "{how|The filing gives no detail of what the AI tools did, saying the full scope, nature and impact are not yet known}^c. In a [[letter to customers|2]], chief executive Tom Wilson wrote that Allstate had been attacked almost continuously by AI tools designed to break into or disable technology systems^p. {why|The filing names no attacker and gives no motive}^c. Allstate says it put backup plans in place to handle claims and roadside help, took steps so customers would not lose cover or pay late fees, and does not expect a material financial effect^c."],
+  chips:["What customers and agents lost",["Online claims","Bill payments","Policy access","New sales","Agent systems"]],
+  def:{tone:"unclear",label:"Likely, not yet established",stands:"Harm is confirmed, since customers and agents lost online service, on and off, for weeks. In a securities filing Allstate says it now believes the attacks were AI-driven, but gives no detail of what the AI did or how it knows. The [[OECD definition|9]] counts harm that the use of AI leads to indirectly, as here through the company’s own shutdown.",change:"It becomes a clear ((AI incident|incident)) once Allstate, its investigators or the police describe what the AI tools did. If they turn out to be ordinary scripts and bots, it is a cyberattack without an AI part."},
+  type:{area:"misuse",why:"People deliberately turned AI tools on Allstate’s systems. How much the tools did on their own is not known.",entity:"human",intent:"on",timing:"after"},
+  sev:{level:1,note:"Weeks of interrupted online service for customers and lost sales for agents at a large insurer, with backup plans put in place for claims and roadside help. No loss of data is reported so far. The disruption was temporary, which keeps it short of ((serious|serious))."},
+  told:[["Investors","y","SEC filing, 15 Dec"],["Customers","y","Letter from the chief executive"],["Police","y","Law enforcement notified, date not given"],["Regulators","y","Answering their inquiries"],["Agency owners","u","Told the shutdown was deliberate, not why"],["People whose data was taken","u","Not known if there are any"]],
+  left:"How the attackers got in, what the AI tools did and how Allstate concluded they were AI-driven, who is behind it, whether any personal data was taken, and why systems failed again on 10 December.",
+  req:"New York notice likely, the rest depends on data",
+  duties:[
+    ["Insurance regulator, New York DFS","yes","Likely required","Insurers selling in New York, as [[several Allstate companies do|12]], must tell the regulator [[within 72 hours|11]] of finding an attack that is reasonably likely to harm a material part of their normal operations. Taking applications offline for weeks appears to meet that test. Allstate says it is answering regulators’ inquiries but does not name them.","Nothing on these facts. Whether and when Allstate filed in New York is not public."],
+    ["Investor disclosure, SEC","no","Not triggered so far","Allstate filed under Item 8.01, which SEC staff [[say to use|10]] for incidents a company has not found ((material|material)), and it does not expect a material effect. Deciding the incident is material would require an Item 1.05 filing within four business days.","A finding that data was taken, or large costs, lawsuits or penalties, could make it material and start that clock."],
+    ["US state breach laws","unclear","Depends on what was taken","These laws usually apply when a name is taken together with a Social Security, licence or ID number, or a [[financial account number with the code to use it|13]]. The filing does not say whether any data was reached, and Allstate says it will notify affected people as appropriate.","Evidence that such data was taken would start the notice clocks, as it did when Allstate [[wrote to people|8]] in August about a separate breach."],
+    ["AI rules, EU AI Act and SB 53","na","Does not apply","Both cover AI developers and their own models. Allstate is the target of someone else’s AI use, and no one has said which models were used.","A finding that a frontier model was used and that its developer judged the misuse a reportable incident."]],
+  visual:{type:"speed",title:"Nearly four weeks from first alarm to the word AI",items:[["18 Nov","Allstate first spots suspicious activity in its systems"],["23 Nov","Website and app go down, days before Thanksgiving"],["1 Dec","Allstate says virtually all customer support is back"],["7 Dec","Reports say the chief executive called the shutdown deliberate"],["10 Dec","The website and agent systems go down again"],["15 Dec","An SEC filing blames AI-driven cyberattacks"]]},
+  points:[
+    ["Switching off was the defence.","Most of the harm came from Allstate’s own decision to take applications offline, which its chief executive called necessary and deliberate. The FBI [[urged companies|14]] on 5 December to automate that kind of isolation against AI-powered attacks. Allstate shows what it costs customers and agents when the isolation lasts for weeks."],
+    ["Four weeks without a cause.","Allstate spotted the activity on 18 November and named a cause on 15 December. In between it called the shutdown deliberate without saying why, while US officials [[put a wave of other outages|7]] down to maintenance and technical changes rather than attacks. Agents and customers were left to guess."],
+    ["The second incident this year.","In August Allstate [[wrote to people|8]] whose names and Social Security numbers were taken in June, in a separate breach. That kind of data made letters mandatory. This time the filing does not say whether any data was reached, so it is not yet clear who, if anyone, will be told."]],
+  pick:"Chosen as the day’s clearest company-confirmed case, an SEC filing on 15 December that names AI-driven attacks as the cause of weeks of harm to customers and agents. Reuters’ data on AI-assisted hacks at NASA and about 80 other US government bodies was published on 14 December, as was Microsoft’s account of an agentic supply chain attack through Deutz’s update server. The Vite flaw used to steal AI coding tools’ logins targets AI rather than using it, and Apple’s delay of its Watch listening features follows a review first reported on 7 December.",
+  ledger:[
+    ["Allstate filed an 8-K under Item 8.01 on 15 December",1,"match",""],
+    ["Suspicious activity found from 18 November onward",1,"match",""],
+    ["Allstate now believes these were AI-driven cyberattacks",1,"match",""],
+    ["The activity was in its own technology environment",1,"match",""],
+    ["Applications taken offline and access to some systems suspended as part of the response",1,"corrected","An earlier draft said in response to the activity. The filing says as part of its response process."],
+    ["Customer service, agent support and new business sales disrupted",1,"match",""],
+    ["Backup plans put in place to handle claims and roadside help",1,"corrected","An earlier draft said claims and roadside help ran on backup plans. The filing says only that such plans were put in place to handle them."],
+    ["Steps taken so customers would not lose cover or pay late fees",1,"match",""],
+    ["Full scope, nature and impact not yet known",1,"match",""],
+    ["No material financial effect expected",1,"match",""],
+    ["Law enforcement notified and regulators’ inquiries answered",1,"match",""],
+    ["The filing names no attacker and does not say whether data was taken",1,"match",""],
+    ["Wilson’s letter says AI tools attacked almost continuously",2,"secondary","Quoted by Reuters. We could not find the letter itself."],
+    ["Website and app went down on 23 November",3,"secondary","TechCrunch says down since Monday morning, which was 23 November."],
+    ["Customers could not reach accounts, policies, claims or bill payments online",3,"secondary","TechCrunch, 25 November."],
+    ["Allstate said on 1 December that virtually all customer support was back",4,"secondary","Claims Journal quotes the statement. TechCrunch dates it to 1 December."],
+    ["The chief executive called the shutdown necessary and intentional",5,"secondary","From an internal video that TechCrunch reported on 7 December, as PYMNTS summarises it."],
+    ["Website and agent systems went down again on 10 December",6,"secondary","TechCrunch, citing agents and Allstate’s website."],
+    ["US officials put a wave of outages down to maintenance and technical changes",7,"secondary","Clayton and Rubio as quoted by ABC. Allstate was not among the outages they discussed."],
+    ["Allstate wrote in August about names and Social Security numbers taken in June",8,"match",""],
+    ["OECD counts harm that AI use leads to directly or indirectly",9,"match",""],
+    ["SEC staff say Item 8.01 is for incidents not found material",10,"match",""],
+    ["Item 1.05 filing due within four business days of a materiality finding",10,"match",""],
+    ["New York requires notice within 72 hours of finding a qualifying incident",11,"match",""],
+    ["Several Allstate companies sell car insurance in New York",12,"match",""],
+    ["State breach laws usually need a name with an ID number or a financial account number and its code",13,"corrected","An earlier draft also named a login with its password, which this page does not mention. Its example is Hawaii’s definition."],
+    ["FBI urged automated isolation against AI-powered attacks on 5 December",14,"secondary","BleepingComputer’s account of FBI notice PSA261205. We did not open the notice itself."],
+    ["Weeks of offline applications meet New York’s operations test",0,"analysis","Our reading of the rule, not the regulator’s."],
+    ["Most of the harm came from the defensive shutdown",0,"analysis","Inferred from the filing, which says these measures caused the disruption."],
+    ["Wilson had named AI as the cause before 15 December",0,"dropped","PYMNTS says leadership spoke of AI threats in the internal video, but no report shows him naming AI as the cause before the filing."],
+    ["A ransomware group’s July claim against Allstate",0,"dropped","ExfilSquad’s claim concerns earlier events and is not linked to this incident."]],
+  sources:[
+    ["Allstate Form 8-K, SEC","https://www.sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm"],
+    ["Reuters, via WHBL","https://whbl.com/2026/12/15/allstate-investigates-ai-driven-cyberattacks-sees-no-material-financial-impact/"],
+    ["TechCrunch, 25 November","https://techcrunch.com/2026/11/25/allstate-suffers-multi-day-tech-outage-ahead-of-thanksgiving"],
+    ["Claims Journal, 3 December","https://www.claimsjournal.com/news/national/2026/12/03/341646.htm"],
+    ["PYMNTS on the chief executive’s video","https://pymnts.com/insurance/2026/allstate-ceo-says-weeklong-tech-outage-was-intentional"],
+    ["TechCrunch, 10 December","https://techcrunch.com/2026/12/10/allstates-website-is-down-again-while-agents-complain-of-continued-outages/"],
+    ["ABC on officials and the outage wave","https://www.goodmorningamerica.com/news/story/us-officials-recent-tech-outages-caused-push-fix-138373859"],
+    ["Allstate breach letter, Massachusetts","https://www.mass.gov/doc/2026-1413-allstate/download"],
+    ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
+    ["SEC staff on Items 1.05 and 8.01","https://www.sec.gov/newsroom/speeches-statements/gerding-cybersecurity-incidents-05212024"],
+    ["New York DFS incident notices","https://www.dfs.ny.gov/cybersecurity/submissions-notifications"],
+    ["New York DFS auto complaint ranking","https://www.dfs.ny.gov/system/files/documents/2026/01/2025_Auto_Ranking_Report.pdf"],
+    ["IAPP on state breach laws","https://iapp.org/news/a/iapp-updates-its-us-state-breach-notice-resource"],
+    ["BleepingComputer on the FBI warning","https://bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks"]]
 }
 };
 
@@ -509,7 +582,11 @@ const REJECTED=[
   ["AWS honeypot report, 3 Dec","Wrong kind of event","It recorded attacks on a decoy, not harm to anyone."],
   ["EU finds Meta in breach over scam ads, 3 Dec","Less representative","A regulatory finding in which AI is not central."],
   ["SOCRadar card theft by AI agents","Wrong day","Published on 30 November and covered on 2 December. Used instead as context for 2 December."],
-  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."]
+  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."],
+  ["AI-assisted hacks at NASA and about 80 US government bodies","Wrong day","Reuters published the data on 14 December. Other outlets followed on 15 December."],
+  ["Microsoft links a Deutz software supply chain attack to agentic tooling","Wrong day","Microsoft published it on 14 December."],
+  ["Vite flaw used to steal AI coding tools’ logins","Less representative","The AI tools were the target, not the means of attack."],
+  ["Apple delays Siri Recap and Live Rewind on Apple Watch, 15 Dec","Less representative","A follow-up to a privacy review first reported on 7 December."]
 ];
 
 /* ---------- validator: runs in the page on every load, and before each publish ---------- */
@@ -676,7 +753,8 @@ const IC={
  chain:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="4" y="14" width="18" height="12" rx="6"/><rect x="18" y="14" width="18" height="12" rx="6"/></svg>`,
  shield:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M20 5 33 10v9c0 8-6 13-13 16C13 32 7 27 7 19v-9Z"/><path d="m14 20 4 4 8-9"/></svg>`,
  parcel:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M6 13 20 6l14 7v15l-14 7-14-7Z"/><path d="M6 13l14 7 14-7M20 20v15"/></svg>`,
- candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`
+ candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`,
+ power:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M20 5v15"/><path d="M12.5 11.5A13 13 0 1 0 27.5 11.5"/></svg>`
 };
 
 /* ---------- render the calendar ---------- */
