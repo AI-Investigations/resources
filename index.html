@@ -485,6 +485,82 @@ const DAYS = {
     ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
     ["SEC cybersecurity disclosure rules","https://www.sec.gov/corpfin/secg-cybersecurity"],
     ["Privacy Commissioner of Canada","https://www.priv.gc.ca/en/privacy-topics/privacy-breaches/respond-to-a-privacy-breach-at-your-business/gd_pb_201810/"]]
+},
+16:{
+  icon:"toggle",
+  title:"Google settles for $1 billion over Gemini switched on for children",
+  dek:"The FTC says Google turned its Gemini chatbot on by default for millions of children under 13 without asking their parents, after its own testing found unsuitable answers. Google settled without admitting the charges.",
+  facts:[
+    "{who|Google} agreed on {when|16 December} to pay a [[record $1 billion|1]] to settle charges brought by the US Federal Trade Commission^c. {what|The FTC’s [[complaint|2]] says Google switched its Gemini chatbot on by default for children under 13 from 6 May 2025, without clear notice to parents or their consent}^c. By the end of that month about 4.7 million children in the US had it switched on, and more than 600,000 had chatted with it by early September^c. {where|Children reached it through parent-supervised family accounts, and from 1 August 2025 through school accounts, where more than a million students chatted with it, not all of them under 13}^c.",
+    "{how|The complaint says the notice to parents named Gemini once, behind a “show more” button, and an email in April 2025 never said outright that it would be on by default}^c. {why|Staff called consent a “speed bump” that would slow Google’s plans to sign up users}^c, and before launch they raised concerns about a rushed timeline while safety testing found answers that broke Google’s own policies^c. The FTC says Google gave children the version of Gemini it built for teenagers without added safeguards, and that its testing showed the chatbot could give them information on vaping and sexual encounters^c. Parents also could not turn off the AI answers in Google Search, which run on Gemini models^c. Google switched Gemini off by default for family accounts in October 2025, after the FTC demanded documents in August^c. It settled without admitting or denying the charges^c. Google says schools and families want more control over AI products for students^p."],
+  chips:["What Google agreed to",["$1 billion penalty","Parental consent first","Deleting children’s Gemini data","A Gemini on and off switch","Search without AI chat for children","A ten-year compliance program"]],
+  def:{tone:"yes",label:"Likely yes",stands:"Collecting children’s data without a parent’s consent breaches a law meant to protect their privacy, and the [[OECD test|8]] counts such a breach as harm when the use of an AI system leads to it. Here the chatbot itself took in the conversations and gave the unsuitable answers. The account is the FTC’s, and Google neither admits nor denies it.",change:"It would weaken only if the FTC’s account proved wrong, and the settlement means it will not be tested in court. Evidence that few children actually used Gemini would shrink it, but the FTC counts hundreds of thousands."},
+  type:{area:"mistake",why:"No one is said to have wanted children harmed. The FTC blames launch choices made by people, a chatbot built for teenagers switched on for children by default, and safety findings that did not stop the launch.",entity:"human",intent:"off",timing:"after"},
+  sev:{level:1,note:"A breach of children’s privacy at large scale, with about 4.7 million US children switched on and more than 600,000 chatting, by the FTC’s count. Testing showed unsuitable answers, but no lasting harm to a particular child is reported. Evidence of such harm would push it toward ((serious|serious))."},
+  told:[["The court","y","Complaint and order filed, 16 Dec"],["The public","y","FTC release, 16 Dec"],["Parents in 2025","x","Not clearly told it was on by default, the FTC says"],["School administrators","y","Emailed in 2025, about 27% opened it"],["Affected families now","u","The order requires no notice to them"]],
+  left:"How many children were shown unsuitable answers, what Google did with the conversations it kept, whether children outside the US were switched on the same way, and when the judge will sign the order.",
+  req:"No incident report, but the order adds reports to the FTC",
+  duties:[
+    ["Children’s privacy, COPPA","no","No incident report","((COPPA|coppa)) sets no duty to report an incident. It requires [[direct notice to parents and their verifiable consent|9]] before a service collects personal information from a child under 13, which the FTC says Google did not obtain.","Nothing would add a report under COPPA itself. The reporting duties in this case come from the settlement order."],
+    ["Settlement order, FTC","yes","Reports to the FTC required","Once a judge signs the [[order|3]], Google must make reasonable efforts to delete children’s data collected through Gemini within about four months, with exceptions such as a parent agreeing to keep it, and swear to the FTC that it has done so. It must report on its compliance after a year and run a compliance program for ten years.","The judge declining to sign it. The FTC says such orders bind a company only once a judge approves them."],
+    ["AI rules, EU AI Act and SB 53","na","Does not apply on these facts","The EU’s [[serious incident reports|10]] for the largest models cover breaches of EU law protecting fundamental rights, and this case concerns US children under US law. California’s SB 53 covers [[four narrow kinds of incident|11]], such as stolen model weights causing injury, and a privacy breach is not one of them.","Evidence that Gemini was switched on the same way for children in the EU could bring in the AI Act."]],
+  visual:{type:"speed",title:"Nineteen months from launch to settlement",items:[["Feb 2025","Google decides Gemini will be on by default for children, and staff call consent a “speed bump”"],["6 May 2025","Gemini switched on for children under 13 with family accounts"],["End of May","About 4.7 million US children switched on"],["1 Aug 2025","Switched on for students with school accounts"],["Aug 2025","The FTC demands documents"],["6 Oct 2025","Switched off by default for family accounts, and children chatting in a day fall from more than 7,000 to 279"],["16 Dec 2026","Complaint filed and a $1 billion settlement agreed"]]},
+  points:[
+    ["The warnings came before launch.","Staff raised concerns about a rushed timeline, and testing before launch found answers that broke Google’s own policies, according to the [[complaint|2]]. Google launched anyway on 6 May 2025, giving children the version of Gemini built for teenagers."],
+    ["Opt out is not consent.","The law asks for a parent’s [[yes before a child’s data is collected|9]]. Google instead left parents to say no, through a notice that named Gemini once behind a “show more” button. When it switched to off by default, children chatting in a day fell from more than 7,000 to 279 within days."],
+    ["Schools faced a harder choice.","Gemini reached school accounts on 1 August 2025, after an email to administrators that about 27% opened. In [[November 2026|7]] Google said students at schools that turn off its AI altogether would lose Search. Under the settlement schools can choose Search without AI Overviews, AI Mode or Lens, which [[CBS|5]] reports reverses that policy."]],
+  pick:"Chosen as the day’s clearest harm from deploying an AI system, set out in a regulator’s complaint filed on 16 December with a record penalty. The rollout itself was public in May 2025, but the counts of children, the staff warnings and the failed tests were not, as far as we could find. Forbes’ report that AI-assisted hackers reached a Justice Department alert system rests on a security firm and unnamed sources, four states’ suit against AI developers concerns future risks rather than a harm, and Anthropic’s account of a Russian recruitment front is dated 15 December.",
+  ledger:[
+    ["Google agreed on 16 December to pay $1 billion, a record for COPPA",1,"match",""],
+    ["Complaint filed on 16 December in the Northern District of California",2,"match",""],
+    ["Gemini on by default for children under 13 from 6 May 2025",2,"match",""],
+    ["About 4.7 million US children switched on by the end of May 2025",2,"match",""],
+    ["More than 600,000 children had chatted with Gemini by early September 2025",2,"match",""],
+    ["Switched on for school accounts from 1 August 2025",2,"match",""],
+    ["More than a million children chatted through school accounts, not all under 13",2,"match",""],
+    ["The notice to parents named Gemini once, behind a show more button",2,"match",""],
+    ["The April 2025 email never said outright that Gemini would be on by default",2,"match",""],
+    ["Staff called consent a speed bump that would slow user sign-ups",2,"match",""],
+    ["Pre-launch testing found policy violations, and staff worried about a rushed timeline",2,"match",""],
+    ["The teen version of Gemini was given to children without added safeguards",1,"match",""],
+    ["Testing showed it could give children information on vaping and sexual encounters",1,"match",""],
+    ["AI Overviews and AI Mode in Search could not be turned off",2,"match",""],
+    ["Switched off by default for family accounts from about 6 October 2025, after an FTC demand in August",2,"match",""],
+    ["Children chatting in a day fell from more than 7,000 to 279",2,"match",""],
+    ["About 27% of roughly a million administrators opened the email",2,"match",""],
+    ["Google neither admits nor denies the charges",3,"match",""],
+    ["Order terms, deletion, consent, an on and off switch, Search without AI chat, a compliance program",3,"match",""],
+    ["Deletion due within 120 days of the order, extendable to 150",3,"match",""],
+    ["Compliance report after a year, compliance program for ten years",3,"match",""],
+    ["Stipulated orders bind only once a judge signs them",1,"match",""],
+    ["The settlement was first reported on 16 December",4,"corrected","An earlier draft said the FTC release came later that day. Yahoo’s copy of Reuters’ exclusive is timed 7.45 am Pacific and the release’s page data 10.46 am Eastern, about a minute apart and both late afternoon in Zurich."],
+    ["Google says schools and families want more control over AI for students",5,"secondary","Quoted by CBS from Google’s blog post, which we did not open."],
+    ["The settlement reverses Google’s November policy on Search for schools",5,"secondary","CBS’s reading. The FTC release describes Search without AI chat but does not mention the November policy."],
+    ["The rollout to under-13s was public in May 2025",6,"match",""],
+    ["Google said in November 2026 that schools turning off its AI altogether would lose Search",7,"match",""],
+    ["OECD counts breaches of laws protecting fundamental rights as harm",8,"match",""],
+    ["COPPA requires notice and verifiable consent before collecting from children under 13",9,"match",""],
+    ["EU serious incidents include breaches of EU law protecting fundamental rights",10,"match",""],
+    ["SB 53 covers four narrow kinds of incident",11,"match",""],
+    ["COPPA sets no duty to report an incident",0,"analysis","Our reading. The FTC’s COPPA guidance lists no such duty."],
+    ["The order requires no notice to affected families",0,"analysis","We found no such provision in the order."],
+    ["Opt out is not the consent the law requires",0,"analysis","Our reading of the COPPA rule against the complaint’s account."],
+    ["The counts and staff warnings were not public before the complaint",0,"analysis","We found no earlier report of them. Common Sense Media’s own tests of Gemini were public in September 2025."],
+    ["Deletion has exceptions, such as a parent agreeing to keep the data",1,"corrected","An earlier draft named only the parent exception. The FTC also lets schools handle deletion, so the copy now says exceptions such as a parent agreeing."],
+    ["The FTC calls Gemini a super intelligence service",0,"dropped","The complaint and release use the abbreviation SI, for super intelligence, where most readers would say AI. We call Gemini an AI chatbot."],
+    ["Gemini gave a child poison information after a suicidal prompt",0,"dropped","From Common Sense Media testing cited in the complaint. Left out as not needed and too close to self-harm detail."]],
+  sources:[
+    ["FTC press release","https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law"],
+    ["FTC complaint","https://www.ftc.gov/system/files/ftc_gov/pdf/2423011-AlphabetInc-Complaint.pdf"],
+    ["Stipulated order","https://www.ftc.gov/system/files/ftc_gov/pdf/2423011-Alphabet-StipulatedOrder.pdf"],
+    ["Reuters, via Yahoo Finance","https://finance.yahoo.com/technology/ai/articles/exclusive-google-pay-1-billion-154453529.html"],
+    ["CBS News","https://www.cbsnews.com/news/google-ftc-settlement-1-billion-kids-privacy-schools-ai-search/"],
+    ["Engadget, May 2025","https://www.engadget.com/ai/kids-under-13-will-soon-get-supervised-access-to-google-gemini-164017036.html"],
+    ["TechCrunch, 3 November 2026","https://techcrunch.com/2026/11/03/google-will-let-schools-disable-its-ai-tools-but-not-without-sacrificing-search/"],
+    ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
+    ["FTC, Complying with COPPA","https://www.ftc.gov/tips-advice/business-center/guidance/complying-coppa-frequently-asked-questions"],
+    ["Latham & Watkins on EU serious incidents","https://www.lw.com/en/insights/2025/10/european-commission-publishes-draft-guidance-reporting-serious-ai-incidents"],
+    ["SB 53 critical safety incidents","https://casrai.org/guides/sb-53-critical-safety-incident-reporting"]]
 }
 };
 
@@ -499,7 +575,8 @@ const GLOSS={
   mistake:["Mistake","An AI system causing harm by accident, with no one intending it."],
   structural:["Structural","Harm from many systems or people interacting, with no single one at fault."],
   material:["Material","Important enough that a reasonable investor would want to know about it."],
-  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."]
+  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."],
+  coppa:["COPPA","The US Children’s Online Privacy Protection Act and the FTC rule under it. A service aimed at children, or one that knows a user is under 13, needs a parent’s verifiable consent before collecting the child’s personal information."]
 };
 
 /* candidates the screen rejected, shown in the method view */
@@ -509,7 +586,11 @@ const REJECTED=[
   ["AWS honeypot report, 3 Dec","Wrong kind of event","It recorded attacks on a decoy, not harm to anyone."],
   ["EU finds Meta in breach over scam ads, 3 Dec","Less representative","A regulatory finding in which AI is not central."],
   ["SOCRadar card theft by AI agents","Wrong day","Published on 30 November and covered on 2 December. Used instead as context for 2 December."],
-  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."]
+  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."],
+  ["Justice Department alert system hit in an AI-assisted hacking wave, 16 Dec","Less representative","AI’s part and any data theft rest on a security firm and unnamed sources. The department confirms only that a legacy system was taken offline."],
+  ["Four states sue frontier AI developers, 16 Dec","Wrong kind of event","A suit over the future risks of frontier models that names no specific harm."],
+  ["Anthropic exposes a Russian recruitment front run with Claude","Wrong day","Anthropic’s report is dated 15 December, though most coverage came on 16 December."],
+  ["Houma teenager charged over AI-made explicit images","Wrong day","The sheriff announced the arrest on 15 December."]
 ];
 
 /* ---------- validator: runs in the page on every load, and before each publish ---------- */
@@ -676,7 +757,8 @@ const IC={
  chain:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="4" y="14" width="18" height="12" rx="6"/><rect x="18" y="14" width="18" height="12" rx="6"/></svg>`,
  shield:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M20 5 33 10v9c0 8-6 13-13 16C13 32 7 27 7 19v-9Z"/><path d="m14 20 4 4 8-9"/></svg>`,
  parcel:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M6 13 20 6l14 7v15l-14 7-14-7Z"/><path d="M6 13l14 7 14-7M20 20v15"/></svg>`,
- candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`
+ candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`,
+ toggle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="4" y="12" width="32" height="16" rx="8"/><circle cx="28" cy="20" r="4.5" fill="currentColor" stroke="none"/></svg>`
 };
 
 /* ---------- render the calendar ---------- */
