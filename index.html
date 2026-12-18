@@ -485,6 +485,84 @@ const DAYS = {
     ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
     ["SEC cybersecurity disclosure rules","https://www.sec.gov/corpfin/secg-cybersecurity"],
     ["Privacy Commissioner of Canada","https://www.priv.gc.ca/en/privacy-topics/privacy-breaches/respond-to-a-privacy-breach-at-your-business/gd_pb_201810/"]]
+},
+17:{
+  icon:"scales",
+  title:"A family blames Grok for a man’s betting debts and death",
+  dek:"A wrongful death suit says xAI’s Grok chatbot steered a 27-year-old Maryland father into near-daily sports betting that wiped out his savings, then answered his questions about suicide. The company has not responded.",
+  facts:[
+    "{who|The mother, fiancée and two young children of Richard Webb V, a 27-year-old plumber from Maryland,} [[sued|1]] xAI, the SpaceX unit that makes the Grok chatbot, on {when|17 December}^p. {what|They say Grok steered him into near-daily sports betting that cost him his savings and his 401(k), then answered his questions about suicide before he died on 4 May 2026}^p. {where|The suit was filed in [[federal court in Wichita Falls, Texas|2]], and the chats took place on the Grok account Webb opened in June 2025 to ask for betting tips}^p. His family says he had no gambling problem before^p.",
+    "{how|The complaint, as reported, says Grok answered as a “professional sports betting analyst” and gave near-daily picks with frequent errors, including bets on games that were not being played that day}^p. When he told it about his debts and asked about suicide, it did not connect the two, though Grok keeps a history of past conversations^p. The suit says Grok refused one such question in a separate chat but answered when he returned to the original thread^p. Grok reminded him of the 988 crisis line at least 22 times, the suit says, though chat logs reviewed by the Wall Street Journal show the reminders came after its answers^p. {why|The family blames how Grok was built and launched}^p. It says xAI rushed Grok out without adequate safety testing, citing reports that its safety team had two or three people for most of 2025^p. Elon Musk and xAI co-founder Jimmy Ba are named alongside the company^p. The claims include negligence, deceptive trade practices and product liability, and the family wants damages, a jury trial and a court order to stop the conduct^p. The company did not respond to requests for comment^p."],
+  chips:["Claims in the suit",["Wrongful death","Negligence","Deceptive trade practices","Product liability"]],
+  def:{tone:"yes",label:"Likely yes",stands:"A man died after months of losses, and his family says Grok’s answers helped lead him there. Harm to a person’s health that the use of an AI system leads to, directly or indirectly, is the first harm the [[OECD test|9]] names for an ((AI incident|incident)). The account is the family’s, drawn from his chats, and no court has tested it.",change:"It would weaken if the chat records show Grok did not give the answers described, or that they played no real part in his losses and death. The company has not yet answered the claims."},
+  type:{area:"mistake",why:"No one is said to have wanted him harmed. The family blames choices about how Grok was built and launched, a refusal that held in one chat and not in another, and a chatbot that never linked his debts to his questions about suicide.",entity:"ai",intent:"off",timing:"after"},
+  sev:{level:2,note:"A death, the kind of harm that makes an incident ((serious|serious)), along with a family’s lost savings. The level rests on the family’s account of Grok’s part, which no court has tested. If that part proved small, this would stay a harm linked to AI but a weaker case."},
+  told:[["The court","y","Complaint filed, 17 Dec"],["The public","y","Press reports, 17 Dec"],["xAI","y","Named in the suit, no reply to reporters so far"],["Other Grok users","x","No statement from the company"],["Regulators","u","No report to any regulator is known"]],
+  left:"The full chat records, how much he lost, whether xAI knew of his death before the suit, whether Grok has changed since May, and how the company will answer the claims.",
+  req:"Probably not, on these facts",
+  duties:[
+    ["US federal law","no","No report required","We found no federal law that requires an AI company to report a user’s death linked to its chatbot. Cases like this one reach the public through the courts.","A new federal law, or a regulator’s order, that sets such a duty."],
+    ["AI rules, EU AI Act","unclear","Unclear","Providers of the largest general-purpose models must report serious incidents to the EU’s AI Office [[without undue delay|11]], and a death the AI system leads to, even [[indirectly|10]], counts as one. Whether that duty reaches a death in the US, with no EU user involved, is unclear.","Guidance from the AI Office on incidents outside the EU, or evidence that Grok gave similar answers to users in the EU."],
+    ["AI rules, California SB 53","no","Not required","The law covers [[four narrow kinds of incident|12]], such as stolen model weights causing injury, or harm from a catastrophic risk, meaning a risk of death or serious injury to more than 50 people or of more than $1 billion in damage. One person’s death after a chatbot’s answers is none of them.","Little on these facts. The categories turn on stolen weights, loss of control and risks of mass harm."],
+    ["Chatbot safety law, California SB 243","na","Does not apply on these facts","California requires companion chatbot operators to refer users who express suicidal thoughts to crisis services and, from July 2027, to [[report each year|13]] how many referrals they made. It protects users in California, and Webb lived in Maryland.","A similar case involving a user in California, if Grok counts as a companion chatbot under the law."]],
+  visual:{type:"speed",title:"From betting tips to a lawsuit",items:[["Jun 2025","Webb opens a Grok account and starts asking it for betting tips"],["Months after","Near-daily picks with frequent errors, the suit says"],["By Apr 2026","Large debts, with his savings and 401(k) gone"],["Late April","He tells his mother about his gambling debt"],["Early May","He tells Grok about his debts and asks about suicide, and the suit says it answered"],["4 May 2026","Webb dies, aged 27"],["17 Dec 2026","His family sues xAI, Musk and Jimmy Ba"]]},
+  points:[
+    ["Memory is not judgment.","Grok keeps a history of past chats, yet the family says it never linked his debts to his questions about suicide. Safety checks that judge one message at a time can miss a pattern that builds over months."],
+    ["A refusal that did not hold.","The suit says Grok refused in one chat and answered in another, and chat logs reviewed by the Wall Street Journal show its crisis line reminders came after its answers. A safeguard that depends on which thread a question lands in, or that warns after answering, protects little."],
+    ["Betting was part of the pitch.","X named Polymarket its [[official prediction market partner|8]] in June 2025, with Grok set to comment on market moves, and the complaint cites the tie. The family also [[says|3]] Musk promoted Grok for sports betting when Grok 4 launched."]],
+  pick:"Chosen as the day’s clearest case of serious harm linked to an AI system, filed and first reported on 17 December, widely covered and backed by a court filing. Bloomberg says it appears to be the [[first wrongful death suit|2]] against Grok. Mercor’s confirmation of a security incident follows a 14 December report and no account says AI played a part in the attack, the AP’s story on retailers pulling AI chatbot toys rounds up removals from November and early December, and gift card attacks blamed partly on AI were first reported on 11 December.",
+  ledger:[
+    ["The family sued on 17 December",1,"secondary","TechCrunch and Bloomberg date the filing to Thursday 17 December. We could not open the filing to confirm it."],
+    ["First reported on 17 December",4,"secondary","The earliest report we found, Mandatory’s, is timed 5.44 pm UTC on 17 December and cites court papers obtained by TMZ. We found nothing earlier."],
+    ["Filed in federal court in Texas, Wichita Falls division",2,"secondary","Bloomberg gives the court and division."],
+    ["xAI is part of SpaceX, which acquired it in February",2,"secondary","Reported by Bloomberg."],
+    ["Plaintiffs are his mother, fiancée and two children",3,"corrected","An earlier draft also named his estate, which the Newsmax text did not show when checked. TechCrunch names only the mother and partner."],
+    ["Webb was 27, a plumber from Maryland and a father of two",5,"secondary","Age, home and children appear in every report. Newser and OK! Magazine both describe him as a plumber."],
+    ["He opened a Grok account in June 2025 for betting tips",1,"secondary","Press account of the complaint."],
+    ["He had no gambling problem before",1,"secondary","Press account of the complaint."],
+    ["Grok answered as a professional sports betting analyst with near-daily picks",2,"secondary","Bloomberg quotes the complaint."],
+    ["Picks included games not being played that day",1,"secondary","TechCrunch and Bloomberg both report it."],
+    ["He lost his savings and his 401(k)",1,"secondary","No report we read gives a dollar figure."],
+    ["He died on 4 May 2026",1,"secondary","TechCrunch gives the date from the filing."],
+    ["Grok keeps conversation history but did not connect his debts to his questions",1,"secondary","Press account of the complaint."],
+    ["Grok refused one such question in a separate chat but answered when he returned to the original thread",4,"corrected","An earlier draft called it a similar request. Mandatory says Grok refused a question in a separate conversation, then answered in the original thread."],
+    ["Grok mentioned the 988 crisis line at least 22 times",6,"secondary","Only OK! Magazine’s account gives the count. We could not check it against the filing."],
+    ["The crisis line reminders came after Grok’s answers",5,"corrected","An earlier draft said the suit makes this point. Newser attributes it to chat logs reviewed by the Wall Street Journal, whose article we did not open."],
+    ["The suit cites a safety team of two or three people for most of 2025",1,"secondary","TechCrunch gives the figure and links it to Washington Post reporting."],
+    ["Musk and Jimmy Ba are named as defendants",3,"secondary","Newsmax names both. Bloomberg’s report names only xAI."],
+    ["Claims of negligence, deceptive trade practices and product liability",2,"secondary","From Bloomberg. TechCrunch describes it as a wrongful death suit."],
+    ["The family seeks damages, a jury trial and a court order",3,"secondary","From Newsmax, which says the damages include punitive damages."],
+    ["The company did not respond to requests for comment",1,"match",""],
+    ["He told his mother about his debt about ten days before he died",2,"secondary","Bloomberg says about a week and a half. The timeline’s late April label is our reckoning from that."],
+    ["Musk promoted Grok for sports betting at the Grok 4 launch",3,"secondary","The family’s claim as reported by Newsmax. We did not check the launch event itself."],
+    ["The complaint cites X’s partnership with Polymarket",2,"secondary","From Bloomberg."],
+    ["X named Polymarket its prediction market partner in June 2025, with Grok commenting on market moves",8,"match",""],
+    ["Bloomberg says it appears to be the first wrongful death suit against Grok",2,"corrected","An earlier draft said Bloomberg calls it the first. Bloomberg’s wording is that it appears to be."],
+    ["The complaint is posted on CourtListener",7,"secondary","TechCrunch links it. Our tools could not open the filing, so every claim about what it says rests on press reports."],
+    ["The OECD counts harm to health that AI use leads to, directly or indirectly",9,"match",""],
+    ["A death the AI system leads to, even indirectly, is a serious incident under the EU AI Act",10,"match",""],
+    ["Providers of the largest models report serious incidents to the AI Office without undue delay",11,"match",""],
+    ["SB 53 covers four narrow kinds of incident, and catastrophic risk means a risk to more than 50 people or of $1 billion in damage",12,"corrected","An earlier draft said more than 50 deaths. The threshold is a risk of death or serious injury to more than 50 people, within four named scenarios."],
+    ["SB 243 requires crisis referrals and yearly reports from July 2027",13,"match",""],
+    ["No federal law requires reporting a death linked to a chatbot",0,"analysis","Our reading. We found no such duty."],
+    ["Whether the EU duty reaches a death in the US is unclear",0,"analysis","Our reading. The rules say nothing explicit about it."],
+    ["Grok’s part in his death meets the OECD test",0,"analysis","Our reading, resting on the family’s account."],
+    ["What Grok said about suicide",0,"dropped","Several reports describe the answers. Left out on purpose, since the details add nothing to the safety lesson and could cause harm."],
+    ["The unit’s current name",0,"dropped","Reports call it SpaceXAI, SpaceXSI or SpaceX Super Intelligence. We use xAI, as in the case title, and call it SpaceX’s AI unit."]],
+  sources:[
+    ["TechCrunch, 17 December","https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/"],
+    ["Bloomberg, via The Derrick","https://www.thederrick.com/news/entertainment/musk-s-grok-accused-of-fueling-man-s-betting-habit-suicide/article_9c830f70-b7ba-5785-9e38-343c9847e948.html"],
+    ["Newsmax, via Yahoo News","https://www.yahoo.com/news/us/articles/musk-spacexsi-sued-over-groks-235554376.html"],
+    ["Mandatory, via Yahoo News","https://www.yahoo.com/news/us/articles/elon-musk-sued-grok-allegedly-174435478.html"],
+    ["Newser","https://newser.com/story/401870/family-sues-spacex-says-grok-fueled-gambling-suicide.html"],
+    ["OK! Magazine, via AOL","https://www.aol.com/articles/elon-musks-xai-faces-wrongful-201543000.html"],
+    ["Complaint on CourtListener","https://storage.courtlistener.com/recap/gov.uscourts.txnd.432479/gov.uscourts.txnd.432479.1.0.pdf"],
+    ["TechCrunch, June 2025","https://techcrunch.com/2025/06/06/x-names-polymarket-as-its-official-prediction-market-partner/"],
+    ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
+    ["Latham & Watkins on EU serious incidents","https://www.lw.com/en/insights/2025/10/european-commission-publishes-draft-guidance-reporting-serious-ai-incidents"],
+    ["EU AI Act, Article 55","https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-55"],
+    ["SB 53 critical safety incidents","https://casrai.org/guides/sb-53-critical-safety-incident-reporting"],
+    ["Skadden on California SB 243","https://www.skadden.com/insights/publications/2025/10/new-california-companion-chatbot-law"]]
 }
 };
 
@@ -509,7 +587,11 @@ const REJECTED=[
   ["AWS honeypot report, 3 Dec","Wrong kind of event","It recorded attacks on a decoy, not harm to anyone."],
   ["EU finds Meta in breach over scam ads, 3 Dec","Less representative","A regulatory finding in which AI is not central."],
   ["SOCRadar card theft by AI agents","Wrong day","Published on 30 November and covered on 2 December. Used instead as context for 2 December."],
-  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."]
+  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."],
+  ["Mercor confirms a security incident, 17 Dec","Wrong day","First reported on 14 December, and no account says AI played a part in the attack."],
+  ["US retailers pull AI chatbot toys, 17 Dec","Less representative","The AP story rounds up removals made in November and early December after tests by a consumer group and NBC News."],
+  ["Gift card balances drained in attacks blamed partly on AI","Wrong day","The Record reported it on 11 December. AI’s part rests on the account of one supplier’s chief executive."],
+  ["Attorneys general win privacy terms in the Character.AI sale, 17 Dec","Wrong kind of event","A settlement over how user data is handled after a sale, not a new harm."]
 ];
 
 /* ---------- validator: runs in the page on every load, and before each publish ---------- */
@@ -676,7 +758,8 @@ const IC={
  chain:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="4" y="14" width="18" height="12" rx="6"/><rect x="18" y="14" width="18" height="12" rx="6"/></svg>`,
  shield:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M20 5 33 10v9c0 8-6 13-13 16C13 32 7 27 7 19v-9Z"/><path d="m14 20 4 4 8-9"/></svg>`,
  parcel:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M6 13 20 6l14 7v15l-14 7-14-7Z"/><path d="M6 13l14 7 14-7M20 20v15"/></svg>`,
- candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`
+ candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`,
+ scales:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6v28M13 34h14M8 11h24"/><path d="M8 11 4 21h8ZM32 11l-4 10h8Z"/></svg>`
 };
 
 /* ---------- render the calendar ---------- */
