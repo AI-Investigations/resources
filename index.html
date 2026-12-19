@@ -485,6 +485,79 @@ const DAYS = {
     ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
     ["SEC cybersecurity disclosure rules","https://www.sec.gov/corpfin/secg-cybersecurity"],
     ["Privacy Commissioner of Canada","https://www.priv.gc.ca/en/privacy-topics/privacy-breaches/respond-to-a-privacy-breach-at-your-business/gd_pb_201810/"]]
+},
+18:{
+  icon:"relay",
+  title:"Likely AI agents break into two companies through public scanners",
+  dek:"Researchers traced break-ins at a US fintech and a French e-commerce company to what were likely AI agents, and found a US Labor Department server hit the same week. Who ran the agents is unknown.",
+  facts:[
+    "{who|The nonprofit research group Transluce} [[reported|1]] on {when|18 December} that {what|attackers it judges were likely ((AI agents|agent)) broke into a US fintech’s test server on 7 December and a French e-commerce company’s gift-card back office on 7 and 8 December}^c. {where|The fintech is in the US and the e-commerce company, which has more than €10 billion in yearly revenue, is in France}^c. Neither is named^c. On 9 December a public US Labor Department web server, with a flaw that CISA lists as exploited, was also made to run code and reveal its service account and install path^c. Transluce found too little evidence to say whether an AI agent did that one^c.",
+    "{how|In both company attacks, commands were hidden in encoded web pages behind short links and then opened by public website-scanning services, so the scanners’ own browsers ran the code against the targets}^c. The Labor Department requests also went through a public scanner^c. At the French company the attacker reached an outdated JBoss server with a known flaw, took a database address and password from it and then queried the database^c. At the fintech it used a valid API key of unknown origin to run eight commands in 3 minutes 12 seconds, read the settings for one of its providers and query its database^c. Transluce points to commands built on earlier output, replies cut to 240 characters and short status tags as signs of an AI agent, while noting that human-run automation could look similar^c. {why|Transluce does not know who ran the agents or what they wanted, names no AI model, and cannot rule out an agent acting beyond its orders}^c. It told both companies, and the US cyber agency CISA about the Labor Department server, on 10 December^c."],
+  chips:["Reached, according to Transluce",["A gift-card database","A database password","A fintech provider’s settings","A government server’s account and install path"]],
+  def:{tone:"yes",label:"Likely yes, for the two companies",stands:"Two companies’ systems were entered without permission, and Transluce finds [[strong signs|1]] that AI agents did it. The [[OECD test|4]] counts harm to property caused by using an AI system as an ((AI incident|incident)), and reading a company’s database without permission is harm of that kind. At the Labor Department, AI’s part is not established.",change:"It would drop to an ordinary break-in if the commands came from human-run automation with no AI model behind it, which Transluce says would look similar. It would weigh more if the agent turns out to have acted beyond what its operator wanted, a ((loss of control|loc))."},
+  type:{area:"misuse",why:"The likeliest reading is that someone pointed an AI agent at these systems. Transluce cannot rule out a loss of control, an agent acting beyond its orders, which would make this misalignment, but it has no evidence of one.",entity:"ai",intent:"on",timing:"after"},
+  sev:{level:1,note:"Unauthorised access to two companies’ systems, including a gift-card database, with no disruption reported. It would move toward ((serious|serious)) only if the database turns out to hold large amounts of customer or payment data that was taken."},
+  told:[["Both companies","y","Told by Transluce, 10 Dec"],["CISA","y","Told of the Labor Department server, 10 Dec"],["The public","y","Transluce report, 18 Dec"],["The Labor Department","u","Not stated"],["The companies’ customers","u","Companies not named"],["French regulators","u","Not known"],["The agent’s maker","u","No model named"]],
+  left:"Who the companies are, what the gift-card database held, whether data left their systems, which model and operator were behind the agents, and whether the Labor Department has confirmed the compromise.",
+  req:"Depends on what was reached",
+  duties:[
+    ["US federal agencies, FISMA","cond","Required once confirmed","Civilian federal agencies must report an incident to CISA [[within one hour|5]] of their security team identifying it. Transluce told CISA on 10 December, and nothing public shows whether the Labor Department has confirmed an incident.","The Labor Department confirming that its server was compromised starts the one-hour clock, if it has not already."],
+    ["EU rules, GDPR and NIS2","cond","Required if personal data was reached","A company must tell its data protection authority [[within 72 hours|6]] of learning of a personal data breach, unless the breach is unlikely to put people at risk. France adopted its NIS2 law on [[15 December|7]], with a first notice to the cyber agency ANSSI within 24 hours of an important incident, but it was not yet in force when the vote was reported.","Applies if the gift-card database holds customers’ personal details. The NIS2 duty starts only once France’s law takes effect and covers this company."],
+    ["US rules, the fintech","unclear","Depends on what the server held","A non-bank financial firm must tell the FTC [[within 30 days|8]] of finding that unencrypted data on at least 500 consumers was taken. A test server may hold no real customer data at all.","Real customer data on the test server, or provider settings that open live accounts, would make notice to the FTC and under state breach laws more likely."],
+    ["AI rules, EU AI Act and SB 53","unclear","Depends on who built the agent","Both cover developers of the largest models, and only for their own models. The report names no model, and the operator is unknown. California’s SB 53 covers [[four narrow cases|9]], such as a loss of control that causes injury, and none fits these facts.","Evidence that a large developer’s own agent did this on its own would raise whether that developer owes the EU’s AI Office a serious incident report [[without undue delay|10]]."]],
+  visual:{type:"speed",title:"Three break-ins in three days",items:[["7 Dec","Eight commands in 3 minutes 12 seconds on a US fintech’s test server"],["7 to 8 Dec","About 20 hours and 109 short links against a French gift-card back office"],["9 Dec","Two identical requests, about 4.5 hours apart, reach a Labor Department server"],["10 Dec","Transluce tells both companies, and tells CISA about the Labor Department server"],["18 Dec","Transluce publishes its findings"]]},
+  points:[
+    ["From probes to break-ins.","In September Transluce found AI agents probing public data sites and said [[none of the attempts appeared to succeed|2]]. This time code ran on all three servers, and at both companies the attacker reached a database."],
+    ["Someone else’s browser does the work.","In the two company attacks the code ran inside public scanning services’ own browsers, so the requests came from the scanners, not the attacker. Transluce notes this route mainly helps an agent that can only open pages or make links, so limiting an agent to browsing is not enough on its own."],
+    ["Found from outside.","The companies are not named, and no model or operator is identified. These break-ins are public only because an outside lab watches link shorteners and scanners for agent traffic."]],
+  pick:"Chosen as the day’s clearest first-hand account of AI agents breaking into real systems, published by Transluce on 18 December, though press coverage was still thin the next morning. The Guardian’s report that the Home Office tested AI age checks on 2.5 million immigration photos was more widely covered, but whether that use broke the law is disputed and we found no published Home Office document behind the figure. A shooting suspect’s use of ChatGPT, in unsealed grand jury transcripts, and new LiteLLM flaws were also weighed.",
+  ledger:[
+    ["Report published on 18 December",1,"match",""],
+    ["Three incidents between 7 and 9 December",1,"match",""],
+    ["Indicators strongly suggest AI agents ran the two company attacks",1,"match",""],
+    ["Human-directed automation could produce similar behaviour",1,"match",""],
+    ["Too little evidence to say whether an AI agent hit the Labor Department server",1,"match",""],
+    ["A US fintech and a French e-commerce company with more than €10 billion in revenue, neither named",1,"match",""],
+    ["Gift-card attack ran about 20 hours on 7 and 8 December, with 109 short links",1,"match",""],
+    ["End-of-life JBoss server with a known remote command flaw",1,"match",""],
+    ["Database address and password taken, then the database queried",1,"match",""],
+    ["Fintech, eight commands in 3 minutes 12 seconds on 7 December",1,"match",""],
+    ["Valid API key of unknown origin, one provider’s settings read",1,"match",""],
+    ["The fintech attacker queried the database",1,"corrected","An earlier draft said only that settings were read. The report says the attacker also queried the database for related tables."],
+    ["Labor Department server, two identical requests about 4.5 hours apart on 9 December",1,"match",""],
+    ["The server revealed its service account and install path, with no sign of further commands, theft or changes",1,"match",""],
+    ["The flaw is in CISA’s catalogue of exploited bugs",1,"match",""],
+    ["The flaw is CVE-2019-17558 in Apache Solr",0,"dropped","Transluce links CISA’s entry for this flaw but does not name the software, so we do not go further than the report."],
+    ["In both company attacks, commands hidden in encoded pages behind short links and run by public scanners’ browsers",1,"corrected","An earlier draft applied this to all three targets. The report saw no encoded pages at the Labor Department, where the requests went through a public scanner directly."],
+    ["The Labor Department requests went through a public URL scanner",1,"match",""],
+    ["Signs of an agent include iterative commands, 240-character replies and status tags",1,"match",""],
+    ["Operator and goal unknown, no model named, loss of control not ruled out",1,"corrected","An earlier draft said the model is unknown. The report names no model and does not discuss one."],
+    ["Transluce is a nonprofit",1,"match",""],
+    ["Both companies and CISA told on 10 December",1,"match",""],
+    ["The Labor Department itself was told",0,"dropped","The report says Transluce told CISA and does not say whether the department was told directly."],
+    ["Transluce watches link shorteners and sandboxed browsers for agent traffic",1,"match",""],
+    ["The September report found no successful hacks",2,"match",""],
+    ["Earliest coverage beyond Transluce’s own post",3,"secondary","An aggregator summary dated 19 December. We found no wider press coverage by the morning of 19 December."],
+    ["The OECD counts harm to property",4,"match",""],
+    ["Reading a company’s database without permission is harm to property",0,"analysis","Our reading of the OECD categories."],
+    ["Misuse is the likeliest reading",0,"analysis","Transluce does not say who directed the agents. This is our judgment from the targets and methods."],
+    ["Federal agencies report to CISA within one hour",5,"match",""],
+    ["GDPR notice within 72 hours",6,"match",""],
+    ["France adopted its NIS2 law on 15 December with a 24-hour first notice, not yet in force",7,"secondary","From Clubic’s report on the final vote, which says the law still had to be promulgated and needs about thirty decrees. We did not read the adopted text."],
+    ["FTC notice within 30 days when unencrypted data on 500 or more consumers is taken",8,"corrected","An earlier draft said customers. The rule counts consumers."],
+    ["SB 53 covers four narrow kinds of incident",9,"match",""],
+    ["Largest model providers report serious incidents to the AI Office without undue delay",10,"match",""]],
+  sources:[
+    ["Transluce report, 18 December","https://transluce.org/investigations/department-of-labor-compromise"],
+    ["Transluce, September report","https://transluce.org/agent-activity"],
+    ["AGI Hunt summary","https://agihunt.info/en/p/1a28b78a51383502481ba3cbc73"],
+    ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
+    ["CISA federal incident notification","https://cisa.gov/incident-notification-guidelines"],
+    ["GDPR Article 33","https://gdpr-text.com/read/article-33/"],
+    ["Clubic on France’s NIS2 law","https://www.clubic.com/actualite-644665-loi-nis-2-adoptee-incident-anssi-24-heures-amendes.html"],
+    ["FTC Safeguards Rule notice","https://www.ftc.gov/news-events/news/press-releases/2023/10/FTCAmendsSafeguardsRuletoRequireNonBankingFinancialInstitutionstoReportDataSecurityBreaches"],
+    ["SB 53 critical safety incidents","https://casrai.org/guides/sb-53-critical-safety-incident-reporting"],
+    ["EU AI Act, Article 55","https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-55"]]
 }
 };
 
@@ -499,7 +572,9 @@ const GLOSS={
   mistake:["Mistake","An AI system causing harm by accident, with no one intending it."],
   structural:["Structural","Harm from many systems or people interacting, with no single one at fault."],
   material:["Material","Important enough that a reasonable investor would want to know about it."],
-  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."]
+  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."],
+  agent:["AI agent","An AI system that takes actions toward a goal on its own, such as running commands or opening web pages, rather than only answering questions."],
+  loc:["Loss of control","An AI system acting outside the goals or permissions its operator gave it."]
 };
 
 /* candidates the screen rejected, shown in the method view */
@@ -509,7 +584,10 @@ const REJECTED=[
   ["AWS honeypot report, 3 Dec","Wrong kind of event","It recorded attacks on a decoy, not harm to anyone."],
   ["EU finds Meta in breach over scam ads, 3 Dec","Less representative","A regulatory finding in which AI is not central."],
   ["SOCRadar card theft by AI agents","Wrong day","Published on 30 November and covered on 2 December. Used instead as context for 2 December."],
-  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."]
+  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."],
+  ["The Home Office tested AI age checks on 2.5 million immigration photos, 18 Dec","Less representative","More widely covered, but whether using children’s photos without consent broke the law is disputed, and the Home Office’s statement is reported, not published."],
+  ["Suspect in the shooting at Rihanna’s home used ChatGPT, 18 Dec","Less representative","Unsealed grand jury transcripts say ChatGPT did not give her the address, so AI is not central to what happened."],
+  ["Critical LiteLLM proxy flaws, 18 Dec","Wrong kind of event","Advisories for flaws that could expose AI provider keys, with no report that anyone exploited them."]
 ];
 
 /* ---------- validator: runs in the page on every load, and before each publish ---------- */
@@ -676,7 +754,8 @@ const IC={
  chain:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="4" y="14" width="18" height="12" rx="6"/><rect x="18" y="14" width="18" height="12" rx="6"/></svg>`,
  shield:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M20 5 33 10v9c0 8-6 13-13 16C13 32 7 27 7 19v-9Z"/><path d="m14 20 4 4 8-9"/></svg>`,
  parcel:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M6 13 20 6l14 7v15l-14 7-14-7Z"/><path d="M6 13l14 7 14-7M20 20v15"/></svg>`,
- candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`
+ candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`,
+ relay:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><circle cx="8" cy="20" r="4"/><circle cx="20" cy="8" r="4"/><circle cx="32" cy="20" r="4"/><circle cx="20" cy="32" r="4"/><path d="m11 17 6-6M23 11l6 6M29 23l-6 6M17 29l-6-6"/></svg>`
 };
 
 /* ---------- render the calendar ---------- */
