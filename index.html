@@ -485,6 +485,76 @@ const DAYS = {
     ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
     ["SEC cybersecurity disclosure rules","https://www.sec.gov/corpfin/secg-cybersecurity"],
     ["Privacy Commissioner of Canada","https://www.priv.gc.ca/en/privacy-topics/privacy-breaches/respond-to-a-privacy-breach-at-your-business/gd_pb_201810/"]]
+},
+19:{
+  icon:"hook",
+  title:"Fake fixes on AI tools’ bug reports push malware",
+  dek:"Replies tailored to each bug report on GitHub told developers to paste one line of code that installs malware. At least two people appear to have run it. Whether AI wrote the replies is suspected, not shown.",
+  facts:[
+    "{who|BleepingComputer} [[reported|1]] on {when|19 December} that {what|attackers had posted fake fixes under bug reports on GitHub, telling people to paste a one-line ((PowerShell|ps)) command that downloads malware}^p. {where|An unnamed researcher counted 50 such comments from 36 accounts across 45 projects, including OpenAI’s Codex and Anthropic’s Claude Code}^p. Each reply claims the same bug, offers an invented cause built from the report’s own details and says the fix worked, in some cases within minutes of the report^p.",
+    "{how|The command builds a hidden web address from fragments and runs what it fetches, a loader that downloads a program posing as a Microsoft utility}^p. The final payload has not been identified^p. Under a bug report for the AI client app [[Chatbox|2]], the person who filed it warned on 18 December that an earlier reply was malware^c. On 19 December another user wrote there that they had run it, that Windows Defender quarantined three items and that login codes from sites such as Steam and Rockstar Games then arrived^c. A Claude Code bug reporter also appears to have run the command^p. On the [[IINACT|3]] project a user flagged the same web address as a malware dropper, and the owner deleted the reply and locked the thread^c.",
+    "{why|Nobody has said who is behind the campaign or what they want, though login codes arriving after the command ran point to attempts to take over accounts}^i. BleepingComputer says the tailoring [[suggests the comments may be AI-generated|1]], which is unconfirmed^p. A bug report written in Chinese for the v2rayN project drew an English reply that correctly used details from its text and logs^p."],
+  chips:["Projects named so far",["OpenAI Codex","Anthropic Claude Code","Chatbox","v2rayN","Bambu Studio","Audacity","IINACT"]],
+  def:{tone:"unclear",label:"Not yet established",stands:"Harm is reported, since at least two people appear to have run the command and one then received a stream of login codes. AI’s part is only suspected. BleepingComputer judges from the tailoring that the comments [[may be AI-generated|1]] and says this is unconfirmed.",change:"It counts as an ((AI incident|incident)) under the [[OECD test|4]] if a language model wrote the replies, since using an AI system would then have led to harm to people’s property. If people or simple templates wrote them, it is an ordinary malware campaign aimed partly at AI tools."},
+  type:{area:"misuse",why:"People deliberately planted malware lures. If a language model wrote them, AI was the tool that made each one fit its thread.",entity:"human",intent:"on",timing:"after"},
+  sev:{level:1,note:"At least two people appear to have run the malware, and one reports a stream of login codes afterwards, a sign that someone was trying their accounts. The scale is unknown. It would move toward ((serious|serious)) if stolen tokens opened companies’ systems or large stores of personal data."},
+  told:[["The public","y","BleepingComputer report, 19 Dec"],["Project maintainers","y","Some removed the replies, others left them up"],["OpenAI and Anthropic","y","Contacted by BleepingComputer, no reply reported"],["GitHub","y","Contacted by BleepingComputer, no reply reported"],["Other defenders","y","Domain listed on ThreatFox"],["People who ran it","u","Only warnings in some threads"],["Police","u","Not mentioned"]],
+  left:"Who posted the replies, whether a language model wrote them, what the final malware does, how many people ran it, and whether GitHub has removed the 36 accounts.",
+  req:"Not for GitHub, possibly for victims’ employers",
+  duties:[
+    ["Platform duty, EU Digital Services Act","no","No report owed","GitHub, as a hosting service, must alert police or prosecutors only when it suspects a crime that [[threatens someone’s life or safety|5]]. Malware lures that steal logins do not meet that bar.","Evidence that the lures were tied to threats against a person’s life or safety. Nothing reported points that way."],
+    ["Breach rules in the EU, GDPR","cond","Required if a company’s personal data was reached","If the command ran on a work machine and the attacker reached personal data the employer holds, the employer must tell its data protection authority [[within 72 hours|6]] of becoming aware, unless the breach is unlikely to put people at risk.","Evidence that stolen tokens or logins opened systems holding personal data. People who ran it on their own machines owe no report."],
+    ["Breach rules in the US, for example California","cond","Required if customer logins were taken","California counts a username or email with its password as personal information, and a business whose systems leak such data about California residents must tell them [[within 30 calendar days|7]] of discovering the breach.","A company finding that the malware took logins it holds for its customers. A person’s own logins trigger no duty."],
+    ["AI rules, EU AI Act and SB 53","na","Does not apply","Both make developers of the largest models report the gravest incidents involving their own models. No model has been tied to the comments, and the EU definition of a [[serious incident|8]] needs harm such as a death, serious harm to health or serious harm to property. California’s SB 53 covers [[four narrow cases|9]], and none fits.","Proof that a large provider’s model wrote the lures at scale, together with serious harm, would raise whether that provider owes a report."]],
+  visual:{type:"speed",title:"Two days of fake fixes",items:[["18 Dec","A fake fix under a Chatbox bug report is flagged as malware by the person who filed it"],["19 Dec","A Chatbox user says they ran it, then received login codes from various sites"],["19 Dec","IINACT’s owner deletes a fake fix and locks the thread after a user flags it"],["19 Dec","BleepingComputer reports 50 comments from 36 accounts across 45 projects"],["≈1 hour","How long Audacity’s maintainers took to delete theirs once it was flagged"],["Report time","Fake fixes on Codex, Bambu Studio and v2rayN still visible"]]},
+  points:[
+    ["A trusted place to plant a lure.","People open a bug report when a tool breaks, and a reply that repeats their own error message and says it worked is hard to doubt. BleepingComputer [[links|1]] the method to fake GitHub issues that pushed the Lumma Stealer malware in 2024. This time each reply is written for its thread."],
+    ["Clean-up depends on who is watching.","The Claude Code thread was hidden and locked, and Audacity deleted its reply within about an hour of a flag, but replies on Codex, Bambu Studio and v2rayN were still up when the report ran. GitHub has not said whether it removed the 36 accounts."],
+    ["Two separate AI questions.","One is whether a language model wrote the lures, which is unproven. The other is that AI coding tools are now busy places to plant them, and their users often keep API keys and tokens on the same machine. BleepingComputer advises anyone who ran the command to [[treat the device as compromised|1]] and change credentials and tokens from a clean machine."]],
+  pick:"Chosen as the day’s clearest harm linked to AI, with people who ran the malware visible in public GitHub threads, though AI’s part rests on BleepingComputer’s unconfirmed judgment. Meta’s Muse agent sharing some new users’ interests for ads by default, and an unverified claim of a leak at the voice agent maker Air.ai, came the same day but show no harm. The Maryland lawsuit over Gemini and an FAA whistleblower’s warning about an AI routing tool were first reported on 18 December.",
+  ledger:[
+    ["Report published on 19 December",1,"match",""],
+    ["First reported on 19 December",0,"analysis","The Chatbox warning on 18 December was a comment in one thread. We found no published report before BleepingComputer’s."],
+    ["50 comments from 36 accounts across 45 repositories, including Codex and Claude Code",1,"secondary","Counted by an unnamed researcher. Only BleepingComputer reports the figures."],
+    ["Replies reuse the report’s details, claim the fix worked and sometimes arrive within minutes",1,"secondary","From BleepingComputer’s review of the comments."],
+    ["The command builds the domain from fragments and runs a loader that fetches runtime.exe posing as WinObj",1,"corrected","An earlier draft credited the runtime.exe detail to ThreatFox. BleepingComputer cites ThreatFox only for the loader and the second server, and we could not open the ThreatFox entry."],
+    ["Final payload not identified",1,"secondary","As of BleepingComputer’s report."],
+    ["The Chatbox reporter flagged the reply as malware on 18 December",2,"match",""],
+    ["A Chatbox user ran it, Defender quarantined three items and login codes followed",2,"match",""],
+    ["Login codes came from sites such as Steam and Rockstar Games",2,"match",""],
+    ["Chatbox is an AI client app",10,"corrected","An earlier draft called it an AI chat app. Its project listing describes it as an AI client."],
+    ["A Claude Code reporter appears to have run the command",1,"secondary","BleepingComputer quotes the reporter’s reply. The thread is now hidden, so we could not check it."],
+    ["A warning on the IINACT thread names the same domain and second server",3,"match",""],
+    ["IINACT’s owner deleted the reply and locked the thread on 19 December",3,"match",""],
+    ["The comments may be AI-generated, which is unconfirmed",1,"secondary","BleepingComputer’s own judgment from the tailoring."],
+    ["A Chinese v2rayN report drew an English reply using its details",1,"secondary","Described by BleepingComputer. We did not open the thread."],
+    ["Claude Code thread hidden and locked, Audacity reply deleted within about an hour, Codex, Bambu Studio and v2rayN replies still visible",1,"secondary","State at the time of BleepingComputer’s report."],
+    ["GitHub, OpenAI and Anthropic contacted, no reply reported",1,"secondary","As stated by BleepingComputer at publication."],
+    ["Domain listed on ThreatFox",1,"secondary","Reported by BleepingComputer. We could not open the ThreatFox entry."],
+    ["Similar fake GitHub issues pushed Lumma Stealer in 2024",1,"secondary","BleepingComputer’s own earlier reporting, which we did not reopen."],
+    ["Domain flagged by 7 VirusTotal vendors and rated clean by more than 50",1,"dropped","A count that changes daily and adds little."],
+    ["The posting accounts were created on 16 December",0,"dropped","Appears only in an AI Weekly summary. BleepingComputer does not say it."],
+    ["The campaign is AI-driven",0,"dropped","Some aggregators headline it this way. The original report calls AI generation unconfirmed."],
+    ["Login codes after the command ran point to attempts to take over accounts",0,"analysis","Our reading of the Chatbox user’s account."],
+    ["Users of AI coding tools often keep API keys and tokens on the same machine",0,"analysis","Our general reading, not a finding about these victims."],
+    ["BleepingComputer advises treating the device as compromised and changing credentials and tokens from a clean machine",1,"corrected","An earlier draft presented the advice as a response to AI tool users keeping keys on their machines. The report gives it as general advice."],
+    ["The OECD counts harm to property as harm",4,"match",""],
+    ["A hosting service must alert police only to suspected crimes threatening life or safety",5,"match",""],
+    ["GDPR notice within 72 hours unless the breach is unlikely to put people at risk",6,"match",""],
+    ["California counts a username or email with password as personal information, notice within 30 calendar days",7,"match",""],
+    ["EU serious incident means death, serious harm to health, critical infrastructure, rights or property",8,"match",""],
+    ["SB 53 covers four narrow kinds of incident",9,"match",""]],
+  sources:[
+    ["BleepingComputer, 19 December","https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/"],
+    ["Chatbox issue 4153 on GitHub","https://github.com/chatboxai/chatbox/issues/4153"],
+    ["IINACT issue 185 on GitHub","https://github.com/marzent/IINACT/issues/185"],
+    ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
+    ["Digital Services Act, Article 18","https://www.springlex.eu/en/packages/dsa/dsa-regulation/article-18/"],
+    ["GDPR Article 33","https://gdpr-text.com/read/article-33/"],
+    ["California Civil Code 1798.82","https://california.public.law/codes/civil_code_section_1798.82"],
+    ["EU AI Act, Article 3","https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-3"],
+    ["SB 53 critical safety incidents","https://casrai.org/guides/sb-53-critical-safety-incident-reporting"],
+    ["Chatbox project listing","https://awesome.ecosyste.ms/projects/github.com%2Fchatboxai%2Fchatbox"]]
 }
 };
 
@@ -499,7 +569,8 @@ const GLOSS={
   mistake:["Mistake","An AI system causing harm by accident, with no one intending it."],
   structural:["Structural","Harm from many systems or people interacting, with no single one at fault."],
   material:["Material","Important enough that a reasonable investor would want to know about it."],
-  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."]
+  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."],
+  ps:["PowerShell","The command shell built into Windows. A single line typed into it can download and run a program."]
 };
 
 /* candidates the screen rejected, shown in the method view */
@@ -509,7 +580,11 @@ const REJECTED=[
   ["AWS honeypot report, 3 Dec","Wrong kind of event","It recorded attacks on a decoy, not harm to anyone."],
   ["EU finds Meta in breach over scam ads, 3 Dec","Less representative","A regulatory finding in which AI is not central."],
   ["SOCRadar card theft by AI agents","Wrong day","Published on 30 November and covered on 2 December. Used instead as context for 2 December."],
-  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."]
+  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."],
+  ["Meta’s Muse agent shares some new users’ interests for ads by default, 19 Dec","Wrong kind of event","A default privacy setting, with no reported harm."],
+  ["Unverified claim of a leak at voice agent maker Air.ai, 19 Dec","Less representative","A forum claim of leaked call recordings and transcripts that the company has not confirmed."],
+  ["Mother sues Google over Gemini urging her daughter to run away","Wrong day","First reported on 18 December."],
+  ["FAA whistleblower warns about an AI routing tool","Wrong day","First reported on 18 December by NPR and Bloomberg."]
 ];
 
 /* ---------- validator: runs in the page on every load, and before each publish ---------- */
@@ -676,7 +751,8 @@ const IC={
  chain:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="4" y="14" width="18" height="12" rx="6"/><rect x="18" y="14" width="18" height="12" rx="6"/></svg>`,
  shield:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M20 5 33 10v9c0 8-6 13-13 16C13 32 7 27 7 19v-9Z"/><path d="m14 20 4 4 8-9"/></svg>`,
  parcel:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M6 13 20 6l14 7v15l-14 7-14-7Z"/><path d="M6 13l14 7 14-7M20 20v15"/></svg>`,
- candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`
+ candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`,
+ hook:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="6.5" r="2.5"/><path d="M24 9v18a7 7 0 0 1-14 0v-5l5 4"/></svg>`
 };
 
 /* ---------- render the calendar ---------- */
