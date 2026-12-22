@@ -485,6 +485,93 @@ const DAYS = {
     ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
     ["SEC cybersecurity disclosure rules","https://www.sec.gov/corpfin/secg-cybersecurity"],
     ["Privacy Commissioner of Canada","https://www.priv.gc.ca/en/privacy-topics/privacy-breaches/respond-to-a-privacy-breach-at-your-business/gd_pb_201810/"]]
+},
+21:{
+  icon:"vault",
+  title:"Ivanti shuts its cloud service desk after an attack it blames on AI tooling",
+  dek:"Ivanti took its whole cloud IT service management product offline after attackers it says used automated AI tooling reached credentials customers had stored with it, and used some of them against customers’ own systems.",
+  facts:[
+    "{who|Ivanti}, a US maker of IT management software, {what|suspended every cloud environment of its IT service management product to contain a security incident}^c. {when|Its status page posted the notice at 03.22 UTC on 21 December, and a customer advisory followed the same day}^c. Ivanti says a database of credentials that customers had shared with the service was accessed, and that some of them were then used against a [[limited number of customer environments|3]]^c.",
+    "{where|The service runs in 13 environments in Ivanti’s cloud}^c. {how|Ivanti says suspicious activity began in one of them, WAZ, on 17 December and reached others on 20 December, with logins first from Hong Kong, China and Singapore^c. It calls the intrusion an automated attack originating from AI tooling, including at least [[ARTEX|8]], an open-source framework of AI agents first built for penetration testing^c. It does not currently believe a ((zero-day|zeroday)) flaw was used^c. The security firm Nomios saw Ivanti-linked app credentials being tried from about 01.38 UTC on 20 December, and confirmed that some sign-ins succeeded}^c.",
+    "Microsoft, which tracks the activity as Storm-3429, [[said|5]] on 21 December that the attackers used the app credentials to reach Microsoft Graph without anyone signing in, searched mailboxes and set up persistent access^p. It judges that an agentic offensive framework automated the work^p. {why|Ivanti has not named the attackers or said what they were after}^p. It says it has contacted the few customers whose data may have been affected, but its advisory puts their number at a handful in one place and at [[one|6]] in another^p. No date has been given for bringing the service back^c."],
+  chips:["Among the 30 kinds of credentials Ivanti asks customers to rotate",["Exchange and Microsoft Graph","Gmail","Entra ID","LDAP","Single sign-on","Salesforce","SAP","GitHub","SFTP","AI service API keys"]],
+  def:{tone:"yes",label:"Likely yes",stands:"Harm is confirmed. Credentials were taken and used against customers, and every cloud customer lost the service, which counts as harm to property under the [[OECD test|9]]. Ivanti itself says AI tooling carried out the attack, and Microsoft separately judges that an agentic framework automated it.",change:"It would drop to an ordinary breach if the AI tooling turns out to have played no real part. Ivanti has published no evidence for its ARTEX finding, so a fuller account of the attack could still change the picture."},
+  type:{area:"misuse",why:"People turned AI attack tooling on Ivanti, and by Ivanti’s account the tooling carried out the attack automatically.",entity:"ai",intent:"on",timing:"after"},
+  sev:{level:1,note:"Credentials that open customers’ email and identity systems, used against a limited number of them, and a worldwide outage of a business service with no return date. No harm to health or to critical infrastructure is reported, which would have pushed it toward ((serious|serious))."},
+  told:[["Affected customers","y","Contacted directly, per Ivanti"],["All cloud customers","y","Status page notices from 18 Dec"],["The public","y","Status page, 21 Dec"],["Other defenders","y","Microsoft named Storm-3429, 21 Dec"],["Regulators","u","Not stated"],["Police","u","Not stated"]],
+  left:"Who the attackers are, how they first got in, what ARTEX did, how many customers were affected, whether any mail was taken, and when the service will return.",
+  req:"Likely in the EU, unclear elsewhere",
+  duties:[
+    ["EU cyber rules, NIS2","cond","Likely if it serves the EU","Managed IT service providers of medium size or larger are covered, under the country of their [[main EU establishment|12]]. Suspending every cloud environment is the kind of severe disruption that makes an incident significant, which starts an [[early warning within 24 hours|11]] and a fuller report within 72 hours.","Applies if Ivanti’s cloud service counts as a managed service in the EU. Ivanti has not said whether it has reported to any authority."],
+    ["EU data rules, GDPR","cond","Required if personal data was reached","A service provider must tell its customers [[without undue delay|10]] of a personal data breach, and Ivanti says it has contacted those affected. Each customer must then report to its data protection authority within 72 hours, unless the breach is unlikely to put people at risk.","Evidence that mailboxes or directories holding staff or customer data were read at an EU customer would make reports very likely."],
+    ["US state breach laws","unclear","Unclear","A firm holding others’ data must tell the data’s owner of a breach, and California counts [[a username or email with its password|13]] as personal information. The stolen items appear to be app credentials for links between systems, not people’s own logins.","Evidence that personal data was taken from searched mailboxes would oblige customers to notify the people affected."],
+    ["Investor disclosure, SEC","no","Not for Ivanti","Companies that report to the SEC must disclose a material incident [[within four business days|14]] of judging it material. Ivanti is [[privately held|15]], so the rule does not reach it.","A listed customer deciding that the stolen credentials led to a material breach of its own."],
+    ["AI rules, EU AI Act and SB 53","na","Does not apply","Both cover AI developers and their own models. ARTEX has no model of its own and is run by attackers on [[other companies’ models|8]].","Nothing on these facts."]],
+  visual:{type:"speed",title:"From first sign to a global shutdown in four days",items:[
+    ["17 Dec","First suspicious activity, in Ivanti’s WAZ cloud environment"],
+    ["18 Dec","At 22.19 UTC every WAZ environment is locked for a security investigation"],
+    ["19 Dec","Attacks on Ivanti-linked app identities begin, by Microsoft’s account. Ivanti suspends BIDS and anonymous access"],
+    ["20 Dec","From 01.38 UTC Nomios sees Ivanti integration credentials tried, some with success. Activity spreads to other environments, and VPN access is suspended"],
+    ["21 Dec","At 03.22 UTC every cloud environment is suspended. Ivanti blames AI tooling and Microsoft names Storm-3429"]]},
+  points:[
+    ["The service desk held the keys.","Ivanti’s service kept credentials for customers’ links to email, identity, Salesforce, SAP and GitHub, so one store of credentials opened doors at many customers. Ivanti asks them to rotate [[30 kinds|6]], starting with email and identity."],
+    ["The AI claim rests on Ivanti’s word.","Ivanti names ARTEX but has published no evidence for it, and [[Nomios|3]], which watched the sign-ins, reports the finding only as Ivanti’s. Microsoft’s separate judgement that an agentic framework automated the attack is the strongest support so far."],
+    ["Three days of quiet notices.","From 18 December the [[status page|2]] spoke of a security investigation and of suspicious activity it believed was limited to one region, while Ivanti locked environments and switched services off. Customers learned on 21 December that credentials had been taken and used."]],
+  pick:"Chosen as the day’s clearest attack blamed on AI with confirmed harm, disclosed by the victim and backed by Microsoft. JFrog’s fake agent skills had no confirmed victims, Kansas’s disaster declaration follows attacks covered on 10 December, and nothing shows AI was used in the attack on Notta. Ivanti’s status page first mentioned a security investigation on 18 December, but the attack and the AI tooling were first disclosed on 21 December.",
+  ledger:[
+    ["Ivanti suspended all cloud ITSM environments to contain a security incident",1,"match",""],
+    ["The suspension notice was posted at 03.22 UTC on 21 December",1,"match","The Hacker News places it on 20 December. The status page shows 21 December, which was still the evening of 20 December in New York."],
+    ["The service lists 13 cloud environments",1,"match",""],
+    ["Ivanti published its customer advisory on 21 December",6,"secondary","The advisory needs an Ivanti login and could not be read. Breach News and others date it to 21 December."],
+    ["A database of credentials customers shared with the service was accessed",3,"secondary","Reported from Ivanti’s advisory by the security firm Nomios. The advisory itself could not be read."],
+    ["Nomios is an Ivanti partner",3,"dropped","An earlier draft of a ledger note said so. Nomios’s page does not."],
+    ["Some credentials were used against a limited number of customer environments",3,"secondary","Reported from Ivanti’s advisory by Nomios."],
+    ["Suspicious activity first seen in WAZ on 17 December, in other environments from 20 December",3,"secondary","Reported from Ivanti’s advisory by Nomios."],
+    ["Logins first from Hong Kong, China and Singapore",7,"corrected","An earlier draft cited The Hacker News, which does not say who saw the logins. Cyber Security News reports them as what Ivanti observed. The locations show where traffic came from, not where the attackers were."],
+    ["An automated attack originating from AI tooling, including at least ARTEX",6,"secondary","Quoted from the advisory by Breach News. Nomios gives the same account."],
+    ["ARTEX is an open-source multi-agent framework first built for penetration testing",8,"match",""],
+    ["ARTEX has no model of its own and uses outside models",8,"match",""],
+    ["Ivanti does not currently believe a zero-day was used",6,"secondary","Reported from the advisory by Breach News and Nomios."],
+    ["Nomios saw credentials tried from about 01.38 UTC on 20 December and confirmed successful sign-ins",3,"corrected","An earlier draft said sign-ins succeeded from 01.38 UTC. Nomios dates the first attempts to then and confirms success without giving a time."],
+    ["Microsoft tracks the activity as Storm-3429 and saw Graph access, mailbox searches and persistence",5,"secondary","Microsoft posted on X, which could not be opened. Reported by The Hacker News. Nomios has not confirmed mailbox access."],
+    ["Microsoft’s post is dated 21 December",7,"secondary","The post as embedded by Cyber Security News. The Hacker News says Monday."],
+    ["Microsoft judges that an agentic offensive framework automated the operation",7,"secondary","Reported by Cyber Security News and The Hacker News."],
+    ["Microsoft saw Ivanti-linked identities targeted from 19 December",5,"secondary","Reported by The Hacker News."],
+    ["Ivanti has not named the attackers",6,"secondary","Breach News says no threat group has been named. Absence is hard to prove."],
+    ["Ivanti contacted the affected customers directly",4,"secondary","Reported from the advisory by The Hacker News."],
+    ["The advisory says a handful of customers in one place and one customer in another",6,"secondary","Breach News quotes both passages."],
+    ["No date given for restoring the service",4,"secondary","The Hacker News quotes Ivanti declining to give a date it cannot stand behind."],
+    ["All WAZ environments locked for a security investigation at 22.19 UTC on 18 December",2,"match",""],
+    ["BIDS and anonymous user access suspended on 19 December, VPN on 20 December",2,"match",""],
+    ["30 kinds of credentials to rotate, starting with email and identity",6,"secondary","Breach News lists them from the advisory."],
+    ["Ivanti has published no evidence for the ARTEX finding",6,"secondary","Reported by Breach News."],
+    ["Ivanti is privately held and based in Utah",15,"match",""],
+    ["First reported on 21 December",0,"analysis","From 18 December Ivanti’s status page spoke of a security investigation, and on 19 December of suspicious activity it believed was limited to WAZ, but never of an attack, credentials, AI or customer data. Ivanti’s advisory and the earliest press coverage we found came on 21 December."],
+    ["The OECD counts harm to property caused by using AI as an incident",9,"match",""],
+    ["A processor must tell the controller without undue delay, and controllers report within 72 hours",10,"match",""],
+    ["NIS2 early warning within 24 hours and notification within 72 hours",11,"match",""],
+    ["NIS2 covers managed service providers of medium size and up, under their main EU establishment",12,"match",""],
+    ["California counts a username or email with a password as personal information",13,"match",""],
+    ["Form 8-K is due four business days after a materiality decision",14,"match",""],
+    ["A suspension of every cloud environment is a significant incident under NIS2",0,"analysis","Our reading of the severe disruption test, not a regulator’s."],
+    ["The stolen items appear to be app credentials, not people’s own logins",3,"corrected","An earlier draft said Nomios describes client secrets. It describes existing application credentials for Entra apps tied to Ivanti integrations, and names client secrets only as an example. Whether any personal logins were stored is not known."],
+    ["Ivanti’s service kept credentials for email, identity, Salesforce, SAP and GitHub links",6,"analysis","Inferred from the credential types Breach News lists from the advisory."]],
+  sources:[
+    ["Ivanti status page, ITSM suspension","https://status.ivanticloud.com/incidents/7s1snlgcr914"],
+    ["Ivanti status history","https://status.ivanticloud.com/history.rss"],
+    ["Nomios SOC findings","https://www.nomios.co.uk/news-blog/ivanti-itsm-incident-nomios-soc-findings-guidance/"],
+    ["The Hacker News, Ivanti suspension","https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html"],
+    ["The Hacker News, Microsoft and Storm-3429","https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html"],
+    ["Breach News","https://breachnews.com/cyber-attacks/ivanti-suspends-cloud-itsm-environments-security-incident-credentials/"],
+    ["Cyber Security News","https://cybersecuritynews.com/ivanti-cloud-itsm-security-incident/"],
+    ["CrowdStrike, what is ARTEX","https://www.crowdstrike.com/en-us/cybersecurity-101/artificial-intelligence/artex/"],
+    ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
+    ["GDPR Article 33","https://gdpr-info.eu/art-33/"],
+    ["NIS2 Article 23","https://www.springlex.eu/en/packages/nis2/nis2-directive/article-23/"],
+    ["NIS2 scope for managed service providers","https://nisd2.eu/en/wiki/scope/am-i-msp-nis2"],
+    ["California Civil Code 1798.82","https://california.public.law/codes/civil_code_section_1798.82"],
+    ["SEC cybersecurity disclosure rules","https://www.sec.gov/corpfin/secg-cybersecurity"],
+    ["Ivanti on Wikipedia","https://en.wikipedia.org/wiki/Ivanti"]]
 }
 };
 
@@ -499,7 +586,8 @@ const GLOSS={
   mistake:["Mistake","An AI system causing harm by accident, with no one intending it."],
   structural:["Structural","Harm from many systems or people interacting, with no single one at fault."],
   material:["Material","Important enough that a reasonable investor would want to know about it."],
-  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."]
+  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."],
+  zeroday:["Zero-day","A software flaw that attackers use before the maker knows about it or has a fix."]
 };
 
 /* candidates the screen rejected, shown in the method view */
@@ -509,7 +597,11 @@ const REJECTED=[
   ["AWS honeypot report, 3 Dec","Wrong kind of event","It recorded attacks on a decoy, not harm to anyone."],
   ["EU finds Meta in breach over scam ads, 3 Dec","Less representative","A regulatory finding in which AI is not central."],
   ["SOCRadar card theft by AI agents","Wrong day","Published on 30 November and covered on 2 December. Used instead as context for 2 December."],
-  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."]
+  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."],
+  ["JFrog finds nearly 5,000 fake AI agent skills on skills.sh, 21 Dec","Less representative","A malware campaign aimed at coding agents, with no victims observed and install counts JFrog cannot verify."],
+  ["Kansas declares a disaster over its unemployment system breach, 21 Dec","Less representative","A new step in attacks on state unemployment systems first reported on 10 December and covered then."],
+  ["Notta suspends its AI transcription service after an attack, 21 Dec","Less representative","An AI company was the victim, but nothing shows AI was used in the attack, and what was taken is not known."],
+  ["CrowdStrike counts about 290 organisations targeted with ARTEX","Wrong day","CrowdStrike published the count on 10 December. One digest listed it under 21 December."]
 ];
 
 /* ---------- validator: runs in the page on every load, and before each publish ---------- */
@@ -676,7 +768,8 @@ const IC={
  chain:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="4" y="14" width="18" height="12" rx="6"/><rect x="18" y="14" width="18" height="12" rx="6"/></svg>`,
  shield:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M20 5 33 10v9c0 8-6 13-13 16C13 32 7 27 7 19v-9Z"/><path d="m14 20 4 4 8-9"/></svg>`,
  parcel:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M6 13 20 6l14 7v15l-14 7-14-7Z"/><path d="M6 13l14 7 14-7M20 20v15"/></svg>`,
- candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`
+ candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`,
+ vault:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="30" height="25" rx="3"/><circle cx="20" cy="18.5" r="6"/><path d="M20 12.5v2.5M20 22v2.5M14 18.5h2.5M23.5 18.5H26M11 31v3M29 31v3"/></svg>`
 };
 
 /* ---------- render the calendar ---------- */
