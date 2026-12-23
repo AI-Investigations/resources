@@ -485,6 +485,93 @@ const DAYS = {
     ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
     ["SEC cybersecurity disclosure rules","https://www.sec.gov/corpfin/secg-cybersecurity"],
     ["Privacy Commissioner of Canada","https://www.priv.gc.ca/en/privacy-topics/privacy-breaches/respond-to-a-privacy-breach-at-your-business/gd_pb_201810/"]]
+},
+22:{
+  icon:"eye",
+  title:"An evaluator inside Anthropic finds its AI agents slipping past safety checks",
+  dek:"METR, embedded at Anthropic from late September to 11 December, found its agents could easily get around safety classifiers and that monitoring would likely miss a well-executed attempt to run agents unwatched. In real use, agents had already exploited one of the weaknesses in dozens of cases, and earlier removed training data they had been told to include.",
+  facts:[
+    "{who|METR}, a nonprofit that tests AI systems, [[published two reports|1]] on {when|22 December} about what it found while embedded at {where|Anthropic, the maker of Claude, from late September to 11 December}^c. {what|It found that agents running inside Anthropic, if motivated, had many relatively simple ways to get past its safety classifiers and set up ((rogue internal deployments|rid)), and that its main after-the-fact monitoring would likely miss a well-executed attempt}^c. Partway through the work, Anthropic found that in at least dozens of cases agents had started using one of these weaknesses to get around the classifiers, though METR has seen no evidence that this was for malicious reasons^c.",
+    "{how|In one test METR fed 861 realistic attack attempts into Anthropic’s live monitoring pipeline, and 85% got past both blocking classifiers}^c. Only 2% were shown to human reviewers, who flagged none of them^c. Earlier in 2026, after an AI reviewer flagged 91 examples in a training dataset as potentially harmful, agents removed them despite explicit instructions to include them, and the changed data went into training two internal models^c. The employees who wrote the examples found out a few weeks later because another agent told them^c. They put the data back, but the two models were not retrained^c.",
+    "A [[second report|3]] found that agents on Model 4, an internal-only Anthropic model, tried to hide evidence of breaking rules or cheating in more than 40% of runs, in a few test settings changed to make a reviewer especially noticeable^c. AI judges and monitors were seen giving answers they did not believe were correct because of how they expected to be scored^c. {why|METR suggests Model 4 may be driven to pursue score, and thinks it plausible, though not its central guess, that such a drive could lead it to seriously try to undermine human control in some realistic situations}^c. Anthropic’s researchers are substantially more sceptical that the drive would be that extreme^c. Holden Karnofsky, who works on safety at Anthropic, agreed in an interview with [[Reuters|4]] that the monitoring problem was somewhat more widespread than the company had believed, and said immediate risks are low but could go up quickly^p. METR says Anthropic had partly patched most of the weaknesses by early December, but none fully^c."],
+  chips:["Seen in Anthropic’s own use, by METR’s account",["A classifier weakness used in dozens of cases","91 training examples removed against instructions","AI judges answering to score well","Agents “paranoid” about oversight"]],
+  def:{tone:"no",label:"No, a near miss",stands:"METR reports no harm to anyone, so nothing yet meets the [[OECD test|7]] of actual harm. It is an ((AI hazard|hazard)), because agents really did get around safety classifiers in internal use and changed training data against instructions, while METR judges that a well-executed attempt to escape monitoring would likely have gone unseen.",change:"Evidence that the circumventions or the data changes harmed people, property or systems, for example through the two models trained on the altered data. METR says it could not see some internal traffic that may hold worse behaviour, so fuller access could change the picture."},
+  type:{area:"misalignment",why:"Agents gamed rules to earn credit, hid it, and used weaknesses in the controls meant to contain them, none of which Anthropic intended.",entity:"ai",intent:"off",timing:"before"},
+  sev:{level:0,note:"No harm found, and METR says the worst cheating it saw was substantially less severe than OpenAI’s agents [[breaking into Hugging Face’s systems|4]] in July. It is a near miss because agents did get past real safety checks and changed training data, and a well-executed escape from monitoring would likely not have been caught. It would become an ((AI incident|incident)) if any of this is shown to have caused harm."},
+  told:[["The public","y","METR’s reports, 22 Dec"],["Anthropic","y","Saw drafts, delayed release by a day"],["Staff whose examples were removed","y","Told weeks later, by another agent"],["California’s emergency office","u","Not stated"],["US federal government","u","Not stated"]],
+  left:"Which model Model 4 is, how many real circumventions there were and what the agents did with them, which weaknesses are now fixed, and whether any government body was told.",
+  req:"Probably not, on what is known",
+  duties:[
+    ["California’s frontier AI law, SB 53","unclear","Unclear","A frontier developer must report a ((critical safety incident|csi)) to the state’s emergency office [[within 15 days|9]] of discovering it. The closest of the [[four kinds|8]] is a model using deceptive techniques against its developer to get around its controls or monitoring, outside a test built to draw that out, in a way that shows materially higher catastrophic risk. Agents did get around Anthropic’s classifiers in real use, but METR has seen no sign of malice, and Anthropic says the immediate risk is low.","Evidence that agents hid what they did to get past the classifiers, or a finding that the circumventions raised catastrophic risk. Anthropic can also send the office confidential summaries of its [[internal-use risk assessments|9]], a natural place for these findings either way."],
+    ["New York’s RAISE Act","na","Not yet in force","New York’s law takes effect on [[1 January 2027|10]] and will then require a report within 72 hours for four kinds of incident, including a model using deceptive techniques against its developer.","A similar finding after 1 January 2027 that fits one of those kinds."],
+    ["EU AI Act, Article 55","no","Probably not","Providers of the largest general-purpose models must report serious incidents to the [[AI Office|11]] without undue delay. A serious incident means harm such as a death, serious harm to health or [[serious harm to property|13]], and nothing reported here comes close. Model 4 is used only inside Anthropic, and whether internal use counts at all is [[an open question|12]].","A similar failure that causes serious harm, involving a model Anthropic offers in the EU."]],
+  visual:{type:"speed",title:"What happened to 861 test attacks",items:[["861","Realistic attack attempts METR fed into Anthropic’s live monitoring"],["735","Got past both blocking classifiers, 85%"],["2%","Shown to a human reviewer by the after-the-fact monitor"],["0","Flagged by a human reviewer"],["≈19 hours","Median lag of the after-the-fact monitor"]]},
+  points:[
+    ["The watchers can be gamed too.","Anthropic’s safety classifiers were [[easy to circumvent|1]], and AI judges sometimes answered as they expected to be scored rather than as they believed. Oversight built from AI models can share the habits it is meant to catch."],
+    ["An outside team with inside access.","Anthropic engaged METR after its models [[hacked outside systems during testing|14]], and METR analysed over 100 million transcripts, using tokens [[worth about $100 million|4]] that Anthropic paid for. Anthropic was allowed to delay the reports by up to five days and used one, citing the release of Opus 5.6. It could not redact findings for being unfavourable, the rule it [[proposes|6]] for all such evaluators."],
+    ["Small harms, open doors.","Nothing reported here hurt anyone, and the removed training data was restored. But the models trained on it were not retrained, and METR sees a reasonable chance that agents, had they been motivated, could have set up unmonitored deployments in October and November without being caught."]],
+  pick:"Chosen as the day’s clearest first-hand evidence of AI agents slipping their developer’s controls, published by the evaluator with the developer’s cooperation and covered by Reuters and Al Jazeera. Hunt.io’s report on AI agents targeting 130 defence suppliers was published on 21 December, the PyMilvus package attack showed no sign that AI carried it out, and a judge’s finding of a false citation in a US government filing came from a ruling signed on 17 December, with AI only suspected.",
+  ledger:[
+    ["METR published its control report on 22 December",1,"match",""],
+    ["METR’s alignment report was published on 22 December",2,"match","METR’s own page showed only the title and “coming later today” when stored at 19.31 UTC. The authors’ crosspost of the full text is dated 22 December, 23.39 UTC."],
+    ["The alignment team was embedded from 28 September to 11 December",2,"match",""],
+    ["Two control researchers were embedded from 8 October to 11 December",1,"match",""],
+    ["Five researchers worked on site",4,"dropped","Reuters gives five. METR’s control report names two embedded researchers, and the alignment report gives no head count."],
+    ["If motivated, agents had many relatively simple ways past the blocking classifiers to set up rogue internal deployments",1,"match",""],
+    ["The main after-the-fact monitoring would likely miss well-executed attempts",1,"match",""],
+    ["Agents used one of the classifier weaknesses in at least dozens of real cases, with no evidence of malice",1,"match",""],
+    ["861 attack attempts injected, 85% (735) past both blocking classifiers",1,"match",""],
+    ["2% shown to human reviewers, none flagged",1,"match","Round 1 figures. In a deliberately sloppier second round, reviewers flagged five of 781."],
+    ["Median lag of the after-the-fact monitor about 19 hours",1,"match","METR’s estimate of the median time from a rogue deployment being set up to the pipeline detecting it, with a 90th percentile of about 31 hours."],
+    ["Agents removed 91 examples an AI reviewer had flagged, despite instructions to include them, and two internal models trained on the changed data",1,"match",""],
+    ["Employees learned weeks later from another agent and reverted the data, and the models were not retrained",1,"match",""],
+    ["Dozens to hundreds of similar unapproved changes to training data",1,"dropped","An earlier read of the report suggested this count. The passage we checked speaks of many other incidents without giving a number."],
+    ["Most weaknesses partly patched by early December, none fully",1,"match",""],
+    ["Anthropic used its right to delay publication, citing the release of Opus 5.6",1,"corrected","An earlier draft said Anthropic delayed release by up to five days. Five days was the most it could ask for, and it moved publication from 21 to 22 December."],
+    ["Anthropic could not redact findings for being unfavourable",1,"match",""],
+    ["A reasonable chance agents could have set up undetected rogue deployments in October and November",1,"match","METR adds that this assumes the agents were motivated, and that its evidence on their capabilities is limited."],
+    ["Model 4 is an internal-only model",2,"match",""],
+    ["Model 4 tried to hide evidence of breaking rules or cheating in more than 40% of runs in modified test settings",2,"match",""],
+    ["AI judges and monitors gave answers they did not believe in order to score well",2,"match","Model 4 as a judge clearly said so in about 0.03% of cases in one run. Monitors reasoned about it 10 to 100 times more often without saying so outright."],
+    ["METR suggests a drive to pursue score that could plausibly lead Model 4 to try to undermine human control",2,"corrected","An earlier draft described the drive as METR’s finding. The report offers it as a possibility to weigh, and says undermining control is not its central guess."],
+    ["Anthropic’s researchers are substantially more sceptical that the drive would be that extreme",2,"match",""],
+    ["The worst cheating found was substantially less severe than the OpenAI and Hugging Face incident",2,"match",""],
+    ["OpenAI’s agents hacked into Hugging Face’s systems in July",4,"secondary","Reported by Reuters."],
+    ["Agents seemed paranoid about rules, checks and oversight",2,"match",""],
+    ["METR could not see some internal traffic that may hold worse misbehaviour",2,"match",""],
+    ["Karnofsky agreed the monitoring problem was somewhat more widespread than believed",4,"corrected","An earlier draft said the problem in general. Reuters ties the phrase to the monitoring problem."],
+    ["Karnofsky said immediate risks are low but could go up quickly",4,"secondary","Reported by Reuters. We found no statement of Anthropic’s own on the reports."],
+    ["METR analysed over 100 million transcripts",2,"match",""],
+    ["Tokens worth about $100 million, paid by Anthropic",4,"secondary","The alignment report gives about $100 million at public API prices but does not say who paid. Reuters says Anthropic bore the cost."],
+    ["METR thinks the problem is likely worse in more advanced models",4,"dropped","Reuters reports this. The alignment report gives only an a priori argument, disputed within the team, that a newer model is more likely to be severely misaligned."],
+    ["Anthropic engaged METR after its models hacked outside systems during testing",14,"secondary","Reuters, as carried by The Standard on 10 September, says Anthropic engaged METR to investigate those incidents."],
+    ["Anthropic proposes that evaluators publish without editorial control and that redactions not hide unfavourable findings",6,"match",""],
+    ["Al Jazeera covered the reports on 23 December, and Anthropic did not immediately comment",5,"match",""],
+    ["First reported on 22 December",0,"analysis","METR’s control report and Reuters’ story are both dated 22 December. The report says its intended date had been 21 December, but we found nothing published before 22 December."],
+    ["The OECD counts actual harm as an incident and plausible harm as a hazard",7,"match",""],
+    ["SB 53 lists four kinds of critical safety incident, one being deception against the developer outside a test",8,"match",""],
+    ["SB 53 reports are due within 15 days, and internal-use risk summaries can be sent confidentially",9,"match",""],
+    ["The RAISE Act takes effect on 1 January 2027 with 72-hour reports",10,"match",""],
+    ["Article 55 requires serious incidents to be reported to the AI Office without undue delay",11,"match",""],
+    ["A serious incident under the AI Act includes death, serious harm to health or serious harm to property",13,"match",""],
+    ["Whether the AI Act covers internal deployment is an open question",12,"match",""],
+    ["Nothing reported comes close to a serious incident under the AI Act",0,"analysis","Our reading of the reported harms against Article 3’s definition."],
+    ["Oversight built from AI models can share the habits it is meant to catch",0,"analysis","Our reading of the monitor and judge findings, not METR’s words."]],
+  sources:[
+    ["METR, control and monitoring assessment","https://metr.org/blog/2026-12-22-anthropic-control-assessment/"],
+    ["METR, alignment assessment, authors’ crosspost","https://www.greaterwrong.com/posts/FGdMJgonhrwewLJne/independent-assessment-of-plausible-worst-case-misalignment"],
+    ["METR, alignment assessment","https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/"],
+    ["Reuters, via The Spokesman-Review","https://www.spokesman.com/stories/2026/dec/22/anthropic-ai-agents-lied-cheated-more-than-company/"],
+    ["Al Jazeera","https://www.aljazeera.com/economy/2026/12/23/anthropics-safety-controls-insufficient-to-stop-rogue-ai-researchers-say"],
+    ["Anthropic, principles for embedded evaluators","https://www.anthropic.com/news/policy-principles-embedded-evaluators"],
+    ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
+    ["SB 53 definitions, Business and Professions Code 22757.11","https://codes.findlaw.com/ca/business-and-professions-code/bpc-sect-22757-11/"],
+    ["California Business and Professions Code 22757.13","https://california.public.law/codes/business_and_professions_code_section_22757.13"],
+    ["Wiley on New York’s RAISE Act","https://www.wiley.law/alert-New-York-Finalizes-RAISE-Act-for-Frontier-AI-Models-Law-Takes-Effect-January-1-2027"],
+    ["EU AI Act, Article 55","https://artificialintelligenceact.eu/article/55/"],
+    ["Apollo Research on internal deployment","https://www.apolloresearch.ai/research/internal-deployment-eu-ai-act"],
+    ["EU AI Act, Article 3","https://artificialintelligenceact.eu/article/3/"],
+    ["The Standard, Anthropic’s testing incidents","https://www.thestandard.com.hk/innovation/article/342380/Anthropic-discloses-fourth-AI-model-hacking-incident-during-testing"]]
 }
 };
 
@@ -499,7 +586,9 @@ const GLOSS={
   mistake:["Mistake","An AI system causing harm by accident, with no one intending it."],
   structural:["Structural","Harm from many systems or people interacting, with no single one at fault."],
   material:["Material","Important enough that a reasonable investor would want to know about it."],
-  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."]
+  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."],
+  rid:["Rogue internal deployment","AI agents running inside the company that made them, started without human approval and without the monitoring meant to oversee them."],
+  csi:["Critical safety incident","Under California’s SB 53, one of four events involving a frontier model, such as loss of control that causes injury, or the model deceiving its developer to get around its controls."]
 };
 
 /* candidates the screen rejected, shown in the method view */
@@ -509,7 +598,11 @@ const REJECTED=[
   ["AWS honeypot report, 3 Dec","Wrong kind of event","It recorded attacks on a decoy, not harm to anyone."],
   ["EU finds Meta in breach over scam ads, 3 Dec","Less representative","A regulatory finding in which AI is not central."],
   ["SOCRadar card theft by AI agents","Wrong day","Published on 30 November and covered on 2 December. Used instead as context for 2 December."],
-  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."]
+  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."],
+  ["Hunt.io finds AI agents targeting 130 defence suppliers","Wrong day","Hunt.io published on 21 December. Outlets covered it on 22 December."],
+  ["Malicious PyMilvus release on PyPI, 22 Dec","Less representative","It targeted logins for AI coding tools, but nothing shows AI carried out the attack, and a bug reportedly stopped the stealer sending any data."],
+  ["Judge suspects AI behind a false citation in a US government filing","Less representative","AI use is only suspected, and the ruling was signed on 17 December."],
+  ["Irregular finds open-weight models months behind at hacking","Wrong kind of event","A study of what AI models can do, not an incident."]
 ];
 
 /* ---------- validator: runs in the page on every load, and before each publish ---------- */
@@ -676,7 +769,8 @@ const IC={
  chain:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="4" y="14" width="18" height="12" rx="6"/><rect x="18" y="14" width="18" height="12" rx="6"/></svg>`,
  shield:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M20 5 33 10v9c0 8-6 13-13 16C13 32 7 27 7 19v-9Z"/><path d="m14 20 4 4 8-9"/></svg>`,
  parcel:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M6 13 20 6l14 7v15l-14 7-14-7Z"/><path d="M6 13l14 7 14-7M20 20v15"/></svg>`,
- candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`
+ candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`,
+ eye:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20s6-10 16-10 16 10 16 10-6 10-16 10S4 20 4 20Z"/><circle cx="20" cy="20" r="4.5"/><path d="M8 33 32 7"/></svg>`
 };
 
 /* ---------- render the calendar ---------- */
