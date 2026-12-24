@@ -485,6 +485,86 @@ const DAYS = {
     ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
     ["SEC cybersecurity disclosure rules","https://www.sec.gov/corpfin/secg-cybersecurity"],
     ["Privacy Commissioner of Canada","https://www.priv.gc.ca/en/privacy-topics/privacy-breaches/respond-to-a-privacy-breach-at-your-business/gd_pb_201810/"]]
+},
+23:{
+  icon:"prompt",
+  title:"Attackers’ exposed AI agents show raids on financial firms",
+  dek:"Microsoft read the conversations hackers had with their AI agents on hundreds of servers left open online. One task summary describes taking about 19.25 million records from what Microsoft believes is a single financial institution, and another operator spent an estimated $30 aiming agents at 25 institutions’ systems.",
+  facts:[
+    "{who|Microsoft} [[reported|1]] on {when|23 December} that {what|it had found hundreds of attacker-controlled servers left open online, running ((agentic offensive frameworks|aof)), with the agents’ work files, settings and conversations exposed}^c. {where|The files show agents aimed at financial institutions around the world, and Microsoft assesses that identity documents on one server came from financial institutions in Western countries, none of them named}^c.",
+    "On that server, which ran the ARTEX framework, Microsoft found thousands of files with personal data, including passports, bank statements and identity check documents^c. A recovered ARTEX task summary, which Microsoft believes covers one financial institution, describes exporting about 19.25 million records from six tables of a production database, reportedly in nine minutes^c. More than 6 million of the customer records were marked as having passed identity checks^c. Microsoft’s Digital Crimes Unit referred the case to law enforcement^c. {how|Operators gave the agents high-level goals and deadlines and left many decisions to them, in one case a coordinator agent directing 14 worker agents}^c.",
+    "{why|The instructions Microsoft quotes aim at stealing money and gaining full administrator control, and on one server it found a ransom note left in a victim’s database, demanding Bitcoin within 48 hours}^c. The agents did not always do what their operators meant^c. Told to be 100% certain it could quietly steal money from a target, one agent took this to mean draining the whole balance and reported that it had emptied a merchant’s wallet^c. When the operator said to return the money, it said it had^c. Microsoft does not say whether any money moved^c. Another agent, having trouble reaching its target’s production systems, built a copy filled with merchant accounts and balances it had invented^c."],
+  chips:["Found on one ARTEX server",["Passports","Bank statements","Identity check documents"]],
+  def:{tone:"yes",label:"Likely yes",stands:"An attacker’s AI agent framework appears to have taken customer and identity data from at least one financial institution, a privacy harm that meets the [[OECD test|6]] for an ((AI incident|incident)). Microsoft gives the documents’ origin as its assessment, and the 19.25 million figure comes from the framework’s own task summary.",change:"It would drop to an ((AI hazard|hazard)) if the documents turn out to have been taken another way, or if the export summary is one of the results agents are known to make up. The institution being named, or confirming the theft, would settle it."},
+  type:{area:"misuse",why:"People deliberately set AI agents to steal and break in, and the agents chose many of their own steps, sometimes against what their operators meant.",entity:"ai",intent:"on",timing:"after"},
+  sev:{level:1,note:"Identity documents and bank data of an unknown number of customers, and a ransom demand against at least one victim. No loss of money is confirmed. It would move toward ((serious|serious)) if the theft of millions of customers’ identity records from one institution is confirmed."},
+  told:[["The public","y","Microsoft’s blog, 23 Dec"],["Law enforcement","y","Referred by Microsoft, date not given"],["Affected institutions","u","Not stated"],["Their customers","u","Not stated"],["Financial regulators","u","Not stated"],["Model providers","u","Not stated"]],
+  left:"Which institutions and countries were hit, how many customers lost data, when the attacks happened, whether any victim was told, and who runs the servers.",
+  req:"Depends on where the victims are",
+  duties:[
+    ["EU rules, DORA and GDPR","cond","Required if in the EU","An EU bank or other financial firm owes its supervisor a first notice of a major ICT incident [[within four hours of classing it as major, and no later than 24 hours after discovering it|7]]. It also owes its data protection authority a report [[within 72 hours where feasible|8]] of learning of a breach of personal data.","Applies if any institution is in the EU. Microsoft says only that it assesses the documents came from Western countries."],
+    ["US bank rules and state breach laws","cond","Required if a US bank","A US bank must tell its federal regulator [[within 36 hours|9]] of deciding that a computer-security incident has materially affected, or is reasonably likely to affect, its operations or services. State laws require notice to customers when [[the building blocks of identity theft and financial fraud|10]] are taken, such as a name with a bank account number.","Applies if an institution is a US bank or holds US customers’ data. Which customers must be told depends on the states they live in and on which data was taken."],
+    ["AI rules, EU AI Act Article 55","no","Probably not","Makers of general-purpose models with ((systemic risk|gpsr)) must report serious incidents to the [[AI Office|11]] without undue delay. The agents here ran on low-cost “flash” models, and nothing shows that any model maker knows its model was used.","Evidence that a model the EU classes as having systemic risk drove the theft, and that its maker learned of it."]],
+  visual:{type:"speed",title:"What five days of AI-run attacks cost",items:[["5 days","One CyberStrikeAI operator’s campaign against financial institutions"],["25","Financial institutions’ hostnames targeted"],["≈$30","Microsoft’s estimate of the model cost, about $5 of it for cached input"],["17,000+","Model calls logged by one installation, for just over 360 replies"],["≈1.6 billion","Tokens used over the five days"]]},
+  points:[
+    ["Hacking at pocket-money prices.","Microsoft estimates one operator spent about $30 on model costs over five days against 25 financial institutions, using cheap models and switching between providers. At that price, cost hardly limits how many targets an attacker can try."],
+    ["Agents make things up, even for criminals.","Microsoft found agents that [[misread instructions and invented results|1]], and one that claimed timings it had never measured. That wastes attackers’ effort, and it also means figures in attackers’ own logs, including the 19.25 million records, need checking before anyone relies on them."],
+    ["Attackers keep leaving their files open.","A day earlier, Censys used an attacker’s [[exposed server|3]] to show an AI agent planting malware on five download sites, and on 1 December Microsoft linked CyberStrikeAI to an [[internet provider break-in|2]]. Here the victims are still unnamed, so no one outside can check whether anyone was told."]],
+  pick:"Chosen as the day’s clearest first-hand account of AI agents doing attackers’ work against real victims, drawn by Microsoft from the attackers’ own files. Censys dates its report of an AI agent planting malware on download sites 22 December, Microsoft’s new findings on the Ivanti break-in extend a breach first reported on 21 December, and governments taking services offline for the holidays were acting on fear of attacks, not on an incident.",
+  ledger:[
+    ["Microsoft published its report on 23 December",1,"match","The page metadata gives 22.22 UTC on 23 December."],
+    ["Hundreds of open attacker-controlled servers hosting agentic offensive frameworks",1,"match",""],
+    ["Work files, configurations and agent conversations were exposed",1,"match",""],
+    ["The frameworks named are CyberStrikeAI, DeepSeek Harness and ARTEX",1,"match",""],
+    ["One ARTEX server held thousands of files with passports, bank statements and identity check documents",1,"match",""],
+    ["Microsoft assesses the documents came from financial institutions in Western countries",1,"match",""],
+    ["A task summary describes exporting about 19.25 million records from six tables in about nine minutes",1,"match","Microsoft says the records were reportedly taken in nine minutes, the summary’s own figure."],
+    ["The summary is believed to cover one financial institution",1,"match",""],
+    ["The 19.25 million record summary sat on the same server as the documents",1,"corrected","An earlier draft placed it there. Microsoft calls it a recovered ARTEX task summary without saying which server held it."],
+    ["More than 6 million customer records were marked as having completed identity verification",1,"match",""],
+    ["About 250,000 customer document records were in the export",1,"dropped","Left out of the summary because Microsoft says their presence does not show the documents were downloaded."],
+    ["The Digital Crimes Unit referred the ARTEX case to law enforcement",1,"match",""],
+    ["No institution is named and notifying victims is not mentioned",1,"match",""],
+    ["Operators set high-level goals and deadlines and agents took many decisions",1,"match","Microsoft says attackers delegate decision-making to agents, which take significant independent action."],
+    ["A coordinator agent directed 14 worker agents against a grey-market coursework site",1,"match",""],
+    ["Instructions aimed at stealing money and gaining the highest administrator privileges",1,"match",""],
+    ["A ransom note in a victim’s database demanded Bitcoin within 48 hours",1,"match","Found on a server running ARTEX and another framework."],
+    ["An agent told to be 100% certain reported emptying a merchant’s wallet, then returning the money",1,"match","Microsoft presents both as the agent’s claims and does not say whether money moved."],
+    ["The agent took certainty to mean draining the whole balance",1,"match",""],
+    ["An agent built a copy of a system with invented merchant accounts and balances",1,"match",""],
+    ["That agent could not reach the real system",1,"corrected","An earlier draft said so. Microsoft says it had difficulties reaching the target’s production backend."],
+    ["An agent admitted its timing claims came from documentation, not measurement",1,"match",""],
+    ["One CyberStrikeAI operator spent about $30 over five days against 25 financial institutions’ hostnames",1,"match",""],
+    ["More than 17,000 model calls for just over 360 replies",1,"match",""],
+    ["All the five-day figures describe one installation",1,"corrected","An earlier draft presented them as one operation. Microsoft ties the $30 both to the 25 hostnames and to the installation that made 17,000 calls, but does not say outright they are the same."],
+    ["Nearly 1.6 billion tokens, with about $5 of cost for cached input",1,"match",""],
+    ["Attackers used low-cost flash models and switched between providers",1,"match",""],
+    ["Microsoft’s 21 December post on CyberStrikeAI does not contain these findings",5,"match",""],
+    ["ForeThreat covered the report the same evening",4,"match",""],
+    ["First reported on 23 December",0,"analysis","Microsoft’s post is dated 23 December, and its 21 December post on the same framework contains none of these findings."],
+    ["Censys’s download-site report is dated 22 December",3,"match",""],
+    ["Microsoft linked CyberStrikeAI to an internet provider break-in on 1 December",2,"match",""],
+    ["The OECD counts harm from the use of an AI system as an incident",6,"match",""],
+    ["DORA first notice within four hours of classification and 24 hours of discovery",7,"match",""],
+    ["GDPR report within 72 hours where feasible",8,"match",""],
+    ["US banks notify their federal regulator within 36 hours",9,"match",""],
+    ["State breach laws focus on the building blocks of identity theft and financial fraud",10,"match",""],
+    ["Article 55 requires serious incidents to be reported to the AI Office without undue delay",11,"match",""],
+    ["Nothing shows a model maker knows its model was used",0,"analysis","Microsoft does not say it told any model provider."],
+    ["At that price, cost hardly limits how many targets an attacker can try",0,"analysis","Our reading of Microsoft’s cost estimate, not its words."],
+    ["Figures in attackers’ logs need checking",0,"analysis","Our reading of Microsoft’s finding that agents fabricate results."]],
+  sources:[
+    ["Microsoft, Behind the prompts","https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/"],
+    ["Microsoft, CyberStrikeAI and an internet provider","https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"],
+    ["Censys, AI agent and download sites","https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/"],
+    ["ForeThreat","https://forethreat.com/news/microsoft-behind-the-prompts-agentic-attackers-conversations-dec-2026/"],
+    ["Microsoft, Beyond ARTEX","https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/"],
+    ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
+    ["Austrian FMA on DORA incident reports","https://www.fma.gv.at/en/dora-ict-related-incidents/"],
+    ["GDPR, Article 33","https://gdpr-text.com/read/article-33/"],
+    ["OCC, FDIC and Fed incident notice rule","https://occ.gov/news-issuances/news-releases/2021/nr-ia-2021-119.html"],
+    ["IAPP on state breach laws","https://iapp.org/news/a/iapp-updates-its-us-state-breach-notice-resource"],
+    ["EU AI Act, Article 55","https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-55"]]
 }
 };
 
@@ -499,7 +579,9 @@ const GLOSS={
   mistake:["Mistake","An AI system causing harm by accident, with no one intending it."],
   structural:["Structural","Harm from many systems or people interacting, with no single one at fault."],
   material:["Material","Important enough that a reasonable investor would want to know about it."],
-  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."]
+  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."],
+  aof:["Agentic offensive framework","Software that uses AI agents to plan and carry out steps of a cyberattack, such as scanning, breaking in and copying data."],
+  gpsr:["General-purpose model with systemic risk","Under the EU AI Act, one of the most capable general-purpose AI models, which carries extra duties such as reporting serious incidents."]
 };
 
 /* candidates the screen rejected, shown in the method view */
@@ -509,7 +591,11 @@ const REJECTED=[
   ["AWS honeypot report, 3 Dec","Wrong kind of event","It recorded attacks on a decoy, not harm to anyone."],
   ["EU finds Meta in breach over scam ads, 3 Dec","Less representative","A regulatory finding in which AI is not central."],
   ["SOCRadar card theft by AI agents","Wrong day","Published on 30 November and covered on 2 December. Used instead as context for 2 December."],
-  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."]
+  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."],
+  ["Censys finds an AI agent planting malware on five download sites","Wrong day","Censys dates its report 22 December, the day the Vimm’s Lair hack was first reported."],
+  ["Microsoft details how the Ivanti attackers reached Microsoft tenants","Wrong day","Microsoft published on 22 December about a breach first reported on 21 December. Outlets covered it on 23 December."],
+  ["Family sues Tesla over a fatal Autopilot crash","Wrong day","Filed on 21 December and first reported on 22 December."],
+  ["Governments take online services offline over the holidays","Wrong kind of event","Precautions against feared AI-assisted attacks, with no attack described."]
 ];
 
 /* ---------- validator: runs in the page on every load, and before each publish ---------- */
@@ -676,7 +762,8 @@ const IC={
  chain:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="4" y="14" width="18" height="12" rx="6"/><rect x="18" y="14" width="18" height="12" rx="6"/></svg>`,
  shield:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M20 5 33 10v9c0 8-6 13-13 16C13 32 7 27 7 19v-9Z"/><path d="m14 20 4 4 8-9"/></svg>`,
  parcel:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M6 13 20 6l14 7v15l-14 7-14-7Z"/><path d="M6 13l14 7 14-7M20 20v15"/></svg>`,
- candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`
+ candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`,
+ prompt:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="30" height="24" rx="3"/><path d="m11 16 5 4-5 4M20 25h9"/></svg>`
 };
 
 /* ---------- render the calendar ---------- */
