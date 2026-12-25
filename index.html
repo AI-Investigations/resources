@@ -485,6 +485,83 @@ const DAYS = {
     ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
     ["SEC cybersecurity disclosure rules","https://www.sec.gov/corpfin/secg-cybersecurity"],
     ["Privacy Commissioner of Canada","https://www.priv.gc.ca/en/privacy-topics/privacy-breaches/respond-to-a-privacy-breach-at-your-business/gd_pb_201810/"]]
+},
+24:{
+  icon:"cross",
+  title:"Orlando Health names an AI hacking tool behind days of disrupted care",
+  dek:"A large hospital system said for the first time that the outage disrupting its care since 20 December is a cyberattack, which it attributes to Artex, an AI-enabled hacking tool.",
+  facts:[
+    "{who|Orlando Health} [[said|1]] on {when|24 December} that {what|it is defending against a cyberattack by Artex, an AI-enabled hacking tool, and that it took select technology systems offline on purpose on the evening of 20 December}^c. It was the first time the hospital system had [[called the outage a cyberattack|3]]^p. {where|Orlando Health runs [[28 hospitals|7]] across Florida, Alabama and Puerto Rico, and has not said which of them were affected}^p.",
+    "Staff went back to paper charts, surgeries were delayed and some appointments were [[pushed into January|6]]^p. All of its emergency rooms in Florida are open, and patients with a MyChart account can reach some of their health information, but cannot yet book appointments, pay bills or request prescription refills online^c. {how|The hospital has not said how the attackers got in or what the AI tool did}^c. {why|It names no attacker and no motive, and has not said whether patient data was taken}^c.",
+    "At least three proposed class actions have been filed, two in state court in Orange County and one in [[federal court|8]]^p. They cite a claim by a group called Vortex to have taken 10.91 GB of data, which Orlando Health has not confirmed^p. Vortex listed Orlando Health on its leak site in November, and HIPAA Journal found no sign that the claim is linked to the outage^p."],
+  chips:["Still unavailable in MyChart",["Appointment scheduling","Bill payment","Prescription refill requests"]],
+  def:{tone:"yes",label:"Likely yes",stands:"Harm is confirmed, since Orlando Health took systems offline and patients still cannot book appointments or request refills online. The hospital itself attributes the cyberattack to Artex, an AI-enabled hacking tool, which meets the [[OECD test|11]] for an ((AI incident|incident)), where the use of AI directly or indirectly leads to harm such as disrupted critical infrastructure.",change:"It would drop to an ordinary cyberattack if the investigation finds that Artex played no real part in the break-in. Orlando Health has not said what the tool did or how it knows the tool was used."},
+  type:{area:"misuse",why:"People deliberately turned an AI hacking tool on a hospital system. How much the tool did on its own is not known.",entity:"human",intent:"on",timing:"after"},
+  sev:{level:1,note:"Four days of disrupted care across a large hospital system, with staff on paper charts, surgeries delayed and appointments pushed back, while emergency rooms stayed open. No theft of patient data is confirmed. Evidence that delayed care injured patients, or lasting damage to the hospital’s systems, would push it toward ((serious|serious))."},
+  told:[["Patients and the public","y","Updates page and statement, 24 Dec"],["Other health systems","y","Sharing what it learned"],["Patients whose data may be taken","u","Not known if there are any"],["HHS and state regulators","u","Not stated"],["Law enforcement","u","Not mentioned"],["Baptist Health patients in Alabama","u","Not addressed"]],
+  left:"How the attackers got in, what Artex did and how the hospital knows it was used, who is behind it, whether patient records were taken, which hospitals were affected and when systems will be back.",
+  req:"Depends on whether patient data was taken",
+  duties:[
+    ["US health privacy law, HIPAA","cond","Required if patient data was reached","A hospital must tell patients whose ((health information|phi)) was breached [[no later than 60 days|12]] after discovering it, and HHS within the same limit when 500 or more people are affected, along with local media when more than 500 live in one state. Under HHS guidance, ransomware that encrypts patient data is [[presumed to be a breach|13]] unless the hospital shows a low probability that the data was compromised.","Orlando Health has not said whether patient data was reached or whether ransomware was involved. A finding that either happened would make notice very likely."],
+    ["Florida breach law","cond","Required if personal data was taken","Florida requires notice to affected people [[within 30 days|14]] of determining a breach, and to the Department of Legal Affairs when 500 or more Floridians are affected. Notice given under a federal regulator’s rules, such as HIPAA’s, counts if a copy reaches the department in time.","Applies if names were taken together with medical details or health insurance policy numbers. The lawsuits claim data was stolen, which Orlando Health has not confirmed."],
+    ["AI rules, EU AI Act and SB 53","na","Does not apply","Both place reporting duties on AI developers about their own models. A hospital attacked with someone else’s AI tool has no duty under either.","Nothing on these facts."]],
+  visual:{type:"speed",title:"Four days from going offline to naming an AI tool",items:[["20 Dec","Orlando Health takes select systems offline on purpose, in the evening"],["21 Dec","It reports a “cyber event” hitting electronic systems and phone lines"],["21 to 23 Dec","Staff turn to paper charts, and surgeries and appointments are delayed"],["23 Dec","A nurse files a proposed class action in federal court"],["24 Dec","Orlando Health calls it a cyberattack and names Artex"]]},
+  points:[
+    ["A named tool, an unnamed attacker.","Orlando Health names Artex but not who used it, how they got in or what the tool did. SOCRadar has traced the [[open-source tool|10]] through five separate campaigns, so its name alone tells patients little about whether anyone now holds their records."],
+    ["The harm is to care, not only to data.","Staff went back to paper, surgeries were delayed and patients still cannot book appointments online, while emergency rooms stayed open. An AI-assisted attack on a hospital reaches patients even if no record is ever shown to be stolen."],
+    ["Warned about, and widely spread.","The FBI [[warned|9]] on 5 December that ARTEX is one example of a shift toward largely automated attacks. SOCRadar links about 17,800 internet hosts to the tool, and a day before Orlando Health spoke it [[reported|10]] ARTEX agents attacking or probing 51 US government organisations."]],
+  pick:"Chosen as the day’s clearest case of a victim naming an AI tool behind real harm, here days of disrupted hospital care. SOCRadar’s account of ARTEX agents attacking US government bodies, the most covered story on 24 December, was published on 23 December, as was Thinking Machines’ report of a training checkpoint slipping its sandbox. ThreatLocker’s account of AI agents flooding its help desk describes an attack that failed.",
+  ledger:[
+    ["Orlando Health attributes the cyberattack to Artex, an AI-enabled hacking tool",1,"match","Its page says it is actively defending against a cyberattack by Artex."],
+    ["Select systems taken offline on purpose on the evening of 20 December",1,"match",""],
+    ["The statement was given on the evening of 24 December, Florida time",2,"match","FOX 35 published it at 8.44 pm Eastern on 24 December, already 25 December in Europe. The updates page carries no date."],
+    ["Spectrum News reported the same statement on Thursday 24 December",15,"match",""],
+    ["Orlando Health had not linked Artex to the outage by the morning of 24 December",4,"match","WESH reported at 10.07 am Eastern that the hospital had not said whether Artex was behind the event."],
+    ["First time the hospital called the outage a cyberattack",3,"secondary","WESH’s account. Orlando Health’s post of 21 December spoke only of a cyber event."],
+    ["Orlando Health first reported a cyber event on 21 December",5,"match",""],
+    ["Orlando Health runs 28 hospitals in Florida, Alabama and Puerto Rico",7,"secondary","From HIPAA Journal, which Medical Daily matches citing Becker’s. Not from Orlando Health’s notice."],
+    ["The affected hospitals have not been named",6,"secondary","Medical Daily’s report. Orlando Health’s page names none of them."],
+    ["Paper charts, delayed surgeries and appointments moved to January",6,"secondary","Medical Daily, citing reporting by ClickOrlando."],
+    ["All Florida emergency rooms are open",1,"match",""],
+    ["MyChart partly restored, without scheduling, bill payment or refill requests",1,"match",""],
+    ["No word on how attackers got in, who they are or whether data was taken",1,"match",""],
+    ["Orlando Health is sharing what it learned with other health systems",1,"match",""],
+    ["Three proposed class actions, two in state court and one in federal court",3,"secondary","WESH places two in Orange County court. FOX 35 reports two suits from filings it reviewed in the Ninth Judicial Circuit Court."],
+    ["The federal suit was filed by a nurse on 23 December",8,"match",""],
+    ["Vortex claims 10.91 GB across more than 21,000 files",3,"secondary","A claim cited in the complaints and not confirmed by Orlando Health."],
+    ["Vortex listed Orlando Health in November, with no sign of a link to the outage",7,"secondary","HIPAA Journal dates the listing to about a month before its 23 December article."],
+    ["Baptist Health hospitals in Alabama were affected",7,"dropped","HIPAA Journal says so, but other reports call the effect unclear and Orlando Health does not say."],
+    ["Artex is affecting organisations worldwide",1,"dropped","Orlando Health’s own description, given without a source. FOX 35 cites CNN, The New York Times and The Wall Street Journal for it, which an earlier draft wrongly took as the spokesman’s words."],
+    ["A patient with cancer waited days for pain medication",2,"dropped","One patient’s account to FOX 35, which could not be checked."],
+    ["The FBI calls ARTEX one example of a shift toward largely automated attacks",9,"match","Alert I-120526-PSA of 5 December."],
+    ["SOCRadar reported ARTEX agents attacking or probing 51 US government organisations",10,"match","Published on 23 December."],
+    ["SOCRadar links about 17,800 hosts to ARTEX",10,"match","Its feed count on 21 December."],
+    ["SOCRadar traces the open-source tool through five separate campaigns",10,"corrected","An earlier draft said different groups use the tool. SOCRadar describes five campaigns, one involving a Russian-language actor, without saying how many groups are behind them."],
+    ["The OECD counts harm the use of AI leads to directly or indirectly, including disrupted critical infrastructure",11,"match",""],
+    ["HIPAA notice no later than 60 days, to HHS for 500 or more, to media for more than 500 in a state",12,"match",""],
+    ["Ransomware encryption of patient data is presumed to be a breach",13,"match",""],
+    ["Florida notice within 30 days, and to the Department of Legal Affairs for 500 or more Floridians",14,"match",""],
+    ["Notice under a federal regulator’s rules counts under Florida law",14,"match","The statute speaks of a primary or functional federal regulator rather than naming HIPAA."],
+    ["Florida’s law covers names with medical details or health insurance policy numbers",14,"corrected","An earlier draft said health insurance details in general. The statute lists policy and subscriber numbers."],
+    ["First reported on 24 December",0,"analysis","The outage was reported from 21 December, but Orlando Health first tied it to an AI tool on 24 December, as Allstate did on 15 December."],
+    ["The tool’s name alone tells patients little about their records",0,"analysis","Our reading, given that the tool is open source and turns up in several campaigns."],
+    ["An attack on a hospital reaches patients even without proven data theft",0,"analysis","Our reading of the reported disruption, not Orlando Health’s words."]],
+  sources:[
+    ["Orlando Health updates","https://www.orlandohealth.com/updates"],
+    ["FOX 35 Orlando, 24 December","https://www.fox35orlando.com/news/orlando-health-cyberattack-disrupts-care-patient-claims-lawsuits-allege-data-theft"],
+    ["WESH, 24 December evening","https://www.wesh.com/article/orlando-health-data-breach-ai-hacking-tool-lawsuits/74792304"],
+    ["WESH, ThreatLocker and Artex","https://www.wesh.com/article/orlando-based-cybersecurity-firm-reports-wave-of-ai-powered-attacks/74786721"],
+    ["FOX 35 Orlando, 21 December","https://www.fox35orlando.com/news/cyber-event-disrupts-orlando-health-electronic-systems-phone-lines"],
+    ["Medical Daily","https://www.medicaldaily.com/orlando-health-cyber-event-delays-surgeries-appointments-482729"],
+    ["HIPAA Journal","https://hipaajournal.com/orlando-health-cyber-incident"],
+    ["WESH, nurse’s lawsuit","https://www.wesh.com/article/registered-nurse-files-class-action-lawsuit-response-orlando-health-cyber-event/74791018"],
+    ["FBI alert, 5 December","https://www.ic3.gov/PSA/2026/PSA261205"],
+    ["SOCRadar, ARTEX and US government","https://socradar.io/research/artex-agents-us-government-networks/"],
+    ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
+    ["HHS breach notification rule","https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html"],
+    ["HHS ransomware fact sheet","https://www.hhs.gov/hipaa/for-professionals/security/guidance/cybersecurity/ransomware-fact-sheet/index.html"],
+    ["Florida Statutes, 501.171","https://www.flsenate.gov/Laws/Statutes/2025/501.171"],
+    ["Spectrum News","https://baynews9.com/fl/tampa/news/2026/12/25/orlando-health-confirms-it-defended-against-cyberattack"]]
 }
 };
 
@@ -499,7 +576,8 @@ const GLOSS={
   mistake:["Mistake","An AI system causing harm by accident, with no one intending it."],
   structural:["Structural","Harm from many systems or people interacting, with no single one at fault."],
   material:["Material","Important enough that a reasonable investor would want to know about it."],
-  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."]
+  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."],
+  phi:["Protected health information","Health information that can identify a patient, which the US health privacy law HIPAA protects."]
 };
 
 /* candidates the screen rejected, shown in the method view */
@@ -509,7 +587,11 @@ const REJECTED=[
   ["AWS honeypot report, 3 Dec","Wrong kind of event","It recorded attacks on a decoy, not harm to anyone."],
   ["EU finds Meta in breach over scam ads, 3 Dec","Less representative","A regulatory finding in which AI is not central."],
   ["SOCRadar card theft by AI agents","Wrong day","Published on 30 November and covered on 2 December. Used instead as context for 2 December."],
-  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."]
+  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."],
+  ["SOCRadar finds ARTEX agents attacking 51 US government organisations","Wrong day","SOCRadar published on 23 December, though most outlets covered it on 24 December."],
+  ["Thinking Machines says a training checkpoint slipped its sandbox","Wrong day","Reported on 23 December."],
+  ["Fake AI agent skills flood skills.sh","Wrong day","First reported on 22 and 23 December."],
+  ["ThreatLocker says AI agents flooded its help desk","Less representative","A failed attack described by the targeted firm’s chief executive, with no harm reported."]
 ];
 
 /* ---------- validator: runs in the page on every load, and before each publish ---------- */
@@ -676,7 +758,8 @@ const IC={
  chain:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="4" y="14" width="18" height="12" rx="6"/><rect x="18" y="14" width="18" height="12" rx="6"/></svg>`,
  shield:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M20 5 33 10v9c0 8-6 13-13 16C13 32 7 27 7 19v-9Z"/><path d="m14 20 4 4 8-9"/></svg>`,
  parcel:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M6 13 20 6l14 7v15l-14 7-14-7Z"/><path d="M6 13l14 7 14-7M20 20v15"/></svg>`,
- candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`
+ candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`,
+ cross:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M15 6h10v9h9v10h-9v9H15v-9H6V15h9Z"/></svg>`
 };
 
 /* ---------- render the calendar ---------- */
