@@ -485,6 +485,79 @@ const DAYS = {
     ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
     ["SEC cybersecurity disclosure rules","https://www.sec.gov/corpfin/secg-cybersecurity"],
     ["Privacy Commissioner of Canada","https://www.priv.gc.ca/en/privacy-topics/privacy-breaches/respond-to-a-privacy-breach-at-your-business/gd_pb_201810/"]]
+},
+25:{
+  icon:"suitcase",
+  title:"South Korea’s customs site leaks 860,000 travellers’ data in a suspected AI hack",
+  dek:"South Korea’s customs agency said a hack it believes used AI reached the website travellers use to declare goods, and estimates that names, birth dates and partial passport numbers of about 860,000 people were exposed.",
+  facts:[
+    "{who|Korea Customs Service}, South Korea’s customs agency, [[said|1]] on {when|25 December} that {what|a hack it judges to have used AI reached its website for travellers’ customs declarations and may have exposed the personal data of about 860,000 people}^p. {where|The site, which travellers use to declare goods they bring into the country, has run since 2021 and holds about five years of declarations}^p. Passport numbers were exposed only in part, with six of their nine digits masked^p.",
+    "{how|The public body that runs the site for the agency spotted fast, automated access from outside at about 5 pm on 22 December, and the agency blocked it}^p. [[ZDNet Korea|4]] reports that the intrusion is thought to have begun on 20 December^p. The agency has not said why it believes AI was used, or whether an AI agent acted on its own^p. {why|It names no attacker and no motive}^p.",
+    "The agency’s commissioner chaired an emergency meeting on 24 December^p. On 25 December the agency sent KakaoTalk notices to everyone who may be affected and the leak was reported to the privacy regulator^p. The agency also plans to ask the National Intelligence Service and the Korea Internet & Security Agency for a joint inspection of the system^p."],
+  chips:["Possibly exposed, per the agency",["Names","Dates of birth","First three passport digits","Some declaration details","Number of family members travelling along","Crew status"]],
+  def:{tone:"unclear",label:"Suspected, not shown",stands:"Harm is confirmed, since the agency itself estimates that about 860,000 people’s data was exposed, a privacy harm the [[OECD test|9]] counts. AI’s part rests on the agency’s judgment alone. It has given no reason for that judgment, and the one detail released, fast and automated access, fits ordinary hacking scripts too. It is an ((AI incident|incident)) only if the use of AI led to the harm.",change:"It becomes a likely AI incident if the inspection by the intelligence and internet security agencies finds that AI tools or agents ran or materially helped the break-in. If ordinary hacking tools explain it, it is an ordinary breach."},
+  type:{area:"misuse",why:"People broke into a government website, and the agency believes they used AI to do it. Whether an AI agent acted on its own is not known.",entity:"human",intent:"on",timing:"after"},
+  sev:{level:1,note:"Personal data of about 860,000 people across five years of travel, but no full passport numbers, ID numbers or payment details are reported taken, and no disruption to customs services is reported. Proof that the data is being used for fraud at scale, or that fuller identifiers were taken, would push it toward ((serious|serious))."},
+  told:[["Affected travellers","y","KakaoTalk notices, 25 Dec"],["The public","y","Press release, 25 Dec"],["Privacy regulator","y","Reported, per Korean press"],["Intelligence and internet security agencies","u","A joint inspection is planned"],["Police","u","Not mentioned"],["Foreign travellers","u","Not said whether any are affected"]],
+  left:"Why the agency suspects AI, how the attackers got in, who they are, whether foreign travellers are among those affected, whether the data has surfaced anywhere, and whether the attack is linked to the hack of the K-ETA travel site this month.",
+  req:"Yes, under Korea’s privacy law",
+  duties:[
+    ["Korean privacy law, notice to people","yes","Required, reportedly sent","Korea’s privacy law [[covers public bodies|10]] such as the customs agency. It must tell affected people without delay what was leaked, when and how, what they can do, how it is responding and whom to contact, in principle [[within 72 hours|11]] of learning of the leak. Korean press reports that notices went out on 25 December, three days after the access was spotted.","Whether the notices were on time depends on when the agency knew data had been taken, which it has not said. Their wording has not been published."],
+    ["Korean privacy law, report to the regulator","yes","Required, reportedly filed","A report to the ((Personal Information Protection Commission|pipc)) is due [[within 72 hours|10]] when 1,000 or more people are affected, or when the leak came through unauthorised access from outside. Both apply here, and Korean press reports that a report was filed.","Only the regulator can confirm the filing and its date. Missing the notice or report duties can bring fines of up to 30 million won."],
+    ["AI rules, Korea’s AI Basic Act","na","Does not apply","The Act, in force since [[22 January 2026|12]], sets duties such as labelling AI-generated content and managing the risks of the largest models, for businesses that develop AI or build it into their products. It puts no duty on an agency attacked with someone else’s AI.","Nothing on these facts."]],
+  visual:{type:"speed",title:"From the first intrusion to telling travellers",items:[["2021","The declaration site opens and begins storing travellers’ data"],["20 Dec","The intrusion is thought to begin, per ZDNet Korea"],["22 Dec, ≈5 pm","The operator spots fast, automated access from outside, and it is blocked"],["24 Dec","The commissioner chairs an emergency meeting"],["25 Dec","The agency goes public, travellers are notified and the leak is reported to the regulator"]]},
+  points:[
+    ["“AI” is a judgment, not yet a finding.","The agency has not said why it suspects AI, and the only detail released, fast and automated access, also fits ordinary hacking scripts. [[AI Times|5]] notes it has not said whether AI helped a human-run attack or an agent acted alone."],
+    ["Partial data still feeds scams.","Names, birth dates and travel declarations are enough for a convincing fake customs message. The site’s operator [[warns|6]] that customs never sends links asking people to install an app, enter personal details or transfer money."],
+    ["Travellers’ data, twice in two weeks.","On 13 December hackers reached [[K-ETA|7]], South Korea’s online travel authorisation site, where about 12,000 foreign nationals’ data may have been exposed, and Reuters places the customs hack in a wave of attacks on Korean banks, the state utility and the justice ministry. No link between the cases has been shown."]],
+  pick:"Chosen as the day’s most widely covered AI incident with confirmed harm, first announced by the agency on 25 December. PaperCut’s warning of AI-assisted attacks on its print servers and HelloFresh’s notice of a breach by “AI powered methods” were both published on 24 December, as was the Amsterdam court’s ban on Meta’s camera glasses.",
+  ledger:[
+    ["The agency announced the breach on 25 December",1,"match","Reuters reports the agency spoke on Friday 25 December."],
+    ["The earliest report found appeared at 2.46 pm Korean time on 25 December",2,"match","Seoul Economic Daily’s flash cites the agency’s press release of the same day."],
+    ["About 860,000 people’s data may have been exposed",1,"secondary","From the agency’s press release as reported by Reuters and Korean outlets. The release itself could not be retrieved."],
+    ["The agency judges the hack to have used AI",3,"secondary","eToday quotes the release as judging the access to be hacking that used AI. AI Times calls it suspected."],
+    ["Names, birth dates, first three passport digits, some declaration details, family members and crew status",1,"secondary","Reuters and eToday list the same six items."],
+    ["Six of nine passport digits were masked",4,"corrected","An earlier draft also credited eToday, which does not mention masking. ZDNet Korea says the last six digits were hidden with asterisks."],
+    ["The site has run since 2021 and holds about five years of data",4,"secondary","ZDNet Korea."],
+    ["Travellers use the service to declare goods they bring in",8,"match","The agency’s 2022 release on mobile declarations for arriving travellers."],
+    ["Fast, automated access spotted at about 5 pm on 22 December by the site’s operator",4,"secondary","ZDNet Korea, which withholds the technique."],
+    ["The intrusion is thought to have begun on 20 December",4,"secondary","ZDNet Korea gives the 20th without a month. December is our reading."],
+    ["The agency has not explained why it believes AI was used",1,"secondary","Reuters."],
+    ["Not confirmed whether an AI agent acted on its own",5,"secondary","AI Times."],
+    ["No attacker or motive named",1,"secondary","Reuters says no suspects were identified. No report gives a motive."],
+    ["Emergency meeting chaired by the commissioner on 24 December",3,"secondary","eToday and ZDNet Korea."],
+    ["KakaoTalk notices sent on 25 December",3,"secondary","eToday and AI Times say they were sent that day. ZDNet Korea says they were being sent, and Reuters that the agency plans to notify people."],
+    ["The leak was reported to the privacy regulator",5,"secondary","AI Times says the agency reported on 25 December. ZDNet Korea says the site’s operator reported it."],
+    ["A joint inspection by the National Intelligence Service and KISA is planned",1,"corrected","An earlier draft said the agency was already seeking one. Reuters and eToday both describe the request as planned."],
+    ["The operator warns that customs never sends links asking for an app, details or money",6,"secondary","TNW attributes the advice to the site’s operator without saying where it was given."],
+    ["K-ETA breach on 13 December, about 12,000 foreign nationals",7,"match","JoongAng Daily dates the attack to the Sunday before its 14 December report. Its figure is an estimate."],
+    ["K-ETA described as the Justice Ministry’s site",7,"corrected","An earlier draft called it the Justice Ministry’s site. JoongAng Daily says only that the ministry is investigating."],
+    ["A wave of attacks on banks, the state utility and the justice ministry",1,"match",""],
+    ["OECD counts harm the use of AI leads to, including breaches of laws protecting fundamental rights",9,"match",""],
+    ["Korea’s privacy law covers public institutions",10,"match",""],
+    ["Report to the regulator within 72 hours for 1,000 or more people or outside access",10,"match",""],
+    ["Fines of up to 30 million won for missing notice or report duties",10,"match",""],
+    ["Notice to affected people in principle within 72 hours",11,"match",""],
+    ["The AI Basic Act took effect on 22 January 2026",12,"match",""],
+    ["Fast, automated access fits ordinary hacking scripts too",0,"analysis","Our reading. The agency has not said what made it suspect AI."],
+    ["Partial data is enough for convincing scam messages",0,"analysis","Our reading of the data listed."],
+    ["The AI Basic Act puts no duty on an agency attacked with AI",0,"analysis","Cooley’s overview describes no such duty. Our reading of who the Act covers."],
+    ["First reported on 25 December",0,"analysis","The access was spotted on 22 December, but no report of it appears before the agency’s release on 25 December."],
+    ["The hackers used Artex, the AI tool behind other attacks this month",6,"dropped","TNW notes that CrowdStrike tied Artex to Korean bank breaches, but the customs agency has not said which tools it suspects."],
+    ["Foreign travellers are among those affected",0,"dropped","Plausible, since arriving travellers of any nationality declare goods, but no report says so."]],
+  sources:[
+    ["Reuters via Yahoo News","https://www.yahoo.com/news/world/articles/south-korea-customs-agency-says-060259808.html"],
+    ["Seoul Economic Daily, first flash","https://m.sedaily.com/article/20131074"],
+    ["eToday","https://www.etoday.co.kr/news/view/2665363"],
+    ["ZDNet Korea","https://zdnet.co.kr/view/?no=20261225215652"],
+    ["AI Times","https://www.aitimes.com/news/articleView.html?idxno=218874"],
+    ["TNW","https://thenextweb.com/news/south-korea-customs-hack-ai-860000-travellers"],
+    ["Korea JoongAng Daily, K-ETA breach","https://www.koreajoongangdaily.com/korea/koreas-online-travel-authorization-breach-may-have-exposed-data-of-12000-foreign-nationals/13022832"],
+    ["Korea Customs Service, mobile declarations, 2022","https://korea.kr/news/pressReleaseView.do?newsId=156518604"],
+    ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
+    ["Mondaq, PIPA breach duties","https://www.mondaq.com/privacy-protection/1725074/data-controllers-obligations-under-the-personal-information-protection-act-in-data-breaches-and-the-legal-consequences-of-violations"],
+    ["Baker McKenzie, Korea breach notice","https://resourcehub.bakermckenzie.com/en/resources/global-data-and-cyber-handbook/asia-pacific/south-korea/topics/security-requirements-and-breach-notification"],
+    ["Cooley, Korea’s AI Basic Act","https://www.cooley.com/news/insight/2026/2026-01-27-south-koreas-ai-basic-act-overview-and-key-takeaways"]]
 }
 };
 
@@ -499,7 +572,8 @@ const GLOSS={
   mistake:["Mistake","An AI system causing harm by accident, with no one intending it."],
   structural:["Structural","Harm from many systems or people interacting, with no single one at fault."],
   material:["Material","Important enough that a reasonable investor would want to know about it."],
-  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."]
+  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."],
+  pipc:["Personal Information Protection Commission","South Korea’s privacy regulator, which receives breach reports under the country’s Personal Information Protection Act."]
 };
 
 /* candidates the screen rejected, shown in the method view */
@@ -509,7 +583,11 @@ const REJECTED=[
   ["AWS honeypot report, 3 Dec","Wrong kind of event","It recorded attacks on a decoy, not harm to anyone."],
   ["EU finds Meta in breach over scam ads, 3 Dec","Less representative","A regulatory finding in which AI is not central."],
   ["SOCRadar card theft by AI agents","Wrong day","Published on 30 November and covered on 2 December. Used instead as context for 2 December."],
-  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."]
+  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."],
+  ["PaperCut warns of AI-assisted attacks on its print servers","Wrong day","PaperCut’s advisory and the first reports are dated 24 December."],
+  ["HelloFresh says attackers used AI-powered methods to reach customer data","Wrong day","Announced on 24 December, after the company learned of it on 21 December."],
+  ["Amsterdam court bans sales of Meta’s camera glasses","Wrong day","The ruling and its coverage came on 24 December, and AI is not central to the privacy finding."],
+  ["Study finds chatbots drop safe medical advice when patients push back","Wrong kind of event","A study of simulated conversations published in Science on 24 December, with no real person harmed."]
 ];
 
 /* ---------- validator: runs in the page on every load, and before each publish ---------- */
@@ -676,7 +754,8 @@ const IC={
  chain:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="4" y="14" width="18" height="12" rx="6"/><rect x="18" y="14" width="18" height="12" rx="6"/></svg>`,
  shield:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M20 5 33 10v9c0 8-6 13-13 16C13 32 7 27 7 19v-9Z"/><path d="m14 20 4 4 8-9"/></svg>`,
  parcel:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M6 13 20 6l14 7v15l-14 7-14-7Z"/><path d="M6 13l14 7 14-7M20 20v15"/></svg>`,
- candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`
+ candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`,
+ suitcase:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><rect x="6" y="13" width="28" height="20" rx="3"/><path d="M15 13V8h10v5M6 21h28"/></svg>`
 };
 
 /* ---------- render the calendar ---------- */
