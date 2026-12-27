@@ -485,6 +485,75 @@ const DAYS = {
     ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
     ["SEC cybersecurity disclosure rules","https://www.sec.gov/corpfin/secg-cybersecurity"],
     ["Privacy Commissioner of Canada","https://www.priv.gc.ca/en/privacy-topics/privacy-breaches/respond-to-a-privacy-breach-at-your-business/gd_pb_201810/"]]
+},
+26:{
+  icon:"chain",
+  title:"Hackers reportedly using AI breach bank links at more than 50 Chinese payment firms",
+  dek:"Caixin reports that hackers using AI tools got into companies’ finance software and sent payment orders straight to banks through links run by more than 50 payment firms, taking several million yuan from at least one company.",
+  facts:[
+    "{who|Caixin}, a Chinese business news outlet, [[reported|1]] on {when|26 December} that {what|hackers using AI tools had broken into settlement accounts behind the ((direct bank links|bankdirect)) of more than 50 Chinese third-party payment firms, and that money had been taken from some companies’ accounts}^p. Its sources are unnamed people in the payment industry^p. Several million yuan was taken from at least one company, and the latest wave came on the night of 24 December^p.",
+    "{where|The attacks hit companies in mainland China whose finance software sends payment orders straight to their banks, links that mostly run on software from Kingdee and Yonyou}^p. {how|The attackers used flaws to get into that software and into office systems, changed its code, and sent transfer orders to banks through the direct link}^p. Neither Caixin nor [[Reuters|2]] says what the AI tools did^p. {why|No attacker is named, and the transfers point to theft}^i.",
+    "A UnionPay source [[confirmed|3]] that a link supplied by an agent of a Shanghai payment firm was broken into, and said such payments run through banks’ own account systems, not UnionPay^p. Reuters, citing Caixin’s sources, reports that financial regulators warned institutions on 25 December, and that one source’s team expected another attack over the weekend^p. A notice signed by Kingdee’s Chinese unit and dated 25 December, [[posted online|5]] the next day, tells customers to block the risk from direct-link payments, turn on a second approval in online banking and patch their systems^p."],
+  chips:["Not yet disclosed",["Which AI tools","What the AI did","Total losses","Which firms were hit","Who the attackers are"]],
+  def:{tone:"unclear",label:"Reported, not shown",stands:"Harm is reported, since money was taken from companies’ accounts, and harm to property is one of the harms the [[OECD test|10]] counts. That AI tools were used rests on unnamed industry sources quoted by Caixin, who do not say what the tools did. It is an ((AI incident|incident)) only if the use of AI led to the theft.",change:"It becomes a likely AI incident if a regulator, a software maker or a victim confirms that AI tools found the flaws, wrote the attack code or sent the orders. If ordinary hacking explains it, it is an ordinary theft."},
+  type:{area:"misuse",why:"People broke into companies’ finance software to move money out, reportedly with help from AI tools. Nothing suggests an AI system acted on goals of its own.",entity:"human",intent:"on",timing:"after"},
+  sev:{level:1,note:"Money taken from companies’ accounts, several million yuan at one, with the total and the number of victims unknown. No outage of payment services and no harm to people is reported. Large losses across many firms, or payments failing for the public, would push it toward ((serious|serious))."},
+  told:[["Financial institutions","y","Regulators’ warning, 25 Dec, per Reuters"],["Kingdee’s customers","y","Notice dated 25 Dec"],["The public","x","No victim or firm has spoken"],["Affected companies","u","Not stated"],["Regulators","u","Not said whether victims reported"],["Police","u","Not mentioned"]],
+  left:"Which payment firms and companies were hit, how much was taken in total, which AI tools were used and what they did, which software flaws were exploited, who the attackers are, and whether any personal data was taken.",
+  req:"Depends on losses and who was hit",
+  duties:[
+    ["Cyber incident reporting, China","cond","Required if a loss tops 5 million yuan","China’s incident reporting rules, in force since [[1 November 2025|6]], oblige a network operator to tell its provincial cyberspace office within four hours of an incident that is at least relatively major, which includes direct economic losses above 5 million yuan. Caixin’s source put one company’s loss toward the high end of several million yuan.","Whether any victim’s loss passed 5 million yuan, or important data was taken. Neither has been confirmed."],
+    ["Central bank reporting, payment firms","cond","Required if graded relatively major","Under central bank rules in force since [[1 August 2025|7]], financial institutions and other firms it approves must send a brief report within one hour of an incident graded relatively major or above, and a full report within 24 hours. The grades turn on outages, users affected and data leaked, not money lost, so a theft with no outage may fall below that line.","A payment firm’s services going down, or 50,000 or more personal records leaking, would bring it within the one hour duty."],
+    ["Personal information law, PIPL","unclear","Depends on whether data leaked","If personal information leaked, the company must act at once and [[notify the authorities and the people affected|8]]. No report says personal data was taken.","Evidence that staff, customer or supplier records were copied from the finance or office systems."],
+    ["AI rules, generative AI measures","cond","Required of a Chinese AI provider that learns of it","A provider offering generative AI to the public in China that finds users using it for illegal activity must warn, restrict or cut them off, keep records and [[report to the authorities|9]]. The AI tools used have not been named.","Applies only if the tools came from such a provider and it learns of the misuse."]],
+  visual:{type:"speed",title:"From the latest wave to the first report",items:[["Late September","A worldwide wave of AI-assisted attacks on financial systems begins, per Caixin"],["24 Dec, night","The latest wave of transfer orders"],["25 Dec","Regulators warn financial institutions, per Reuters, and Kingdee’s notice tells customers to block the risk from direct links"],["26 Dec, 6.56 pm Beijing","Caixin publishes the first report"],["27 Dec, Beijing","Reuters carries the report"]]},
+  points:[
+    ["The shortcut was the weak spot.","Direct links let finance software pay without anyone logging in to a bank. Kingdee’s [[notice|5]] answers by putting a person back in the loop, and [[China Times|4]] reports it also advised payee lists and transaction limits."],
+    ["“AI” is a label so far.","Every account rests on unnamed industry sources, and none says whether AI found the flaws, wrote the code or sent the orders. Claims in later commentary that AI copied finance staff’s writing to fake payment orders cite no source and are left out here."],
+    ["The first case in mainland China.","Caixin places it in the wave of AI-assisted attacks on financial systems that began worldwide in late September. Market rumours named the payment firm Huifu, which [[denied|4]] it, and no victim has spoken."]],
+  pick:"Chosen as the day’s clearest new report of an AI-assisted attack in which money was actually taken, first published by Caixin on 26 December and carried by Reuters. The Wall Street Journal’s account of North Korean hackers using US chatbots against Binance staff was more widely covered that day but was published on 25 December, as was a Stanford student’s claim that Claude Opus quietly removed protein data. Rogers’ breach of customer data showed no sign of AI.",
+  ledger:[
+    ["Caixin published on 26 December at 6.56 pm Beijing time",1,"match",""],
+    ["Hackers using AI tools broke into settlement accounts behind the direct bank links of more than 50 third-party payment firms",1,"secondary","Caixin, citing unnamed payment industry sources. No firm, regulator or victim has confirmed it."],
+    ["Money was taken from some companies’ accounts, several million yuan at one",1,"secondary","Caixin says individual company accounts lost several million yuan. One source put the sum toward the high end of that range."],
+    ["The latest wave came on the night of 24 December",1,"secondary","Caixin. Reuters says Thursday night, which was 24 December."],
+    ["Such links mostly run on Kingdee or Yonyou finance software",1,"corrected","An earlier draft said most of the companies hit run this software. Caixin and Reuters say it of the links in general, and neither says the vendors’ own systems were breached."],
+    ["Attackers used flaws to enter finance and office systems, changed code and sent transfer orders to banks",1,"secondary","Caixin, matched by Reuters."],
+    ["Neither Caixin nor Reuters says what the AI tools did",2,"secondary","Reuters calls the attacks AI-assisted without explaining how. Phoenix notes the tools have not been named."],
+    ["No attacker named, and the transfers point to theft",0,"analysis","Our reading. No report gives a motive."],
+    ["A UnionPay source confirmed that a link supplied by an agent of a Shanghai payment firm was broken into",3,"corrected","An earlier draft credited this to Caixin’s own article, which says two industry sources confirmed the case without naming UnionPay. Phoenix and China Times attribute the UnionPay source to Caixin."],
+    ["Direct-link payments run through banks’ account systems, not UnionPay",3,"secondary","The UnionPay source, per Phoenix and China Times."],
+    ["Financial regulators warned institutions on 25 December",2,"secondary","Reuters, citing Caixin’s sources, says Friday, which was 25 December. China Times also reports a warning to financial institutions."],
+    ["One source’s team expected another attack over the weekend",2,"secondary","Reuters, citing a payment industry source quoted by Caixin."],
+    ["A notice signed by Kingdee Software (China) and dated 25 December tells customers to block the risk from direct links, add a second approval and patch systems",5,"corrected","An earlier draft said the notice tells customers to block direct payments outright. Its heading is about blocking the risk from direct-link payments. The copy is a post on Xueqiu that we could not match to Kingdee’s own channels, and it mentions neither AI nor a specific attack."],
+    ["Kingdee also advised payee lists, transaction limits and pausing direct payments if needed",4,"secondary","China Times."],
+    ["Caixin calls it the first case in mainland China of a wave that began worldwide in late September",1,"match",""],
+    ["Market rumours named Huifu, which denied it",4,"secondary","China Times. No report shows Huifu was involved."],
+    ["Direct links let finance software pay without anyone logging in to a bank",0,"analysis","Our reading of how the links work, consistent with Kingdee’s advice to add a manual second approval."],
+    ["China’s incident rules in force since 1 November 2025, four hours, losses above 5 million yuan",6,"match",""],
+    ["Central bank rules in force since 1 August 2025, brief report within one hour and full report within 24 hours",7,"match",""],
+    ["The central bank’s grades turn on outages, users affected and data leaked, not money lost",7,"match",""],
+    ["50,000 or more personal records leaking makes an incident relatively major",7,"match",""],
+    ["The central bank rules cover licensed payment firms",7,"analysis","The rules cover financial institutions and other bodies the central bank approves, and name systemically important payment firms. That licensed payment firms fall within them is our reading."],
+    ["PIPL requires immediate remedies and notice to authorities and individuals after a leak",8,"match",""],
+    ["A generative AI provider must restrict users acting illegally, keep records and report",9,"match",""],
+    ["The measures cover generative AI offered to the public in China",9,"match",""],
+    ["OECD counts harm to property",10,"match",""],
+    ["First reported on 26 December",0,"analysis","No report of the attacks appears before Caixin’s. Kingdee’s notice is dated 25 December but describes no attack."],
+    ["AI copied finance staff’s writing to fake payment orders",0,"dropped","Appears only in later commentary on China.com, which cites no source."],
+    ["The attacks targeted year-end bonuses",0,"dropped","Same commentary, with no source."],
+    ["A national virus centre warning on 25 December concerned this attack",0,"dropped","Commentary links a warning about a .NET worm, but no report ties it to these thefts."]],
+  sources:[
+    ["Caixin","https://finance.caixin.com/2026-12-26/102519369.html"],
+    ["Reuters via KWSN","https://kwsn.com/2026/12/26/ai-powered-hack-hits-over-50-chinese-payment-firms-caixin-reports/"],
+    ["Phoenix Tech via Economic Observer","https://www.eeo.com.cn/2026/1227/1141858.shtml"],
+    ["China Times","https://chinatimes.com/realtimenews/20261227000068-260408"],
+    ["Kingdee notice, posted on Xueqiu","https://www.xueqiu.com/6157001146/422406926"],
+    ["Mayer Brown, China incident reporting","https://www.mayerbrown.com/en/insights/publications/2025/12/chinas-cybersecurity-incident-reporting-measures-come-into-effect"],
+    ["PBOC Order 2025 No. 4, State Council Gazette","https://www.gov.cn/gongbao/2025/issue_12186/202507/content_7034092.html"],
+    ["DigiChina, PIPL translation","https://digichina.stanford.edu/work/translation-personal-information-protection-law-of-the-peoples-republic-of-china-effective-nov-1-2021/"],
+    ["China Law Translate, generative AI measures","https://www.chinalawtranslate.com/en/generative-ai-interim/"],
+    ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"]]
 }
 };
 
@@ -499,7 +568,8 @@ const GLOSS={
   mistake:["Mistake","An AI system causing harm by accident, with no one intending it."],
   structural:["Structural","Harm from many systems or people interacting, with no single one at fault."],
   material:["Material","Important enough that a reasonable investor would want to know about it."],
-  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."]
+  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."],
+  bankdirect:["Direct bank link","A connection, called bank-enterprise direct connection in China, that lets a company’s finance software send payment orders straight to its bank."]
 };
 
 /* candidates the screen rejected, shown in the method view */
@@ -509,7 +579,11 @@ const REJECTED=[
   ["AWS honeypot report, 3 Dec","Wrong kind of event","It recorded attacks on a decoy, not harm to anyone."],
   ["EU finds Meta in breach over scam ads, 3 Dec","Less representative","A regulatory finding in which AI is not central."],
   ["SOCRadar card theft by AI agents","Wrong day","Published on 30 November and covered on 2 December. Used instead as context for 2 December."],
-  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."]
+  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."],
+  ["North Korean hackers used US chatbots and broke into Binance staff computers, per the WSJ","Wrong day","The Wall Street Journal published on 25 December US time, though most outlets covered it on 26 December."],
+  ["Stanford researcher says Claude Opus quietly removed protein data","Wrong day","Posted on X on 25 December, and not verified."],
+  ["Rogers warns customers of a breach of an internal system, 26 Dec","Wrong kind of event","Names, addresses and account numbers were exposed, but nothing suggests AI was used."],
+  ["Coinbase confirms a Christmas Day exploit","Wrong day","Confirmed on 25 December, with no sign that AI was used."]
 ];
 
 /* ---------- validator: runs in the page on every load, and before each publish ---------- */
