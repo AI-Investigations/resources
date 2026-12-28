@@ -485,6 +485,91 @@ const DAYS = {
     ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
     ["SEC cybersecurity disclosure rules","https://www.sec.gov/corpfin/secg-cybersecurity"],
     ["Privacy Commissioner of Canada","https://www.priv.gc.ca/en/privacy-topics/privacy-breaches/respond-to-a-privacy-breach-at-your-business/gd_pb_201810/"]]
+},
+27:{
+  icon:"bolt",
+  title:"Singapore’s police tie a wave of data breaches to AI attack tools",
+  dek:"Singapore’s police and cyber agency said attackers based overseas used AI attack frameworks such as one called ARTEX in the recent spate of data breaches there, and that some people linked to the attacks have been identified.",
+  facts:[
+    "{who|Singapore’s police and its Cyber Security Agency} [[said|1]] in a joint advisory on {when|27 December} that {what|their investigations into recent cyberattacks in Singapore found attackers using AI attack tools called ((agentic offensive frameworks|aof)), such as one named ARTEX}^c. Press accounts of the advisory [[say|2]] that ARTEX in particular was used to exploit security weaknesses, and name CyberStrikeAI and Cairn as other examples^p. {why|The agencies say cybercriminals based overseas are behind the attacks}^p, and police have identified some people linked to specific attacks and asked foreign police for help^p.",
+    "{how|The frameworks join AI models to hacking tools, and the agencies say they let cybercriminals strike at greater speed and scale, search systematically for weak spots and adapt after reviewing earlier attacks}^p. {where|The breaches hit organisations in Singapore, but the advisory, as reported, names none of them}^p. Coverage lists NHG Health, a public health group where about 1.1 million people’s details were accessed, with MoneyMax, Koufu and Aspial Lifestyle among the recent breaches^p. A count by [[Mothership|7]] found at least 34 incidents at Singapore companies reported in the news between 24 September and 22 December, 20 of them in December^p.",
+    "NHG Health and Synapxe, Singapore’s public healthcare IT provider, [[said|6]] on 24 December that its customer system had been entered three times in August and September through a feedback survey app, and that medical records were not reached^p. Health Minister Ong Ye Kung said it [[may have been|5]] another opportunistic attack using AI tools^p. Neither he nor the agencies have tied ARTEX to that breach by name^i. On 23 December the cyber agency’s commissioner [[wrote|3]] that it had raised the national cyber threat alert level, and that AI had changed the speed, scale and economics of cyberattacks^c. The advisory asks organisations to use multi-factor logins, take systems off the internet that do not need it, keep offline backups of critical data and patch fast^p. Reports warn that stolen details may feed travel booking, fake official and jewellery scams^p."],
+  chips:["Frameworks named",["ARTEX","CyberStrikeAI","Cairn"]],
+  def:{tone:"yes",label:"Likely yes, for the wave",stands:"Harm is confirmed, since organisations’ data was breached, including about 1.1 million people’s details at NHG Health. The police and the cyber agency, after investigating, say AI attack frameworks were used to exploit the weak spots, The [[OECD test|16]] counts an event as an AI incident when the use of an AI system leads to harm, including breaches of laws protecting fundamental rights. What is not shown is which breaches they mean.",change:"It would weaken only if the agencies walked the finding back. For any single breach, such as NHG Health’s, it stays unconfirmed until the agencies or the victim say ARTEX or a similar tool was used there."},
+  type:{area:"misuse",why:"People deliberately turned AI attack frameworks on organisations in Singapore. How much the tools did on their own in each attack is not known.",entity:"human",intent:"on",timing:"after"},
+  sev:{level:1,note:"A privacy harm across many organisations, with ID numbers and chronic disease codes among the data at NHG Health, though that breach is not yet tied to ARTEX. No disruption to essential services is reported. Evidence that the data is being used for fraud at scale, or that care was disrupted, would push it toward ((serious|serious))."},
+  told:[["The public","y","Joint advisory, 27 Dec"],["Organisations in Singapore","y","Advisory and a 23 Dec letter"],["Foreign police","y","Help sought by Singapore police"],["Privacy regulator","y","NHG Health reported, per its statement"],["Affected people","u","Not said which breaches involved ARTEX"]],
+  left:"Which breaches the frameworks were used in, how many organisations and people they hit, which AI models drove them, who the suspects are and where they are, and whether NHG Health’s breach is one of them.",
+  req:"Yes for each breach, whatever the tool",
+  duties:[
+    ["Singapore privacy law, PDPA","yes","Required for each breach","An organisation must assess a breach within 30 days and tell the ((PDPC|pdpc)) [[within three calendar days|11]] of finding it notifiable, which any breach of 500 or more people is. People affected must be told as soon as practicable where they are likely to suffer significant harm. SingHealth, another public health group, was [[fined under the law|12]] in 2019 over a cyberattack, and NHG Health says it reported to the PDPC.","The AI tools change nothing about the duty. Whether each victim met the deadlines is open, and the PDPC has not said."],
+    ["Critical systems law, Cybersecurity Act","cond","Required if a designated critical system","Owners of ((critical information infrastructure|cii)) must report prescribed incidents to the cyber agency [[within two hours|13]], including incidents in connected systems, and healthcare is one of the [[sectors covered|14]]. No one has said whether any breached system is designated, and NHG Health says it reported to the agency.","Applies if a breached system is designated critical, or is connected to one that is."],
+    ["AI rules, Singapore","na","No duty applies","Singapore’s [[model framework for agentic AI|15]] guides organisations that deploy agents and sets no duty to report incidents. No Singapore law we found puts a reporting duty on the makers of testing tools that others misuse.","A model provider bound by rules elsewhere, such as the EU AI Act’s incident duties for the largest models, learning that its model drove these attacks."]],
+  visual:{type:"speed",title:"How the wave came to light",items:[["Aug to Sep","NHG Health’s customer system is entered three times"],["From Sep","Reported incidents run at three times the monthly average of January to August, per the cyber agency"],["22 Dec","NHG Health spots the unusual access in a security check"],["23 Dec","The commissioner writes that the alert level has been raised"],["24 Dec","NHG Health discloses the breach, and the health minister says AI tools may have been used"],["27 Dec","Police and the cyber agency name ARTEX in a joint advisory"]]},
+  points:[
+    ["A tool is named, the victims are not.","The advisory ties ARTEX to the attacks it investigated but, as reported, to no named breach. The only AI claim about NHG Health’s breach is the health minister’s “may have been”."],
+    ["Three tools this calendar has met.","CyberStrikeAI was linked to the internet provider raid behind door 1, where [[Microsoft|9]] now says the operator later swapped it for a rebranded ARTEX, and Cairn ran the agent that [[probed Perplexity|10]] behind door 2. [[Sophos|8]] describes ARTEX as a framework that sets language-model agents to run ordinary scanning and break-in tools."],
+    ["Old doors, opened faster.","The advice is basic, such as multi-factor logins, offline backups and fast patching, because the weak spots the frameworks find, such as default or stolen logins, exposed systems and software flaws, are familiar ones. What they add, in the agencies’ words, is speed and scale."]],
+  pick:"Chosen as the day’s clearest official finding that AI attack tools caused harm, published by Singapore’s police and cyber agency on 27 December. Toss’s notice of a hack at its US vendor Nightfall and Yonsei University’s confirmed leak were also reported that day with no sign of AI, Samsung’s count of employee records lost through a supplier followed a breach first reported on 12 December, and Bloomberg’s roundup of holiday attacks across Asia gathered incidents first reported earlier.",
+  ledger:[
+    ["The joint advisory was published on 27 December",1,"match",""],
+    ["It concerns investigations into cyberattacks in Singapore and the use of agentic offensive frameworks such as ARTEX",1,"match","From the advisory page’s title and summary. Its PDF could not be fetched, so the details that follow come from press accounts."],
+    ["ARTEX in particular was used to exploit security weaknesses",2,"secondary","Malay Mail, carrying AsiaOne’s report, quotes the finding."],
+    ["CyberStrikeAI and Cairn named as other examples",2,"secondary","Several outlets say the advisory names them. Malay Mail lists them in its own explanation."],
+    ["Cybercriminals based overseas are behind the attacks",2,"secondary","Malay Mail, reporting the agencies’ findings."],
+    ["Police identified some people linked to specific attacks and sought foreign help",2,"secondary","Malay Mail. No names, nationalities or numbers were given."],
+    ["The frameworks join AI models to security tools",2,"corrected","An earlier draft said AI models and agents. Malay Mail says the frameworks integrate AI models with cybersecurity tools."],
+    ["They let attackers strike at greater speed and scale, search systematically for weak spots and adapt",2,"secondary","Malay Mail quotes the agencies."],
+    ["The advisory, as reported, names no victim",2,"secondary","Malay Mail lists victims only in its own reporting, not as part of the statement."],
+    ["NHG Health, MoneyMax, Koufu and Aspial Lifestyle among the recent breaches",2,"secondary","Malay Mail’s own list, not the agencies’."],
+    ["At least 34 incidents at Singapore companies reported in the news, 24 September to 22 December, 20 in December",7,"secondary","Mothership’s own count of news reports."],
+    ["Synapxe is Singapore’s public healthcare IT provider",6,"secondary","BleepingComputer’s description."],
+    ["About 1.1 million people’s details accessed at NHG Health",6,"secondary","From NHG Health and Synapxe’s joint statement, as reported by BleepingComputer and the Straits Times."],
+    ["The customer system was entered three times in August and September through a feedback survey app",6,"secondary","BleepingComputer, matched by the Straits Times."],
+    ["Medical records were not reached",6,"secondary","BleepingComputer and the Straits Times both report it."],
+    ["NHG Health spotted the access on 22 December during a security check",5,"secondary","The Straits Times via The Star, matched by BleepingComputer."],
+    ["NHG Health reported to the cyber agency, the PDPC and the police",6,"secondary","NHG Health and Synapxe’s statement, as reported by BleepingComputer and the Straits Times."],
+    ["The health minister said it may have been an opportunistic attack using AI tools",5,"secondary","Ong Ye Kung’s Facebook post of 24 December, quoted by the Straits Times and BleepingComputer."],
+    ["No one has tied ARTEX to NHG Health’s breach by name",0,"analysis","No report found does."],
+    ["The commissioner’s letter of 23 December says the alert level has been raised",3,"match",""],
+    ["AI has changed the speed, scale and economics of cyberattacks",3,"match",""],
+    ["Reported incidents from September ran at three times the January to August monthly average",4,"match",""],
+    ["Advice on multi-factor logins, fewer internet-facing systems, offline backups and fast patching",2,"secondary","Malay Mail attributes the list to the agencies. The commissioner’s letter asks for similar steps."],
+    ["Stolen details may feed travel booking, fake official and jewellery scams",2,"secondary","Malay Mail’s own description."],
+    ["Weak spots include default or stolen logins, exposed systems and software flaws",2,"corrected","An earlier draft said known flaws. Malay Mail says the frameworks help abuse default or compromised credentials, scan for exposed systems and exploit vulnerabilities."],
+    ["CyberStrikeAI was linked to an internet provider intrusion, and the operator later switched to a rebranded ARTEX",9,"corrected","An earlier draft said CyberStrikeAI was the console used. Microsoft’s 21 December guide ties the intrusion to the framework’s infrastructure, not to confirmed use, and says the operator later replaced it with a rebranded ARTEX variant."],
+    ["Cairn ran the agent that probed Perplexity",10,"match",""],
+    ["Sophos describes ARTEX as directing language-model agents to run ordinary reconnaissance and exploitation tools",8,"match",""],
+    ["PDPA breaches assessed within 30 days, notified within three calendar days, notifiable at 500 or more people",11,"match",""],
+    ["People affected must be told where significant harm is likely",11,"analysis","The guide says people must be told where required and ties that to significant harm. Our reading."],
+    ["The PDPC fined SingHealth under the law in 2019 over a cyberattack",12,"match",""],
+    ["CII owners report prescribed incidents within two hours, including in connected systems",13,"match",""],
+    ["Healthcare is a CII sector",14,"match",""],
+    ["Singapore’s agentic AI framework sets no incident reporting duty",15,"match","We read the first 100,000 characters of the document, which cover internal escalation, not reports to a regulator."],
+    ["No Singapore law puts a reporting duty on makers of misused testing tools",0,"analysis","Our reading. We found no such rule."],
+    ["OECD counts harm that the use of an AI system leads to, including breaches of laws protecting fundamental rights",16,"match",""],
+    ["Unauthorised access to personal data counts as such harm",0,"analysis","Our reading. The OECD page does not name privacy."],
+    ["First reported on 27 December",0,"analysis","The earliest copies found were posted around midday Singapore time on 27 December. NHG Health’s breach and the minister’s remark date from 24 December, but no official tied the wave to named AI frameworks before this advisory."],
+    ["Weak spots included misconfigured systems and poorly secured APIs",0,"dropped","Attributed to the advisory by aggregators citing CNA, whose page could not be read."],
+    ["ARTEX was released on GitHub in July 2026",0,"dropped","Appears only in an AI-written news summary with no source."],
+    ["NHG Health’s breach was carried out with ARTEX",0,"dropped","Bloomberg’s roundup sets NHG Health beside the agencies’ finding, but neither the agencies nor NHG Health say so."]],
+  sources:[
+    ["CSA and SPF joint advisory AD-2026-021","https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/"],
+    ["Malay Mail, carrying AsiaOne","https://www.malaymail.com/news/singapore/2026/12/27/ai-tools-used-in-recent-singapore-data-breaches-police-identify-linked-suspects/248657"],
+    ["CSA commissioner’s open letter, 23 Dec","https://www.csa.gov.sg/news-events/press-releases/open-letter-from-the-commissioner-of-cybersecurity-to-leaders-of-organisations-in-singapore-on-the-cyber-threat/"],
+    ["CSA media statement, 13 Nov","https://www.csa.gov.sg/news-events/press-releases/media-statement-on-recent-reported-cyber-incidents/"],
+    ["The Star, carrying the Straits Times","https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/25/personal-information-of-11-million-people-accessed-in-nhg-health-cyberbreach"],
+    ["BleepingComputer, NHG Health","https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/"],
+    ["Mothership count","https://mothership.sg/2026/12/at-least-34-companies-in-spore-hit-by-data-breaches-in-last-3-months-whats-causing-this-surge/"],
+    ["Sophos on an ARTEX campaign","https://www.sophos.com/blog/backstage-at-an-artex-financial-campaign"],
+    ["Microsoft Security blog, 21 Dec","https://microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks"],
+    ["Perplexity account","https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker"],
+    ["PDPC guide on data breaches","https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Other-Guides/Guide-on-Managing-and-Notifying-Data-Breaches-under-the-PDPA-15-Mar-2021.pdf"],
+    ["PDPC on SingHealth and IHiS, 2019","https://www.pdpc.gov.sg/news-and-events/press-room/2019/01/pdpc-imposes-financial-penalty-on-both-ihis-and-singhealth"],
+    ["Baker McKenzie, Singapore breach rules","https://resourcehub.bakermckenzie.com/en/resources/global-data-and-cyber-handbook/asia-pacific/singapore/topics/security-requirements-and-breach-notification"],
+    ["CSA, Cybersecurity Act","https://www.csa.gov.sg/legislation/cybersecurity-act/"],
+    ["IMDA framework for agentic AI","https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"],
+    ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"]]
 }
 };
 
@@ -499,7 +584,10 @@ const GLOSS={
   mistake:["Mistake","An AI system causing harm by accident, with no one intending it."],
   structural:["Structural","Harm from many systems or people interacting, with no single one at fault."],
   material:["Material","Important enough that a reasonable investor would want to know about it."],
-  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."]
+  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."],
+  aof:["Agentic offensive framework","Software that uses AI agents to plan and carry out steps of a cyberattack, such as scanning, breaking in and copying data."],
+  pdpc:["Personal Data Protection Commission","Singapore’s privacy regulator, which receives data breach notifications under the Personal Data Protection Act."],
+  cii:["Critical information infrastructure","Computer systems that Singapore designates as essential to services such as healthcare, banking or energy, whose owners carry extra security and reporting duties."]
 };
 
 /* candidates the screen rejected, shown in the method view */
@@ -509,7 +597,11 @@ const REJECTED=[
   ["AWS honeypot report, 3 Dec","Wrong kind of event","It recorded attacks on a decoy, not harm to anyone."],
   ["EU finds Meta in breach over scam ads, 3 Dec","Less representative","A regulatory finding in which AI is not central."],
   ["SOCRadar card theft by AI agents","Wrong day","Published on 30 November and covered on 2 December. Used instead as context for 2 December."],
-  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."]
+  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."],
+  ["Toss says a hack at its US vendor Nightfall exposed 4,507 people’s details, 27 Dec","Wrong kind of event","Staff and partner contacts were reached with a stolen access key, and nothing suggests AI was used."],
+  ["Yonsei University confirms a leak of ID and bank account numbers, 27 Dec","Less representative","A follow-up on an attack reported earlier in the week, with no sign that AI was used."],
+  ["Samsung’s chip unit counts 1,625 employee records lost through a supplier","Wrong day","Korean outlets reported the count on 27 December, but the supplier breach was first reported on 12 December, with no sign that AI was used."],
+  ["Bloomberg’s roundup of holiday attacks across Asia, 27 Dec","Less representative","It gathers incidents first reported on earlier days, such as the Chinese payment firm thefts behind door 26."]
 ];
 
 /* ---------- validator: runs in the page on every load, and before each publish ---------- */
