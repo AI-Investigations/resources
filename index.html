@@ -485,6 +485,91 @@ const DAYS = {
     ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
     ["SEC cybersecurity disclosure rules","https://www.sec.gov/corpfin/secg-cybersecurity"],
     ["Privacy Commissioner of Canada","https://www.priv.gc.ca/en/privacy-topics/privacy-breaches/respond-to-a-privacy-breach-at-your-business/gd_pb_201810/"]]
+},
+29:{
+  icon:"chain",
+  title:"An intruder copies code from Google’s top Gemini models",
+  dek:"Through a flaw involving an employee’s credential, an attacker reached a Google testing environment over Christmas and took copies of code from Gemini 4 Carbon and Hydrogen. Google has not said whether the model weights went with it.",
+  facts:[
+    "{who|Google} [[disclosed|2]] on {when|29 December} that {what|an attacker had obtained copies of code from two of its AI models, Gemini 4 Carbon and Gemini 4 Hydrogen, in an intrusion on 24 and 25 December}^c. Alphabet reported it the same day in an [[SEC filing|1]] under the item for ((material|material)) cybersecurity incidents^c. {where|The intrusion reached a standalone cloud testing environment hosting Gemini models}^c. Both models are on sale, and Google calls Carbon its [[strongest model|4]], one it first released to a group of [[cyber defenders|3]]^c.",
+    "{how|The attacker “exploited a vulnerability involving an employee credential”, Google says, and its security teams have since blocked the access}^c. It reports no signs of model tampering, insider involvement or access to customer, user or training data, and no sign that other models, including unreleased ones, were reached^c. {why|Google does not say who the attacker is or what they wanted, and it is working with law enforcement to identify them}^c. It places the theft among “a number of attempts” it has seen to access, distill or exfiltrate the code of AI models at Google and other AI companies^c.",
+    "Neither the filing nor Google’s post says whether the copied code includes the ((model weights|weights))^c. [[SiliconANGLE|9]], citing Reuters, says it is the first time hackers have stolen a large language model’s code from a major AI lab^p. A source told the Financial Times the attackers would find it difficult to recreate the models from what they took^p."],
+  chips:["Not reached, Google says",["Customer data","User data","Training data","Other models","Unreleased models"]],
+  def:{tone:"unclear",label:"Unclear, the AI was the target",stands:"Harm is confirmed, since Google lost control of code from two of its models, a harm to property the [[OECD definition|16]] covers. But that test asks whether developing or using an AI system led to the harm, and here the AI was what was taken, not what did the damage. On a strict reading the theft is an ((AI hazard|hazard)), one that could plausibly lead to harm if a copy is run.",change:"It becomes an ((AI incident|incident)) if the copy proves to include the weights and is put to harmful use, for example to exploit software flaws, where Carbon is strongest. It could also count now if the theft is read as harm arising from the models’ development, since it hit a testing environment."},
+  type:{area:"misuse",why:"People deliberately broke in to take copies of AI models. Google DeepMind’s own framework treats stolen weights as a route around a model’s safeguards.",entity:"human",intent:"on",timing:"after"},
+  sev:{level:1,note:"Google lost control of code from two released models but reports no harm to customers or users and no tampering. A working copy of Carbon used for attacks, without Google’s safeguards, could push this toward ((serious|serious))."},
+  told:[["Investors","y","SEC filing, 29 Dec"],["The public","y","Google’s post, 29 Dec"],["Law enforcement","y","Working with Google, date not given"],["Customers and users","x","Google says their data was not reached"],["EU AI Office","u","Not stated"],["California’s emergency office","u","Not stated"]],
+  left:"Whether the copied code includes the model weights, which versions were taken, how the credential was compromised, how the intrusion was found, who the attacker is, and what impact Alphabet expects.",
+  req:"Yes to investors, unclear to AI regulators",
+  duties:[
+    ["Investor disclosure, SEC Item 1.05","yes","Filed on 29 December","Alphabet [[filed|1]] five days after the intrusion began. The item is for incidents a company has [[determined to be material|10]], and is due within four business days of that decision. The filing describes the intrusion and says products run normally, but gives no view of the impact on Alphabet itself.","An amended filing, which the SEC expects once the impact is known, would show how much the theft matters to Alphabet."],
+    ["AI rules, EU AI Act Art 55","unclear","Likely due, not confirmed","Makers of general-purpose models with ((systemic risk|gpsr)) must report serious incidents to the [[AI Office|13]] without undue delay. The [[Code of Practice|14]], which Google [[said it would sign|15]], counts a serious cybersecurity breach, including exfiltration of model weights, as one, to be reported within five days. Hydrogen was [[released globally|5]].","Google saying whether it told the AI Office, or a finding that copying code from a testing environment is not a serious breach under the Code."],
+    ["AI rules, California SB 53","cond","Only if weights were taken and someone was hurt","A frontier developer must report a ((critical safety incident|csi)) to the state’s emergency office [[within 15 days|12]], or to the authorities within 24 hours if it poses an imminent risk of death or serious injury. Theft of model weights is one of the [[four kinds|11]] only if it results in death or bodily injury. Google describes copies of code, and no injury is reported.","Evidence that weights were taken and that a copy was then used in a way that hurt someone."],
+    ["Breach notice, GDPR and US states","no","Not triggered on these facts","These rules turn on personal data. Google reports no sign that customer, user or training data was reached, so there is no one to notify.","A finding that the testing environment held personal data, such as user conversations kept for testing, and that the attacker reached it."]],
+  visual:{type:"speed",title:"From launch to theft to disclosure",items:[["28 Oct","Carbon goes first to a group of cyber defenders"],["10 Nov","Carbon opens to paying developers and Ultra subscribers"],["12 Nov","Hydrogen starts rolling out worldwide"],["24 to 25 Dec","An attacker copies code from both models in a testing environment"],["27 Dec","Google starts adding safeguards against breaking encryption to Carbon"],["29 Dec","Google’s post and Alphabet’s SEC filing"]]},
+  points:[
+    ["Code or weights is the open question.","Google speaks only of copies of code. If they include the weights, someone could run the model outside Google, and Google DeepMind’s own framework warns that [[access to model weights allows removal of most safeguards|7]]."],
+    ["The copied model is Google’s strongest at hacking.","Google says Carbon set a new state of the art for [[exploiting software flaws|3]] in tests run without guardrails. Two days after the theft it began [[adding safeguards|6]] so Carbon will not help break widely used encryption, protection that a copy running elsewhere may not have."],
+    ["One credential was enough.","The way in, Google says, was a vulnerability involving an employee credential. Google calls for collective defence across AI companies, and [[CyberScoop|8]] notes that Mistral told customers of a security incident in its own sandboxes days before."]],
+  pick:"Chosen as the day’s clearest AI case with a primary record, the copying of frontier model code that Google and Alphabet disclosed on 29 December, reported by Reuters as the first such theft from a major AI lab. Wyoming’s cyber emergency was first reported on 28 December with no AI link shown, Saint-Jérôme’s AI traffic lights were reported jammed on 24 December, Mistral’s sandbox breach came out on 27 December, and the Philippine deepfake raid took place on 22 December.",
+  ledger:[
+    ["Google disclosed the theft on 29 December",2,"match",""],
+    ["Alphabet’s Form 8-K under Item 1.05, signed 29 December",1,"match","The filing gives 24 December as the date of the earliest event."],
+    ["Intrusion on 24 and 25 December",1,"match",""],
+    ["Copies of code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon",1,"match",""],
+    ["A standalone cloud testing environment hosting Gemini models",1,"match",""],
+    ["The attacker exploited a vulnerability involving an employee credential",1,"match",""],
+    ["Security teams blocked the attacker’s access",1,"match",""],
+    ["No signs of tampering, insider involvement or access to customer, user or training data",1,"match",""],
+    ["No sign that other models, including unreleased ones, were accessed",2,"match",""],
+    ["Products and operations continue to operate normally",1,"match",""],
+    ["Working with law enforcement to identify the attacker",1,"match",""],
+    ["A number of attempts to access, distill or exfiltrate the code of AI models",2,"match",""],
+    ["Google calls for collective defence",2,"match",""],
+    ["Neither document mentions model weights",1,"match","Checked against both the filing and Google’s post. CyberScoop also notes that Google did not say."],
+    ["Both models are widely available",1,"match",""],
+    ["Carbon went first to a subset of cyber defenders from 28 October",3,"match",""],
+    ["Carbon is Google’s strongest model",4,"match",""],
+    ["Carbon opened to paying developers and Ultra subscribers on 10 November",4,"match",""],
+    ["Hydrogen began rolling out globally on 12 November",5,"match",""],
+    ["Carbon set a new state of the art on ExploitGym, tested without guardrails",3,"match","Google’s own benchmark result, 54.8 percent."],
+    ["Cryptanalysis safeguards rolling out on Carbon and Neon from 27 December",6,"match",""],
+    ["Access to model weights allows removal of most safeguards",7,"match",""],
+    ["First time hackers have stolen LLM code from a major AI lab",9,"secondary","SiliconANGLE, citing Reuters. The Reuters article could not be opened from here."],
+    ["A source told the FT the models would be hard to recreate from the code",9,"secondary","SiliconANGLE, citing the FT, which is paywalled."],
+    ["Mistral told customers of a sandbox incident a few days before",8,"secondary","CyberScoop, linking a Reuters report dated 27 December."],
+    ["Item 1.05 is for incidents determined to be material, within four business days",10,"match",""],
+    ["The SEC expects an amendment once the impact is known",10,"match",""],
+    ["SB 53 counts a weights theft only if it results in death or bodily injury",11,"match",""],
+    ["SB 53 report within 15 days, or 24 hours if there is imminent risk",12,"match",""],
+    ["Article 55 asks for serious incidents to be reported to the AI Office without undue delay",13,"match",""],
+    ["The Code of Practice gives five days for a serious cybersecurity breach, including weight exfiltration",14,"match",""],
+    ["Google said in July 2025 it would sign the Code",15,"match",""],
+    ["OECD ties harm to an AI system’s development, use or malfunction",16,"match",""],
+    ["The theft is at least an AI hazard",0,"analysis","Our reading of the OECD definitions, which do not address an AI system that is the target rather than the cause."],
+    ["Gemini 4 models count as general-purpose models with systemic risk",0,"analysis","Assumed for Google’s most capable models. Google has not said how the EU classes Gemini 4."],
+    ["Safeguards may not carry over to a copy running elsewhere",0,"analysis","Inferred. Google does not say where Carbon’s safeguards sit or what the copied code contains."],
+    ["No personal data reached means no breach notice",0,"analysis","Our reading of GDPR and US state laws against Google’s account."],
+    ["First reported on 29 December",0,"analysis","No report before Google’s post and the filing on 29 December was found."],
+    ["The credential was stolen from an employee",9,"dropped","SiliconANGLE says so. Google says only that a vulnerability involved an employee credential."],
+    ["The attackers were after the weights",9,"dropped","SiliconANGLE presumes it. Google has not said what the attacker sought or what the code contains."]],
+  sources:[
+    ["Alphabet Form 8-K","https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm"],
+    ["Google, unauthorized exfiltration from a testing environment","https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"],
+    ["Google, Gemini 4 Carbon launch","https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/"],
+    ["Google, Gemini 4 Carbon is now available","https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"],
+    ["Google, introducing Gemini 4 Hydrogen","https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"],
+    ["Google DeepMind, cryptanalysis safeguards","https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"],
+    ["Google DeepMind, Frontier Safety Framework update","https://deepmind.google/blog/updating-the-frontier-safety-framework/"],
+    ["CyberScoop","https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach/"],
+    ["SiliconANGLE","https://siliconangle.com/2026/12/29/hackers-steal-code-of-googles-carbon-and-hydrogen-models/"],
+    ["SEC on Item 1.05 disclosures","https://www.sec.gov/newsroom/speeches-statements/gerding-cybersecurity-incidents-05212024"],
+    ["SB 53 definitions","https://codes.findlaw.com/ca/business-and-professions-code/bpc-sect-22757-11/"],
+    ["SB 53 incident reporting","https://california.public.law/codes/business_and_professions_code_section_22757.13"],
+    ["EU AI Act, Article 55","https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-55"],
+    ["GPAI Code of Practice, safety and security","https://artificialintelligenceact.eu/en/cop-safety"],
+    ["Google on the EU AI Code of Practice","https://blog.google/around-the-globe/google-europe/eu-ai-code-practice/"],
+    ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"]]
 }
 };
 
@@ -499,7 +584,10 @@ const GLOSS={
   mistake:["Mistake","An AI system causing harm by accident, with no one intending it."],
   structural:["Structural","Harm from many systems or people interacting, with no single one at fault."],
   material:["Material","Important enough that a reasonable investor would want to know about it."],
-  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."]
+  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."],
+  weights:["Model weights","The numbers a model learns in training, often billions of them. With the weights and enough computing power, anyone can run a full copy of the model."],
+  gpsr:["General-purpose model with systemic risk","Under the EU AI Act, one of the most capable general-purpose AI models, which carries extra duties such as reporting serious incidents."],
+  csi:["Critical safety incident","Under California’s SB 53, one of four events involving a frontier model, such as loss of control that causes injury, or the model deceiving its developer to get around its controls."]
 };
 
 /* candidates the screen rejected, shown in the method view */
@@ -509,7 +597,11 @@ const REJECTED=[
   ["AWS honeypot report, 3 Dec","Wrong kind of event","It recorded attacks on a decoy, not harm to anyone."],
   ["EU finds Meta in breach over scam ads, 3 Dec","Less representative","A regulatory finding in which AI is not central."],
   ["SOCRadar card theft by AI agents","Wrong day","Published on 30 November and covered on 2 December. Used instead as context for 2 December."],
-  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."]
+  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."],
+  ["Wyoming declares a cyber emergency, 29 Dec","Wrong day","Cowboy State Daily reported the declaration on 28 December, and the governor cites AI only as general context."],
+  ["AI traffic lights jam Saint-Jérôme, 29 Dec","Wrong day","The gridlock was on 22 December and CP24 reported it on 24 December."],
+  ["Mistral says an intruder reached its Vibe sandboxes, 29 Dec","Wrong day","First reported on 27 December."],
+  ["Six Taiwanese arrested in the Philippines over a deepfake scam, 29 Dec","Less representative","The raid was on 22 December, AI’s part is limited to seized face and voice software, and no losses are given."]
 ];
 
 /* ---------- validator: runs in the page on every load, and before each publish ---------- */
