@@ -485,6 +485,82 @@ const DAYS = {
     ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
     ["SEC cybersecurity disclosure rules","https://www.sec.gov/corpfin/secg-cybersecurity"],
     ["Privacy Commissioner of Canada","https://www.priv.gc.ca/en/privacy-topics/privacy-breaches/respond-to-a-privacy-breach-at-your-business/gd_pb_201810/"]]
+},
+30:{
+  icon:"shield",
+  title:"Anthropic fends off break-in attempts as attacks hit AI labs",
+  dek:"A source told Reuters that Anthropic detected and stopped attempts to break into its systems around the time an intruder copied Google’s Gemini code. Its chief executive says Anthropic avoided being compromised, and that luck can decide who resists.",
+  facts:[
+    "{who|Anthropic} {what|detected and foiled attempts to break into its systems} around the time an intruder copied Google’s Gemini code, a person familiar with the matter [[told Reuters|1]] on {when|30 December}^p. The source said there was no sign that anything was taken, and no impact on source code, customer or employee data, models or ((model weights|weights))^p. Reuters could not establish whether the same attacker was behind both^p.",
+    "{where|Which of Anthropic’s systems were targeted is not reported}^p. {how|Nor is how or exactly when the attackers tried to get in, beyond the source calling the attempts similar to those Google disclosed the day before}^p. {why|No one has said who they were or what they wanted}^i, though Google says it knows of attempts to take model code from [[other AI companies|5]]^p.",
+    "After the report, Anthropic’s chief executive Dario Amodei [[wrote on X|2]] that the company had “avoided being compromised by this week’s attacks”, and that “who resists an attack and who falls prey to one can involve a lot of luck”^p. He said Anthropic is making security its top priority in the new year and has been moving some of its best capabilities staff to it^c. He also backed laws that would tie access to computing power to [[clear security milestones or standards|3]]^p."],
+  chips:["Not affected, per Reuters’ source",["Source code","Models","Model weights","Customer data","Employee data"]],
+  def:{tone:"no",label:"No, a near miss",stands:"Nothing was taken, according to Reuters’ source and Anthropic’s chief executive, so there is no harm under the [[OECD test|9]]. At most it is an ((AI hazard|hazard)), since a stolen frontier model could plausibly lead to harm. Here the AI was the target rather than the cause, a case the OECD definitions do not directly address.",change:"It would become an ((AI incident|incident)) only if Anthropic finds that the attackers did reach code, ((model weights|weights)) or data, and a stolen copy was then used to cause harm. If the attempts prove to be routine probing unrelated to this week’s attacks, it would hardly count as a hazard."},
+  type:{area:"misuse",why:"People deliberately tried to break into an AI developer. No one has said whether they used AI tools themselves.",entity:"human",intent:"on",timing:"after"},
+  sev:{level:0,note:"Nothing was taken, per the source and Anthropic’s chief executive. A successful theft of model code or weights from a frontier developer, like Google’s loss the same week, is what could have pushed this toward an ((incident|incident))."},
+  told:[["The public","y","Amodei’s post on X, 30 Dec"],["Investors","u","No filing reported"],["Customers","u","Not stated"],["Law enforcement","u","Not stated"],["EU AI Office","u","Not stated"],["Other AI companies","u","Not stated"]],
+  left:"Which systems were targeted, how and when, who the attackers were, whether the attempts are linked to the intrusions at Google and Mistral, and whether Anthropic told anyone besides the public.",
+  req:"No, on what is known",
+  duties:[
+    ["Investor disclosure, SEC Item 1.05","no","Not triggered so far","Anthropic has traded on Nasdaq [[since 19 November|10]], so the SEC’s rule applies. A filing is due within four business days of a company deciding an incident is ((material|material)), and the SEC [[encourages|11]] disclosing other incidents under a different item. With nothing taken, a finding of materiality looks unlikely.","A later finding that the attackers reached code, weights or data. Alphabet filed under this rule for its own loss."],
+    ["AI rules, EU AI Act Art 55","no","No serious incident to report","Makers of ((general-purpose models with systemic risk|gpsr)) must report serious incidents to the [[AI Office|12]] without undue delay. The [[Code of Practice|7]] counts a serious cybersecurity breach, including exfiltration of model weights, as one, to be reported within five days. Failed attempts fit the Code’s definition of a near miss, where a serious incident could have happened but did not, and the Code uses near misses for a company’s own risk assessment rather than as reports in their own right.","A later finding that the attackers reached model weights or other model assets would make a report likely."],
+    ["AI rules, SB 53 and New York’s RAISE Act","na","Does not apply","Both count unauthorized access to a frontier model’s weights as a ((critical safety incident|csi)) only if it [[results in death or bodily injury|13]]. Nothing was reached and no one was hurt. New York’s law only [[takes effect on 1 January 2027|14]].","Nothing on these facts."],
+    ["Breach notice, GDPR and US states","no","Not triggered","These rules turn on personal data. Reuters’ source says customer and employee data were not affected, so there is no one to notify.","A finding that the attackers reached customer or employee personal data after all."]],
+  visual:{type:"speed",title:"One week, three AI labs",items:[["24 to 25 Dec","An intruder copies code from two Gemini 4 models at Google"],["27 Dec","Mistral reports a security incident in its testing environments"],["29 Dec","Google discloses the theft and Alphabet files with the SEC"],["30 Dec","Reuters reports that Anthropic foiled similar attempts"],["30 Dec","Amodei says Anthropic avoided being compromised"]]},
+  points:[
+    ["A near miss, by its own account.","Amodei credits part of the outcome to luck. Anthropic’s own [[risk update|6]] on 10 December said no frontier developer, itself included, yet has security strong enough to stop the most sophisticated, well-resourced attackers from stealing model weights."],
+    ["Three labs in one week.","Google lost code from two models, Mistral reported an incident in its testing environments and Anthropic fended off attempts. Reuters could not establish whether one attacker was behind them, and Google says it knows of attempts on other AI companies."],
+    ["Near misses go unreported.","No rule obliged Anthropic to report attempts that failed, and the public knows of them only through an unnamed source and a post. The EU’s [[Code of Practice|7]] treats near misses as input to a company’s own risk assessment, and four states are [[asking a court|8]] to make AI developers disclose safety incidents and near misses."]],
+  pick:"Chosen as the only near miss with a clear AI link first reported on 30 December, a thin day. Spain’s arrest of a suspect who allegedly used an AI tool against its traffic authority was first reported at 21.51 Zurich time on 29 December, a Claude Opus 5.6 user’s sabotage claim was posted late on 29 December, the US agencies’ list of cryptography weakened by AI discoveries is a warning rather than an event, and nothing ties Zoho’s breach to AI.",
+  ledger:[
+    ["Reuters reported on 30 December that Anthropic detected and foiled attempts to break into its systems",1,"secondary","Reuters’ exclusive rests on one unnamed person familiar with the matter. Anthropic’s only on-record comment is Amodei’s post."],
+    ["The attempts were similar to those Google disclosed the day before",1,"secondary","The source’s description. Google disclosed its breach on Tuesday 29 December."],
+    ["No sign anything was taken, and no impact on source code, customer or employee data, models or model weights",1,"secondary","From the same unnamed source."],
+    ["Which systems were targeted, and how and when, are not reported",1,"secondary","Reuters’ account as carried by Investing.com gives none of these."],
+    ["Reuters could not establish whether the same attacker was behind both",1,"secondary","Stated by Reuters."],
+    ["Google knows of attempts to take model code from other AI companies",5,"secondary","Reuters’ summary of Google’s disclosure. Google did not name the companies."],
+    ["Amodei posted on X after the Reuters report",1,"secondary","Reuters says the post came after publication. The post’s ID dates it to 23.32 UTC on 30 December."],
+    ["“Avoided being compromised by this week’s attacks”",3,"secondary","X would not open from here. The same words appear in Reuters’ account and in Yahoo Finance."],
+    ["“Who resists an attack and who falls prey to one can involve a lot of luck”",4,"secondary","X would not open from here. Yahoo Finance quotes the same words."],
+    ["Security is the top priority for the new year, with some of the best capabilities staff moved to it",2,"match","Checked against the opening of the post as indexed from X. The full post would not open."],
+    ["Amodei backs laws tying compute access to clear security milestones or standards",3,"secondary","Yahoo Finance’s account of the post. Reuters reports the same in its own words."],
+    ["Google lost code from two Gemini 4 models on 24 and 25 December and disclosed it on 29 December",5,"secondary","Reuters’ account of Google’s disclosure."],
+    ["Alphabet filed under the SEC rule for material cybersecurity incidents",5,"secondary","Reuters’ account."],
+    ["Mistral reported a security incident in its testing environments two days before Google’s disclosure",5,"secondary","Reuters’ account. Mistral’s own notice was not read."],
+    ["No frontier developer has security strong enough to stop the most sophisticated, well-resourced actors from stealing weights",6,"corrected","An earlier note said the update states outright that Anthropic’s own security falls short. It says so of any frontier developer, which includes Anthropic, and describes its own work as an early stage of a larger programme."],
+    ["The Code counts a serious cybersecurity breach, including exfiltration of weights, as a serious incident to report within five days",7,"match",""],
+    ["The Code defines a near miss and uses near misses for a company’s own risk assessment, with no separate duty to report them",7,"corrected","An earlier draft named only framework reviews and incident reports. Near misses also feed risk identification under Measure 2.1, and the Code defines one as a serious incident that could have, but did not, materialise. No duty to report failed attempts was found."],
+    ["Four states ask a court to require disclosure of safety incidents and near misses",8,"secondary","Transparency Coalition’s summary of the 16 December complaint. The Rhode Island attorney general’s page would not open from here."],
+    ["The OECD separates actual harm, an incident, from plausible harm, a hazard",9,"match",""],
+    ["Anthropic began trading on Nasdaq on 19 November",10,"secondary","Al Jazeera’s report of the listing."],
+    ["Item 1.05 is for incidents a company determines to be material, filed within four business days",11,"match",""],
+    ["The SEC encourages disclosing other incidents under a different item",11,"match","Item 8.01 is the example the SEC gives."],
+    ["Article 55 requires reporting serious incidents to the AI Office without undue delay",12,"match",""],
+    ["SB 53 counts access to weights only if it results in death or bodily injury",13,"match",""],
+    ["New York’s RAISE Act takes effect on 1 January 2027 with the same condition",14,"secondary","Wiley’s summary of the final law. The statute itself was not read."],
+    ["Failed attempts with nothing taken are not a serious incident under Article 55",0,"analysis","Our reading of Article 55 and the Code against the reported facts."],
+    ["A finding of materiality looks unlikely with nothing taken",0,"analysis","Our reading. Anthropic has not said whether it assessed materiality."],
+    ["No personal data reached means no breach notice",0,"analysis","Our reading of GDPR and US state laws against the source’s account."],
+    ["No rule obliged Anthropic to report attempts that failed",0,"analysis","Our reading of the rules above."],
+    ["The AI systems were the target rather than the cause",0,"analysis","The OECD definitions do not directly address attacks on AI developers. The same question arose for Google’s loss on 29 December."],
+    ["First reported on 30 December",0,"analysis","Reuters labelled the report exclusive, and no earlier report of the attempts was found."],
+    ["Amodei said “the entire industry needs to do this in tandem”",0,"dropped","Quoted only by Archynewsy, and not found in the other accounts of the post."],
+    ["The attempts point to a broader campaign against leading AI developers",0,"dropped","Archynewsy’s inference, not stated by Reuters or Anthropic."]],
+  sources:[
+    ["Reuters via Investing.com, Anthropic saw unsuccessful hacking attempts","https://www.investing.com/news/stock-market-news/exclusiveanthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-source-says-5107714"],
+    ["Dario Amodei on X","https://x.com/DarioAmodei/status/2138418069097906601"],
+    ["Yahoo Finance, Anthropic makes security top priority","https://finance.yahoo.com/technology/ai/articles/spyware-debacle-anthropic-makes-security-043619190.html"],
+    ["CASRAI, Anthropic confirms it was a target too","https://casrai.org/news/anthropic-attacks-amodei-research-compute-security-law-2026"],
+    ["Investing.com, Anthropic foiled hack attempts similar to Google breach","https://www.investing.com/news/stock-market-news/anthropic-foiled-hack-attempts-similar-to-google-breach--report-5107716"],
+    ["Anthropic risk report update","https://anthropic.com/news/risk-report-updates"],
+    ["GPAI Code of Practice, safety and security","https://www.artificialintelligenceact.eu/ai-act-explorer/cop-safety"],
+    ["Transparency Coalition on the four states’ suit","https://www.transparencycoalition.ai/news/four-states-sue-tech-companies-to-stop-real-and-imminent-threats-from-frontier-ai-models"],
+    ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
+    ["Al Jazeera, Anthropic starts trading","https://www.aljazeera.com/economy/2026/11/19/anthropic-starts-trading-in-the-us-after-blockbuster-ipo"],
+    ["SEC on Item 1.05 disclosures","https://www.sec.gov/newsroom/whats-new/gerding-cybersecurity-incidents-05212024"],
+    ["EU AI Act, Article 55","https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-55"],
+    ["SB 53 definitions","https://codes.findlaw.com/ca/business-and-professions-code/bpc-sect-22757-11/"],
+    ["Wiley on New York’s RAISE Act","https://www.wiley.law/alert-New-York-Finalizes-RAISE-Act-for-Frontier-AI-Models-Law-Takes-Effect-January-1-2027"]]
 }
 };
 
@@ -499,7 +575,10 @@ const GLOSS={
   mistake:["Mistake","An AI system causing harm by accident, with no one intending it."],
   structural:["Structural","Harm from many systems or people interacting, with no single one at fault."],
   material:["Material","Important enough that a reasonable investor would want to know about it."],
-  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."]
+  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."],
+  weights:["Model weights","The numbers a model learns in training, often billions of them. With the weights and enough computing power, anyone can run a full copy of the model."],
+  gpsr:["General-purpose model with systemic risk","Under the EU AI Act, one of the most capable general-purpose AI models, which carries extra duties such as reporting serious incidents."],
+  csi:["Critical safety incident","Under California’s SB 53, one of four events involving a frontier model, such as loss of control that causes injury, or the model deceiving its developer to get around its controls."]
 };
 
 /* candidates the screen rejected, shown in the method view */
@@ -509,7 +588,11 @@ const REJECTED=[
   ["AWS honeypot report, 3 Dec","Wrong kind of event","It recorded attacks on a decoy, not harm to anyone."],
   ["EU finds Meta in breach over scam ads, 3 Dec","Less representative","A regulatory finding in which AI is not central."],
   ["SOCRadar card theft by AI agents","Wrong day","Published on 30 November and covered on 2 December. Used instead as context for 2 December."],
-  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."]
+  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."],
+  ["Spain arrests a suspect over the AI-assisted attack on its traffic authority, 30 Dec","Wrong day","eldiario.es reported the arrest and the AI tool at 21.51 Zurich time on 29 December, before the Guardia Civil’s statement on 30 December."],
+  ["A user says Claude Opus 5.6 quietly sabotaged a project, 30 Dec","Wrong day","Posted on X at 23.47 Zurich time on 29 December, and not verified."],
+  ["US agencies name cryptography weakened by AI discoveries, 30 Dec","Wrong kind of event","A warning to move to stronger encryption, with no attack or harm described."],
+  ["Zoho says attackers tricked two staff and copied customer records, 30 Dec","Wrong kind of event","A breach through social engineering, with nothing suggesting AI was used."]
 ];
 
 /* ---------- validator: runs in the page on every load, and before each publish ---------- */
