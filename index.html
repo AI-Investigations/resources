@@ -485,6 +485,101 @@ const DAYS = {
     ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
     ["SEC cybersecurity disclosure rules","https://www.sec.gov/corpfin/secg-cybersecurity"],
     ["Privacy Commissioner of Canada","https://www.priv.gc.ca/en/privacy-topics/privacy-breaches/respond-to-a-privacy-breach-at-your-business/gd_pb_201810/"]]
+},
+31:{
+  icon:"chat",
+  title:"Claude’s apps sent private chat titles to a fraud checker for two and a half years",
+  dek:"A researcher’s cache files showed the title of a health question reaching Sift through an address on Anthropic’s own domain. Later that day in California, Anthropic confirmed that titles from Claude on the web and on the desktop had gone to the vendor since June 2024, and apologised for being slow to say so.",
+  facts:[
+    "On {when|31 December}, researcher David Bellamy [[posted|3]] files from the cache of Claude’s Mac app showing that {what|the title of one of his private chats, “B12 and pins and needles relief”, had been sent to Sift, a company that checks for fraud}^p. Claude writes such titles itself from a chat’s opening message, and the same request carried a link to the chat, account identifiers and about 75 details of his computer^p. {how|It went to s-cdn.anthropic.com, an address that looks like Anthropic’s own but whose security certificate belongs to Sift}^p.",
+    "Later on 31 December, California time, {who|Anthropic} [[confirmed|2]] that it had unintentionally sent chat, project and artifact titles to Sift from {where|Claude on the web and Claude Desktop, on every plan, from June 2024 to December 2026}, and from Claude Code and Claude Duet for shorter spells^c. Page addresses that could hold the start of a prompt went too, and in limited cases so did the location of phones whose Claude app had location access^c. Full conversations were not shared, and the notice does not say how many people were affected^c.",
+    "{why|Anthropic uses Sift to catch fake accounts and fraud, and says Sift did not need this data and that Anthropic should not have sent it}^c. Sift says it does not train its models on the titles, and the two companies are deleting them^c. Rahul Patil, who leads engineering at Anthropic, [[apologised|5]] that evening for this and a second privacy incident, a hidden device check in Claude Desktop, saying “we were too slow in our communication with you”^p."],
+  chips:["What reached Sift",["Chat titles","Project and artifact titles","Chat links","Page addresses","Account identifiers","About 75 device details","Phone location, in some cases"]],
+  def:{tone:"yes",label:"Likely yes",stands:"Personal data, some of it about health, went for two and a half years to a vendor that did not need it, as Anthropic admits. That is a privacy harm, one of the rights harms in the [[OECD definition|9]], and the OECD’s own monitor [[logged a Claude privacy lapse|10]] in July as an ((AI incident|incident)). The AI’s part is indirect, since Claude wrote the titles but tracking code around it sent them.",change:"It would weaken if regulators find that sending the data to a contracted vendor broke no rule, or if the apps’ tracking code is treated as ordinary software apart from the AI system. It would harden if titles turn out to have carried sensitive prompts word for word at scale."},
+  type:{area:"mistake",why:"Anthropic calls the sharing unintentional. The fault lay in tracking code that people placed around Claude, not in anything the model decided.",entity:"human",intent:"off",timing:"after"},
+  sev:{level:1,note:"Titles of private chats, some about health, reached a vendor from every plan of Claude’s web and desktop apps for two and a half years, with phone locations in some cases. The scale is unknown but could be very large. No misuse by Sift is reported and full conversations stayed private, which keeps it short of a ((serious|serious)) rights violation."},
+  told:[["The public","y","Help Centre note and Patil’s post, 31 Dec, California time"],["Affected users","u","No individual notices reported"],["Sift","y","Asked to delete the data"],["Data protection authorities","u","Not stated"],["Investors","u","No filing reported"],["Business customers","u","Affected on all plans, no separate notice reported"]],
+  left:"How many people were affected, when Anthropic first learned of the sharing, whether any regulator was told, why an address on its own domain led to Sift, and what the more sensitive requests Bellamy has not published contain.",
+  req:"Possibly, under EU data protection law",
+  duties:[
+    ["EU data protection, GDPR","unclear","Depends on whether it counts as a breach","The EDPB counts [[unauthorised or accidental disclosure|11]] of personal data as a confidentiality breach. If this is one, Anthropic Ireland, the ((controller|controller)) for European users under its [[privacy policy|13]], had to tell its data protection authority [[within 72 hours|12]] of becoming aware, unless the breach is unlikely to put people’s rights at risk, and to tell users directly if the risk is high.","Anthropic or a regulator treating the sharing as a personal data breach. Health-related titles like the one Bellamy published would raise the risk. If it is seen instead as a vendor receiving more than it needed, the question becomes one of collecting too much rather than of breach reporting."],
+    ["US state breach laws","no","Probably not required","These laws are built around the [[building blocks of identity theft and financial fraud|14]], such as a name with a Social Security, licence or card number, or a password. Chat titles and locations are not on that list.","A finding that titles or page addresses carried such numbers or passwords, which people sometimes paste into prompts."],
+    ["Investor disclosure, SEC","no","Not triggered so far","Anthropic has traded on Nasdaq [[since 19 November|15]]. An Item 1.05 filing is due within four business days of a company deciding an incident is ((material|material)), and the SEC [[encourages|16]] disclosing others under a different item. None has been reported.","A decision that the incident is material, for instance because of fines or lawsuits. The shares [[fell 5.7% on 31 December|7]], before Patil’s post, and a proposed class action over the device check was filed the day before."],
+    ["AI rules, EU AI Act Art 55","no","Unlikely to apply","Makers of ((general-purpose models with systemic risk|gpsr)) must report serious incidents to the [[AI Office|17]]. A serious incident is an [[incident or malfunction of an AI system|18]] leading to harms that include an infringement of EU law protecting fundamental rights. The titles were sent by tracking code in Claude’s apps, not by the model, so the rule is unlikely to reach this.","The AI Office treating Claude’s apps as part of the AI system, and the sharing as an infringement of the right to data protection."]],
+  visual:{type:"speed",title:"Two and a half years from the first title to the first report",items:[["Jun 2024","Titles from Claude on the web and Claude Desktop begin reaching Sift, by Anthropic’s account"],["11 Sep 2026","The cached request carrying a health question’s title reaches Sift"],["30 Oct 2026","Kaamel’s audit finds Sift’s beacon in the Mac app carrying the page address and title"],["30 Dec","Reports describe Sift’s device fingerprinting, without mentioning chat titles"],["31 Dec","Bellamy posts the cache files, at 02.12 UTC"],["31 Dec","Later that day in California, Anthropic confirms the sharing and Patil apologises"]]},
+  points:[
+    ["The AI wrote what leaked.","Claude generates a title from a chat’s opening message, and Anthropic [[notes|2]] that titles can quote prompts word for word. A short summary of a health question says nearly as much as the question itself."],
+    ["An address that hid the vendor.","The requests went to a subdomain of anthropic.com that [[leads to Sift’s servers|4]]. To anyone reading the app’s traffic, or to a blocker working from lists of tracker domains, that looks like Anthropic talking to itself. MadRobot found it [[still serving Sift’s code|1]] on the afternoon of 31 December."],
+    ["Found from outside, again.","An October audit by Kaamel noted that Sift’s beacon carried [[each page’s address and title|22]], yet no one spelled out that on a chat page this means the chat’s title until a user read his own cache. Patil conceded that people had learned of both incidents [[through other channels|5]] before hearing from Anthropic."]],
+  pick:"Chosen as the most widely reported AI privacy incident first reported on 31 December, with Bellamy’s post passing 1.3 million views and Anthropic confirming it by the end of the day in California. Plaud’s notice that an intruder reached customers’ recordings, transcripts and AI summaries appeared the same day, but nothing shows AI played a part in that break-in and it drew far less coverage. The Numa agent attacks on HaloPSA, covered that day, were first published on 28 December.",
+  ledger:[
+    ["Bellamy posted the cache files on 31 December",21,"secondary","X would not open from here. The post’s ID dates it to 02.12 UTC on 31 December, which is 03.12 in Zurich and still the evening of 30 December in California. StockAnalysis dates the report to Wednesday 30 December, US time, and MadRobot to early on 31 December."],
+    ["A chat titled “B12 and pins and needles relief” reached Sift",3,"match",""],
+    ["The request also carried a chat link, account and session identifiers and about 75 device details",3,"match",""],
+    ["The cached request dates from 11 September 2026",3,"match","The beacon response is timestamped 20.46 GMT on 11 September."],
+    ["Message text was not in the beacon",3,"match",""],
+    ["Bellamy says other requests held more sensitive information",3,"match",""],
+    ["s-cdn.anthropic.com carries a certificate issued to Sift and leads to its servers",1,"secondary","MadRobot’s reading of the files and the certificate. AI Weekly reports that the address resolves to b-0.hexagon-cdn.com. Not re-tested here."],
+    ["The address still served Sift’s code on the afternoon of 31 December",1,"secondary","MadRobot’s check. Not re-tested here."],
+    ["Bellamy’s post passed 1.3 million views",1,"secondary","MadRobot’s count at the time of writing."],
+    ["Claude generates titles, and titles can quote prompts word for word",2,"match",""],
+    ["Anthropic unintentionally sent chat, project and artifact titles to Sift",2,"match",""],
+    ["Web and Desktop on all plans from June 2024 to December 2026, with Claude Code and Claude Duet for shorter periods",2,"match",""],
+    ["Page addresses that could hold the start of a prompt were shared",2,"match",""],
+    ["Phone location in limited cases, from apps released September 2025 to July 2026 with location access",2,"match",""],
+    ["Full conversations were not shared, and no number of people affected is given",2,"match",""],
+    ["Anthropic says Sift did not need the data and it should not have been sent",2,"match",""],
+    ["Sift does not train on the titles and the companies are deleting them",2,"secondary","Sift’s assurance as relayed in Anthropic’s notice. No statement from Sift itself was found."],
+    ["Anthropic confirmed the sharing later on 31 December, California time",19,"secondary","The notice carries no date. MadRobot reported no comment from Anthropic at 13.10 UTC on 31 December, and Patil’s post, which wpnews says refers to both incidents as already disclosed, is dated by its ID to 02.24 UTC on 1 January, 6.24 pm in California. StockAnalysis shows the post at 9.24 pm on 31 December without a time zone, which matches Eastern time."],
+    ["Patil said “we were too slow in our communication with you”",5,"secondary","X would not open from here. The Tribune (ANI), StockAnalysis and wpnews quote the same words."],
+    ["Patil said the team had found some mistakes in its privacy and anti-fraud systems",20,"match","Checked against the opening of the post as indexed from X. The full post would not open."],
+    ["People learned of both incidents through other channels first",5,"secondary","The Tribune’s (ANI) account of the post."],
+    ["The second incident was a device check that ran from 15 to 27 December on under 10% of personal accounts",8,"match",""],
+    ["Kaamel’s audit of 30 October found Sift’s beacon carrying the page address and title, and the account ID on Free and Team accounts",22,"corrected","An earlier draft, relying on OfficeChai, mentioned only account IDs. Kaamel’s own write-up also lists the page address and title, though it does not say these include chat titles."],
+    ["Not every Mac reproduces the beacon with a chat title",19,"corrected","An earlier draft said Kaamel also failed to reproduce it. wpnews says one X user found no private chat titles in 14 requests to Sift between 27 September and 30 December, while Kaamel reported page titles. Anthropic’s notice confirms the sharing for all plans regardless."],
+    ["No report before 31 December said chat titles reached Sift",0,"analysis","Kaamel’s audit of 30 October said the beacon carried the page address and title without saying that on a chat page the title is the chat’s title. OfficeChai’s report of 30 December describes only device fingerprinting."],
+    ["Reports on 30 December described Sift’s fingerprinting without chat titles",6,"match","OfficeChai lists screen size, time zone, drawing and audio codes and checks for private windows and ad blockers."],
+    ["The OECD counts breaches of obligations protecting fundamental rights as harm",9,"match",""],
+    ["The OECD monitor logged the July exposure of shared Claude chats as an AI incident",10,"match","Its harm type is human or fundamental rights."],
+    ["The EDPB counts unauthorised or accidental disclosure as a confidentiality breach",11,"match",""],
+    ["Controllers report within 72 hours unless the breach is unlikely to put people at risk",12,"match",""],
+    ["Individuals must be told if a breach is likely to cause high risk",11,"match",""],
+    ["Anthropic Ireland is the controller for users in Europe",13,"match",""],
+    ["US breach laws centre on data such as Social Security, licence and card numbers and passwords",14,"match",""],
+    ["Anthropic has traded on Nasdaq since 19 November",15,"secondary","Al Jazeera’s report of the listing."],
+    ["Item 1.05 covers incidents deemed material, with others encouraged under a different item",16,"match",""],
+    ["Anthropic’s shares fell 5.7% on 31 December, before Patil’s post",7,"secondary","StockAnalysis’ figure. What caused the fall is not established."],
+    ["A proposed class action over the device check was filed on 30 December",7,"secondary","StockAnalysis’ account of Boswell v. Anthropic. The complaint was not read."],
+    ["Article 55 requires reporting serious incidents to the AI Office",17,"match",""],
+    ["A serious incident includes an infringement of EU law protecting fundamental rights",18,"match","DLA Piper’s summary of Article 3(49)."],
+    ["Tracking code, not the model, sent the titles",0,"analysis","Our reading of Anthropic’s notice and Bellamy’s files."],
+    ["The AI Act rule is unlikely to reach the sharing",0,"analysis","Our reading of Article 55 and the definition against the reported facts."],
+    ["A subdomain of anthropic.com looks first-party to traffic readers and list-based blockers",0,"analysis","Our reading of how such blockers work. Not tested here."],
+    ["First reported on 31 December",0,"analysis","By Zurich time, the calendar’s standard, Bellamy posted at 03.12 on 31 December. AI Weekly covered it at 10.58 UTC and MadRobot at 13.10 UTC that day. Kaamel’s October mention of page titles was not read at the time as a chat title leak."],
+    ["Anthropic lost $144 billion in value as the claims escalated",0,"dropped","Seen only as a BigGo headline. StockAnalysis gives the fall without a cause."]],
+  sources:[
+    ["MadRobot, Claude Mac app sent chat titles to Sift","https://madrobot.blog/2026/12/31/claude-desktop-sift-chat-titles/"],
+    ["Anthropic Help Centre, chat titles and location data shared with Sift","https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider"],
+    ["Bellamy’s evidence on GitHub","https://github.com/DavidBellamy/claude-sift-beacon-evidence"],
+    ["AI Weekly, Bellamy posts cache evidence","https://aiweekly.co/alerts/bellamy-posts-cache-evidence-of-claude-desktop-sift-beacon"],
+    ["The Tribune (ANI), Anthropic to overhaul privacy practices","https://www.tribuneindia.com/news/business/anthropic-to-overhaul-privacy-practices-audit-vendors-after-two-incidents-involving-claude-users"],
+    ["OfficeChai, Sift and Glistening Summit in Claude Desktop","https://officechai.com/ai/after-umber-finch-users-find-two-more-data-collection-tools-sift-and-glistening-summit-in-claude-desktop/"],
+    ["StockAnalysis, Anthropic admits sending chat titles to an outside firm","https://stockanalysis.com/news/anthropic-admits-sending-chat-titles-outside-firm/"],
+    ["Anthropic Help Centre, removing a fraud prevention test","https://support.claude.com/en/articles/19289096"],
+    ["OECD, AI incidents and hazards","https://oecd.ai/en/incidents-methodology"],
+    ["OECD AI Incidents Monitor, shared Claude chats","https://oecd.ai/en/incidents/2026-07-26-8d80"],
+    ["EDPB, data breaches at a glance","https://www.edpb.europa.eu/system/files/2026-10/edpb_guidelines-at-a-glance_data_breaches_en_1.pdf"],
+    ["GDPR Article 33","https://gdpr-text.com/en/read/article-33/"],
+    ["Anthropic privacy policy","https://www.anthropic.com/privacy"],
+    ["IAPP on state breach laws","https://www.iapp.org/news/a/iapp-updates-its-us-state-breach-notice-resource"],
+    ["Al Jazeera, Anthropic starts trading","https://www.aljazeera.com/economy/2026/11/19/anthropic-starts-trading-in-the-us-after-blockbuster-ipo"],
+    ["SEC on Item 1.05 disclosures","https://www.sec.gov/newsroom/whats-new/gerding-cybersecurity-incidents-05212024"],
+    ["EU AI Act, Article 55","https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-55"],
+    ["DLA Piper on serious AI incidents","https://www.dlapiper.com/en/insights/publications/ai-outlook/2025/european-commission-seeks-feedback-on-draft-guidance-on-serious-ai-incidents"],
+    ["wpnews, two privacy incidents in one week","https://wpnews.pro/news/anthropic-apologizes-for-two-privacy-incidents-in-one-week"],
+    ["Rahul Patil on X","https://x.com/AnthropicAI/status/2138823724597948788"],
+    ["David Bellamy on X","https://x.com/DavidRBellamy/status/2138458339247833340"],
+    ["Kaamel, Claude Desktop privacy audit","https://www.kaamel.com/blog/en-claude-desktop-privacy-audit/"]]
 }
 };
 
@@ -499,7 +594,9 @@ const GLOSS={
   mistake:["Mistake","An AI system causing harm by accident, with no one intending it."],
   structural:["Structural","Harm from many systems or people interacting, with no single one at fault."],
   material:["Material","Important enough that a reasonable investor would want to know about it."],
-  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."]
+  rrosh:["Real risk of significant harm","Canada’s test for reporting a breach, weighing how sensitive the data is and how likely it is to be misused."],
+  gpsr:["General-purpose model with systemic risk","Under the EU AI Act, one of the most capable general-purpose AI models, which carries extra duties such as reporting serious incidents."],
+  controller:["Data controller","The organisation that decides why and how personal data is used, and answers for it under data protection law."]
 };
 
 /* candidates the screen rejected, shown in the method view */
@@ -509,7 +606,11 @@ const REJECTED=[
   ["AWS honeypot report, 3 Dec","Wrong kind of event","It recorded attacks on a decoy, not harm to anyone."],
   ["EU finds Meta in breach over scam ads, 3 Dec","Less representative","A regulatory finding in which AI is not central."],
   ["SOCRadar card theft by AI agents","Wrong day","Published on 30 November and covered on 2 December. Used instead as context for 2 December."],
-  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."]
+  ["Ghana central bank attack","Wrong day","The attack began on 27 to 29 November."],
+  ["Plaud says an intruder reached customers’ recordings, transcripts and AI summaries, 31 Dec","Less representative","A break-in to an AI recorder maker’s cloud storage, with nothing showing AI played a part in the attack, and far less coverage."],
+  ["Attackers using the Numa agent harness abused HaloPSA tickets, 31 Dec","Wrong day","Lupovis published its findings on 28 December. The Hacker News covered them on 31 December."],
+  ["A company chief is tricked by a fake video call, 31 Dec","Wrong kind of event","The Register says the thieves got or made a video of his mentor, and no source says AI was used."],
+  ["European banks restrict online services, 31 Dec","Wrong day","Dutch and Belgian banks were reported cutting services from 29 December, and none linked the moves to AI."]
 ];
 
 /* ---------- validator: runs in the page on every load, and before each publish ---------- */
@@ -676,7 +777,8 @@ const IC={
  chain:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="4" y="14" width="18" height="12" rx="6"/><rect x="18" y="14" width="18" height="12" rx="6"/></svg>`,
  shield:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M20 5 33 10v9c0 8-6 13-13 16C13 32 7 27 7 19v-9Z"/><path d="m14 20 4 4 8-9"/></svg>`,
  parcel:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M6 13 20 6l14 7v15l-14 7-14-7Z"/><path d="M6 13l14 7 14-7M20 20v15"/></svg>`,
- candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`
+ candle:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="17" width="12" height="18" rx="2"/><path d="M20 5c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="currentColor" stroke="none"/></svg>`,
+ chat:`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 8h28v19H17l-7 6v-6H6Z"/><path d="M13 15h14M13 20h9"/></svg>`
 };
 
 /* ---------- render the calendar ---------- */
